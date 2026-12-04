@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>COPS™ Oncology — Presentation Slides</title>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
@@ -17,13 +19,20 @@
             --slate: #475569;
             --bg: #f1f5f9;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Sarabun', sans-serif;
             background: #0b1120;
             color: #1e293b;
             overflow: hidden;
         }
+
         .deck {
             width: 100vw;
             height: 100vh;
@@ -32,6 +41,7 @@
             align-items: center;
             justify-content: center;
         }
+
         .slide {
             width: min(94vw, 1200px);
             height: min(88vh, 675px);
@@ -45,11 +55,16 @@
             position: relative;
             overflow: hidden;
         }
-        .slide.active { display: flex; }
+
+        .slide.active {
+            display: flex;
+        }
+
         .slide-cover {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0284c7 100%);
             color: #fff;
         }
+
         .slide-header {
             display: flex;
             justify-content: space-between;
@@ -58,6 +73,7 @@
             padding-bottom: 12px;
             margin-bottom: 20px;
         }
+
         .slide-tag {
             background: #e0f2fe;
             color: #0369a1;
@@ -66,29 +82,106 @@
             padding: 4px 12px;
             border-radius: 999px;
         }
-        h1 { font-size: 46px; font-weight: 800; line-height: 1.18; }
-        h2 { font-size: 28px; font-weight: 800; color: var(--navy); }
-        h3 { font-size: 19px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
-        p, li { font-size: 16.5px; line-height: 1.55; }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 6px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
-        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+        h1 {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.18;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        p,
+        li {
+            font-size: 16.5px;
+            line-height: 1.55;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            flex: 1;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            flex: 1;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
         .card {
             background: #f8fafc;
             border: 1.5px solid #e2e8f0;
             border-radius: 12px;
             padding: 16px 18px;
         }
-        .card-blue { border-top: 4px solid var(--sky); }
-        .card-green { border-top: 4px solid var(--teal); }
-        .card-red { border-top: 4px solid var(--red); }
-        .card-amber { border-top: 4px solid var(--amber); }
-        .card-navy { border-top: 4px solid var(--navy); }
-        table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
-        th { background: #eff6ff; color: var(--navy); font-weight: 700; }
+
+        .card-blue {
+            border-top: 4px solid var(--sky);
+        }
+
+        .card-green {
+            border-top: 4px solid var(--teal);
+        }
+
+        .card-red {
+            border-top: 4px solid var(--red);
+        }
+
+        .card-amber {
+            border-top: 4px solid var(--amber);
+        }
+
+        .card-navy {
+            border-top: 4px solid var(--navy);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            border: 1px solid #cbd5e1;
+            padding: 7px 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
         .badge {
             display: inline-block;
             padding: 2px 9px;
@@ -96,10 +189,27 @@
             font-size: 12.5px;
             font-weight: 700;
         }
-        .b-blue { background: #dbeafe; color: #1d4ed8; }
-        .b-green { background: #dcfce7; color: #15803d; }
-        .b-red { background: #fee2e2; color: #b91c1c; }
-        .b-amber { background: #fef3c7; color: #b45309; }
+
+        .b-blue {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .b-green {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .b-red {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .b-amber {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
         .slide-footer {
             display: flex;
             justify-content: space-between;
@@ -110,7 +220,12 @@
             padding-top: 10px;
             margin-top: 14px;
         }
-        .slide-cover .slide-footer { color: rgba(255,255,255,0.75); border-top-color: rgba(255,255,255,0.2); }
+
+        .slide-cover .slide-footer {
+            color: rgba(255, 255, 255, 0.75);
+            border-top-color: rgba(255, 255, 255, 0.2);
+        }
+
         .controls {
             position: fixed;
             bottom: 16px;
@@ -119,10 +234,11 @@
             gap: 8px;
             z-index: 100;
         }
+
         .controls button {
             background: rgba(15, 23, 42, 0.85);
             color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 8px 14px;
             border-radius: 8px;
             font-family: inherit;
@@ -130,7 +246,11 @@
             font-weight: 600;
             cursor: pointer;
         }
-        .controls button:hover { background: var(--sky); }
+
+        .controls button:hover {
+            background: var(--sky);
+        }
+
         .flow-step {
             background: #fff;
             border: 2px solid #cbd5e1;
@@ -138,15 +258,50 @@
             padding: 14px;
             text-align: center;
         }
+
         .flow-num {
-            width: 34px; height: 34px; line-height: 34px;
-            border-radius: 50%; background: var(--blue); color: #fff;
-            font-weight: 800; margin: 0 auto 8px;
+            width: 34px;
+            height: 34px;
+            line-height: 34px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 800;
+            margin: 0 auto 8px;
         }
+
+                /* High-Fidelity Browser UI Mockup Frames for Presentation Slides */
+        .ui-window { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); display: flex; flex-direction: column; }
+        .ui-chrome { background: #1e293b; color: #cbd5e1; padding: 5px 10px; font-size: 11px; display: flex; align-items: center; gap: 8px; }
+        .ui-dots { display: flex; gap: 4px; }
+        .ui-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .ui-url { background: #0f172a; color: #94a3b8; padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 10px; flex-grow: 1; }
+        .ui-body { padding: 10px 12px; font-size: 11px; line-height: 1.35; }
+        .ui-pill { display: inline-block; padding: 1.5px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+        .ui-mini-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 6px; }
+        .ui-mini-tbl th, .ui-mini-tbl td { border: 1px solid #cbd5e1; padding: 3.5px 5px; }
+        .ui-mini-tbl th { background: #f1f5f9; color: #334155; text-align: left; }
+        .ui-sticker-demo { border: 2px solid #0f172a; border-radius: 6px; padding: 6px 8px; background: #fff; font-size: 10px; line-height: 1.25; }
+        .ui-tat-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 6px; }
+        .ui-tat-step { border: 1.5px solid #0284c7; background: #f0f9ff; border-radius: 6px; padding: 5px 4px; text-align: center; font-size: 9.5px; }
+        .ui-tat-step.final { border-color: #16a34a; background: #f0fdf4; }
+
         @media print {
-            body { background: #fff; overflow: visible; }
-            .controls { display: none !important; }
-            .deck { display: block; width: auto; height: auto; }
+            body {
+                background: #fff;
+                overflow: visible;
+            }
+
+            .controls {
+                display: none !important;
+            }
+
+            .deck {
+                display: block;
+                width: auto;
+                height: auto;
+            }
+
             .slide {
                 display: flex !important;
                 width: 297mm;
@@ -159,412 +314,932 @@
         }
     </style>
 </head>
+
 <body>
-<div class="deck">
+    <div class="deck">
 
-    <!-- SLIDE 1: COVER -->
-    <section class="slide slide-cover active">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="badge" style="background:rgba(255,255,255,0.18); color:#fff; font-size:14px; padding:6px 14px;">
-                <i class="bi bi-hospital me-1"></i> Sterile Products Pharmacy Service — SPR Hospital
-            </span>
-            <span style="font-size:14px; opacity:0.85;">Version 2.4 &bull; พฤศจิกายน 2026</span>
-        </div>
-        <div style="margin: auto 0;">
-            <div style="font-size:18px; letter-spacing:2px; text-transform:uppercase; color:#7dd3fc; font-weight:700; margin-bottom:10px;">
-                System Development &amp; Clinical Workflow Presentation
+        <!-- SLIDE 1: COVER -->
+        <section class="slide slide-cover active">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="badge"
+                    style="background:rgba(255,255,255,0.18); color:#fff; font-size:14px; padding:6px 14px;">
+                    <i class="bi bi-hospital me-1"></i> Sterile Compounding Pharmacy Service — SPR Hospital
+                </span>
+                <span style="font-size:14px; opacity:0.85;">Version 3.3 &bull; ธันวาคม 2026</span>
             </div>
-            <h1>COPS™ Oncology</h1>
-            <p style="font-size:24px; color:#e0f2fe; margin-top:12px; font-weight:600;">
-                Chemotherapy Ordering &amp; Preparation System
-            </p>
-            <p style="font-size:18px; color:rgba(255,255,255,0.85); margin-top:16px; max-width:780px;">
-                ระบบบริหารจัดการคำสั่งใช้ยา การเตรียมยา และการบริหารยาเคมีบำบัดชนิดฉีดแบบครบวงจร เชื่อมโยงการทำงานระหว่าง แพทย์ เภสัชกร และพยาบาล อย่างปลอดภัยและตรวจสอบย้อนกลับได้
-            </p>
-        </div>
-        <div class="slide-footer">
-            <span>Laravel 12 &bull; PHP 8.3 &bull; MySQL (oncospr) &bull; Bootstrap 5</span>
-            <span>สไลด์ 1 / 12 (กดปุ่ม &larr; &rarr; เพื่อเลื่อนสไลด์)</span>
-        </div>
-    </section>
+            <div style="margin: auto 0;">
+                <div
+                    style="font-size:18px; letter-spacing:2px; text-transform:uppercase; color:#7dd3fc; font-weight:700; margin-bottom:10px;">
+                    System Development &amp; Clinical Workflow Presentation
+                </div>
+                <h1>COPS™ Oncology</h1>
+                <p style="font-size:24px; color:#e0f2fe; margin-top:12px; font-weight:600;">
+                    Chemotherapy Ordering &amp; Preparation System
+                </p>
+                <p style="font-size:18px; color:rgba(255,255,255,0.85); margin-top:16px; max-width:780px;">
+                    ระบบบริหารจัดการคำสั่งใช้ยา การเตรียมยา และการบริหารยาเคมีบำบัดชนิดฉีดแบบครบวงจร
+                    เชื่อมโยงการทำงานระหว่าง แพทย์ เภสัชกร และพยาบาล อย่างปลอดภัยและตรวจสอบย้อนกลับได้
+                </p>
+            </div>
+            <div class="slide-footer">
+                <span>Laravel 12 &bull; PHP 8.3 &bull; MySQL (oncospr) &bull; Bootstrap 5</span>
+                <span>สไลด์ 1 / 12 (กดปุ่ม &larr; &rarr; เพื่อเลื่อนสไลด์)</span>
+            </div>
+        </section>
 
-    <!-- SLIDE 2: PROBLEM & OBJECTIVES -->
+        <!-- SLIDE 2: PROBLEM & OBJECTIVES -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>1. ปัญหาหน้างานและวัตถุประสงค์ของระบบ</h2>
+                <span class="slide-tag">Clinical Safety</span>
+            </div>
+            <div class="grid-2">
+                <div class="card card-red">
+                    <h3><i class="bi bi-exclamation-triangle-fill" style="color:var(--red);"></i>
+                        ความเสี่ยงของกระบวนการเดิม</h3>
+                    <ul>
+                        <li>ยาเคมีบำบัดเป็น <strong>High-Alert Medications</strong> มีดัชนีการรักษาแคบ</li>
+                        <li>การคำนวณขนาดยา (BSA / GFR / Calvert) และลดขนาดยา (%) ด้วยมือเสี่ยงต่อความคลาดเคลื่อน</li>
+                        <li>การคัดลอกใบสั่งยาซ้ำซ้อนระหว่าง แพทย์ → เภสัชกร → พยาบาล</li>
+                        <li>การแตกวันให้ยาหลายวัน (Day 1–4) และลำดับการให้ยาสับสนได้ง่าย</li>
+                        <li>การลืมสั่งยาเตรียมก่อนให้เคมีบำบัด (Pre-med / Pre-hydration)</li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h3><i class="bi bi-check-circle-fill" style="color:var(--teal);"></i> เป้าหมายของระบบ COPS™</h3>
+                    <ul>
+                        <li>คำนวณขนาดยาอัตโนมัติ (Mosteller BSA, Cockcroft-Gault GFR, Dose Banding ±5%)</li>
+                        <li>เชื่อมโยงข้อมูลไร้รอยต่อแบบ Real-time จากห้องตรวจ → ห้องผสมยา → หอผู้ป่วย</li>
+                        <li>แยกตารางให้ยารายวัน (<code>onc_dayrecord</code>) ชัดเจน <strong>แสดงเฉพาะตรงวัน</strong>
+                        </li>
+                        <li>มาตรฐานสติกเกอร์ <strong>9 × 7 cm</strong> พร้อม <strong>ลำดับให้ยา (1/3)</strong> และ
+                            <strong>Barcode</strong>
+                        </li>
+                        <li>รองรับการเชื่อมต่อ <strong>HOSxP</strong> ในอนาคตเมื่อได้รับอนุมัติ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Documentation &amp; Slides</span>
+                <span>2 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: END-TO-END WORKFLOW -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>2. ภาพรวมกระบวนการทำงาน (End-to-End Workflow)</h2>
+                <span class="slide-tag">Workflow</span>
+            </div>
+            <div class="grid-4" style="margin: auto 0;">
+                <div class="flow-step" style="border-color:var(--sky);">
+                    <div class="flow-num" style="background:var(--sky);">1</div>
+                    <h3>แพทย์ (Doctor)</h3>
+                    <p style="font-size:14px;">กรอก HN เช็ค Cycle อัตโนมัติ, คำนวณ BSA/GFR, เลือก Regimen/ลดขนาดรายตัว,
+                        เลือก Pre-med &amp; Pre-hydration</p>
+                </div>
+                <div class="flow-step" style="border-color:var(--teal);">
+                    <div class="flow-num" style="background:var(--teal);">2</div>
+                    <h3>เภสัชกร (Verify)</h3>
+                    <p style="font-size:14px;">รับคำสั่งแบบ Real-time, ตรวจสอบ Pre-med/Hydration &amp; ลำดับให้ยา, กด
+                        Confirm แตกวันลง <code>onc_dayrecord</code></p>
+                </div>
+                <div class="flow-step" style="border-color:var(--amber);">
+                    <div class="flow-num" style="background:var(--amber);">3</div>
+                    <h3>เตรียมยา &amp; ฉลาก</h3>
+                    <p style="font-size:14px;">พิมพ์ใบจัดยา A5 แนวนอน และสติกเกอร์ขนาด 9×7 cm แสดงลำดับ
+                        <code>1/3, 2/3, 3/3</code> พร้อม Barcode <code>or_id</code>
+                    </p>
+                </div>
+                <div class="flow-step" style="border-color:var(--navy);">
+                    <div class="flow-num" style="background:var(--navy);">4</div>
+                    <h3>พยาบาล (Nurse)</h3>
+                    <p style="font-size:14px;">ดูรายการยาเฉพาะตรงวัน แยกตามผู้ป่วย: <strong>Pre-med → Pre-hydration →
+                            Chemo</strong> และยืนยัน 5 Rights</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — End-to-End Clinical Workflow</span>
+                <span>3 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: ARCHITECTURE & RBAC -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>3. สถาปัตยกรรมระบบและสิทธิ์ผู้ใช้งาน (Architecture &amp; RBAC)</h2>
+                <span class="slide-tag">Architecture</span>
+            </div>
+            <div class="grid-2">
+                <div class="card card-navy">
+                    <h3>โครงสร้างทางเทคนิค (Tech Stack)</h3>
+                    <ul>
+                        <li><strong>Backend:</strong> Laravel 12 Framework (PHP 8.3.30 / MAMP)</li>
+                        <li><strong>Architecture:</strong> Laravel MVC (Controllers + Blade + Fetch AJAX)</li>
+                        <li><strong>Database:</strong> MySQL <code>oncospr</code> (<code>utf8mb4_unicode_ci</code>)</li>
+                        <li><strong>UI &amp; Print:</strong> Bootstrap 5.3 + Print CSS (A5 &amp; 9×7 cm) + JsBarcode
+                        </li>
+                        <li><strong>Security:</strong> CSRF Protection, Eloquent Parameter Binding, Role Middleware</li>
+                    </ul>
+                </div>
+                <div class="card card-blue">
+                    <h3>การแบ่งสิทธิ์ตามบทบาท (<code>onc_users</code>)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>สิทธิ์การเข้าถึง</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge b-red">Superadmin</span></td>
+                                <td>ทุกโมดูล + จัดการบัญชีผู้ใช้ (<code>onc_users</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge" style="background:#e2e8f0;">Admin</span></td>
+                                <td>แพทย์/เภสัช/พยาบาล + จัดการ <code>medcyto</code> &amp; Regimens</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge b-blue">Doctor</span></td>
+                                <td>สั่งใช้ยาเคมีบำบัด &amp; ดูประวัติคำสั่ง</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge b-green">Pharmacist</span></td>
+                                <td>รับคำสั่ง, เตรียมยา, พิมพ์ใบจัดยา/สติกเกอร์</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge b-amber">Nurse</span></td>
+                                <td>บริหารยารายวันตรงวัน &amp; ยืนยัน 5 Rights</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — System Architecture</span>
+                <span>4 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: DATABASE SCHEMA -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>4. โครงสร้างฐานข้อมูลหลัก (Database Schema: <code>oncospr</code>)</h2>
+                <span class="slide-tag">Database (15 Tables)</span>
+            </div>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h3>กลุ่มตารางคำสั่งใช้ยา (Transactions)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ตาราง</th>
+                                <th>หน้าที่หลัก</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>order_h</code></td>
+                                <td>หัวใบสั่งยา (HN, BSA, GFR, Regimen, Cycle, % ลด, สถานะ Confirm)</td>
+                            </tr>
+                            <tr>
+                                <td><code>order_d</code></td>
+                                <td>รายการยาเคมีบำบัด (<code>or_orderno</code>, <code>or_reduce_pct</code>, Final Dose,
+                                    Working Vol)</td>
+                            </tr>
+                            <tr>
+                                <td><code>onc_dayrecord</code></td>
+                                <td>ตารางแตกคำสั่งรายวัน (<code>or_daterec</code>, สถานะเตรียม/ส่งมอบยา)</td>
+                            </tr>
+                            <tr>
+                                <td><code>order_supportive_meds</code></td>
+                                <td>รายการ Pre-med / Pre-hydration ที่แพทย์สั่งจริงต่อใบสั่งยา</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card card-green">
+                    <h3>กลุ่มตารางข้อมูลหลัก (Master Data)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ตาราง</th>
+                                <th>หน้าที่หลัก</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>medcyto</code></td>
+                                <td>บัญชียาเคมีบำบัด (ความเข้มข้น <code>dg_conc</code>, ราคา, High-Alert)</td>
+                            </tr>
+                            <tr>
+                                <td><code>reg_h</code> / <code>reg_d</code></td>
+                                <td>สูตรยาเคมีบำบัดมาตรฐาน + ลำดับการให้ยา (<code>rd_orderno</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><code>supportive_meds</code></td>
+                                <td>บัญชียา Pre-med (11 ตัว) &amp; Pre-hydration (6 ตัว) + ปุ่มขนาดยาด่วน</td>
+                            </tr>
+                            <tr>
+                                <td><code>regimen_supportive_meds</code></td>
+                                <td>ตารางผูกค่าเริ่มต้น Pre-med &amp; Pre-hydration กับแต่ละ Regimen</td>
+                            </tr>
+                            <tr>
+                                <td><code>onc_users</code> &amp; Lookups</td>
+                                <td>ผู้ใช้ + <code>units</code>, <code>solutions</code>, <code>routes</code>,
+                                    <code>timing</code>, <code>wardtbls</code>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Relational Database Design</span>
+                <span>5 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: DOCTOR MODULE (ORDERING & CALCULATION) -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>5. ระบบแพทย์ (Doctor Ordering) — การคำนวณและปรับลดขนาดยา</h2>
+                <span class="slide-tag">Doctor Module</span>
+            </div>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h3>ความสามารถหลักในการสั่งใช้ยา</h3>
+                    <ul>
+                        <li><strong>กรองวันที่แสดงผล:</strong> หน้า <code>doctor/index</code>
+                            แสดงเฉพาะคำสั่งของวันที่เลือก (Default = วันนี้)</li>
+                        <li><strong>Auto-Check Cycle จาก HN:</strong> ค้นหาประวัติเก่าและเติม <code>Cycle ถัดไป</code>
+                            อัตโนมัติ (แพทย์แก้ไขได้)</li>
+                        <li><strong>คำนวณอัตโนมัติ:</strong> BSA (Mosteller), GFR (Cockcroft-Gault), Calvert Formula
+                            สำหรับ Carboplatin</li>
+                        <li><strong>Clinical Dose Banding:</strong> ปัดขนาดยาภายใน ±5% หรือตามปริมาตร Syringe (0.2 / 0.5
+                            mL)</li>
+                    </ul>
+                </div>
+                <div class="card card-amber">
+                    <h3>การปรับลดขนาดยาและสั่งยาแบบยืดหยุ่น</h3>
+                    <ul>
+                        <li><strong>ลดขนาดยาทั้งสูตร (Global Reduction):</strong> ปุ่มลัด <code>0% ถึง -50%</code>
+                            ปรับทุกตัวยาพร้อมกัน</li>
+                        <li><strong>ลดขนาดยาเฉพาะตัว (Per-Drug Reduction):</strong> ปรับลด <code>%</code>
+                            แยกทีละตัวยาได้อิสระ พร้อมบันทึกเหตุผลทางคลินิก</li>
+                        <li><strong>ON/OFF ยาในสูตร &amp; สั่งอิสระ (CUSTOM):</strong>
+                            ยกเว้นยาบางตัวหรือเพิ่มตัวยาเองได้</li>
+                        <li><strong>ลำดับการให้ยา:</strong> ดึงอัตโนมัติจากสูตรยา Regimen (<code>rd_orderno</code>)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Doctor Ordering System</span>
+                <span>6 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: PRE-MEDICATION & PRE-HYDRATION -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>6. ระบบ Pre-medication &amp; Pre-hydration อัตโนมัติตาม Regimen</h2>
+                <span class="slide-tag">Supportive Care</span>
+            </div>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h3>ส่วนที่ 3: Pre-medication (11 รายการ)</h3>
+                    <p><strong>Antiemetics (6):</strong> Ondansetron inj. *(ปรับเพิ่มขนาด 8/12/16/24 mg ได้)*,
+                        Dexamethasone inj., Olanzapine tab., Metoclopramide inj., Palonosetron inj., Aprepitant tab.</p>
+                    <p style="margin-top:8px;"><strong>Anti-Hypersensitivity (5):</strong> Famotidine tab., CPM inj.,
+                        Hydrocortisone inj., Atropine inj., Paracetamol 500 mg. tab</p>
+                </div>
+                <div class="card card-green">
+                    <h3>ส่วนที่ 4: Pre-hydration (6 รายการ)</h3>
+                    <p><strong>สารน้ำ &amp; อิเล็กโทรไลต์:</strong> 0.9% NaCl (NSS 500/1,000 mL), 5% D/NSS, KCl inj.
+                        (10/20/40 mEq), MgSO4 inj. (1/2 g), 20% Mannitol, Furosemide inj.</p>
+                    <p style="margin-top:8px;"><strong>Auto-Mapping:</strong> เมื่อเลือกสูตรเช่น
+                        <code>Pacli+Carbo</code> หรือ <code>Cisplatin+5FU</code> ระบบเปิดค่าเริ่มต้นให้ทันที
+                        และแพทย์เปิด/ปิดหรือปรับขนาดได้ทุกตัว แสดงผลครบทั้ง แพทย์ / เภสัชกร / พยาบาล
+                    </p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Supportive Medication Protocol</span>
+                <span>7 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: PHARMACIST MODULE -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>7. ระบบเภสัชกร (Pharmacist Station) — รับคำสั่งและเตรียมยา</h2>
+                <span class="slide-tag">Pharmacist Module</span>
+            </div>
+            <div class="grid-2">
+                <div class="card card-green">
+                    <h3>การตรวจสอบและรับคำสั่งแบบ Real-time</h3>
+                    <ul>
+                        <li><strong>กรองตามวันที่ (Default = วันนี้)</strong> พร้อม <strong>Auto-Refresh Polling ทุก 5
+                                วินาที</strong></li>
+                        <li>ตรวจสอบรายการ <strong>Pre-medication</strong>, <strong>Pre-hydration</strong>, BSA/GFR
+                            และเหตุผลลดขนาดยา</li>
+                        <li><strong>กำหนดลำดับการให้ยา (`or_orderno`):</strong> กรณีแพทย์สั่งแบบไม่มี Regimen (`CUSTOM`)
+                            เภสัชกรกรอกลำดับได้ทันทีในหน้ารายละเอียด</li>
+                        <li><strong>กด Confirm รับคำสั่ง:</strong> ระบบแตกคำสั่งรายวันลง <code>onc_dayrecord</code>
+                            ตามช่วง <code>or_start - or_stop</code> อัตโนมัติ</li>
+                    </ul>
+                </div>
+                <div class="card card-navy">
+                    <h3>ระบบงานพิมพ์ทางเภสัชกรรม</h3>
+                    <ul>
+                        <li><strong>ใบจัดยา Working Formula (A5 แนวนอน):</strong> แสดงปริมาตรดูดยา (<code>mL</code>)
+                            และปริมาตรรวม</li>
+                        <li><strong>สติกเกอร์มาตรฐาน 9 × 7 cm ทุกดวง:</strong>
+                            <ul>
+                                <li>สติกเกอร์สรุปรายการยาประจำวัน (+1 ดวง/คนไข้) พร้อม <strong>Barcode
+                                        <code>or_id</code></strong> ด้านล่าง</li>
+                                <li>สติกเกอร์ยารายขวด แสดง <strong>ลำดับการให้ยา <code>1/3, 2/3, 3/3</code></strong>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>เลือกพิมพ์ <strong>ทั้งหมดทุกคน</strong>, <strong>เฉพาะรายคนไข้</strong>, หรือ
+                            <strong>ทีละดวง</strong> ได้ทันที
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Pharmacist Station</span>
+                <span>8 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: NURSE MODULE -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>8. ระบบพยาบาล (Nurse Station) — บริหารยาข้างเตียง</h2>
+                <span class="slide-tag">Nurse Module</span>
+            </div>
+            <div class="grid-2">
+                <div class="card card-blue">
+                    <h3>การแสดงผลเพื่อความปลอดภัยสูงสุด</h3>
+                    <ul>
+                        <li><strong>แสดงเฉพาะยาที่ให้ตรงวัน (Default = วันนี้):</strong>
+                            ไม่นำรายการยาของวันถัดไปมาแสดงปะปน ลดความสับสนหน้างาน</li>
+                        <li><strong>จัดกลุ่มตามผู้ป่วย:</strong> หัวการ์ดแสดง <strong>HN และ
+                                ชื่อ-นามสกุลผู้ป่วย</strong> หอผู้ป่วย, Regimen, BSA/GFR</li>
+                        <li><strong>ลำดับการบริหารยาชัดเจน:</strong> แสดงแถบ <strong>1. Pre-medication → 2.
+                                Pre-hydration → 3. ตารางยาเคมีบำบัดย่อย</strong> เรียงตามลำดับ <code>#1, #2, #3</code>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card card-green">
+                    <h3>การยืนยันการบริหารยา (5 Rights)</h3>
+                    <ul>
+                        <li>แสดงข้อควรระวังพิเศษ (<strong>High-Alert / Vesicant / Filter</strong>) แยกชัดเจนในแต่ละตัวยา
+                        </li>
+                        <li>แสดงสถานะการเตรียมยาจากห้องผสมยาแบบ Real-time (กำลังเตรียม / เตรียมพร้อมใช้ / บริหารแล้ว)
+                        </li>
+                        <li>ยืนยันรับ/บริหารยาได้ทั้งแบบ <strong>รายขวด</strong> และปุ่ม
+                            <strong>ยืนยันครบทุกรายการวันนี้</strong> ของผู้ป่วยรายนั้น
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Nurse Administration Station</span>
+                <span>9 / 15</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: MASTER DATA & HOME DASHBOARD -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>9. หน้าหลัก (Home) และระบบจัดการข้อมูลหลัก (Admin)</h2>
+                <span class="slide-tag">Admin &amp; Dashboard</span>
+            </div>
+            <div class="grid-3">
+                <div class="card card-blue">
+                    <h3>หน้าหลัก (<code>home.blade</code>)</h3>
+                    <p>แสดงเฉพาะสิทธิ์ของแต่ละวิชาชีพ ตัวเลขหลักแสดง <strong>ยอดเฉพาะวันปัจจุบัน</strong>
+                        และยอดสะสมทั้งหมดเป็นตัวอักษรขนาดเล็กด้านล่าง</p>
+                </div>
+                <div class="card card-red">
+                    <h3>จัดการยา <code>medcyto</code></h3>
+                    <p>CRUD ข้อมูลยาเคมีบำบัดครบถ้วน (เฉพาะ Admin/Superadmin) ตรวจสอบความเข้มข้น &gt; 0
+                        และป้องกันการลบยาที่ถูกใช้งานในสูตรหรือใบสั่งยาแล้ว</p>
+                </div>
+                <div class="card card-amber">
+                    <h3>จัดการสูตร Regimen</h3>
+                    <p>สร้างและแก้ไขสูตรยาเคมีบำบัดพร้อมระบบ <strong>รันลำดับการให้ยาอัตโนมัติ (1..N)</strong>
+                        ปุ่มเลื่อนแถว <code>▲/▼</code> และแก้ไขลำดับได้ตลอดเวลา</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Administration &amp; Master Data</span>
+                <span>10 / 15</span>
+            </div>
+        </section>
+
+            <!-- SLIDE 11: UI SHOWCASE 1 - DOCTOR SYSTEM -->
     <section class="slide">
         <div class="slide-header">
-            <h2>1. ปัญหาหน้างานและวัตถุประสงค์ของระบบ</h2>
-            <span class="slide-tag">Clinical Safety</span>
+            <h2>10. ตัวอย่างหน้าจอการทำงานจริง (1/3): ระบบแพทย์ (Doctor Ordering)</h2>
+            <span class="slide-tag">UI Showcase — Doctor</span>
         </div>
-        <div class="grid-2">
-            <div class="card card-red">
-                <h3><i class="bi bi-exclamation-triangle-fill" style="color:var(--red);"></i> ความเสี่ยงของกระบวนการเดิม</h3>
-                <ul>
-                    <li>ยาเคมีบำบัดเป็น <strong>High-Alert Medications</strong> มีดัชนีการรักษาแคบ</li>
-                    <li>การคำนวณขนาดยา (BSA / GFR / Calvert) และลดขนาดยา (%) ด้วยมือเสี่ยงต่อความคลาดเคลื่อน</li>
-                    <li>การคัดลอกใบสั่งยาซ้ำซ้อนระหว่าง แพทย์ → เภสัชกร → พยาบาล</li>
-                    <li>การแตกวันให้ยาหลายวัน (Day 1–4) และลำดับการให้ยาสับสนได้ง่าย</li>
-                    <li>การลืมสั่งยาเตรียมก่อนให้เคมีบำบัด (Pre-med / Pre-hydration)</li>
-                </ul>
+        <div class="grid-2" style="gap: 18px;">
+            <div class="ui-window">
+                <div class="ui-chrome">
+                    <div class="ui-dots"><span class="ui-dot" style="background:#ef4444;"></span><span class="ui-dot" style="background:#f59e0b;"></span><span class="ui-dot" style="background:#22c55e;"></span></div>
+                    <div class="ui-url">http://127.0.0.1:8000/doctor/create</div>
+                </div>
+                <div class="ui-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:5px; margin-bottom:6px;">
+                        <strong style="color:#1e3a8a; font-size:12px;">สั่งใช้ยาเคมีบำบัดใหม่ (SPR 76 Standing Orders)</strong>
+                        <span class="ui-pill" style="background:#dbeafe; color:#1d4ed8;">BSA: 1.60 m² | GFR: 78.4</span>
+                    </div>
+                    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:5px 7px; margin-bottom:6px;">
+                        <strong>ผู้ป่วย:</strong> นางสมศรี ใจดีมาก (HN: 6702001) &bull; <strong>สูตร:</strong> <span class="ui-pill" style="background:#1e3a8a; color:#fff;">AC (OPD)</span> &bull; <strong>Cycle #1</strong>
+                    </div>
+                    <table class="ui-mini-tbl">
+                        <thead><tr><th>กลุ่มถุง</th><th>ตัวยา / ขนาดเริ่มต้น</th><th>ลด %</th><th>Final Dose</th><th>สารน้ำ &amp; สารผสม</th></tr></thead>
+                        <tbody>
+                            <tr style="background:#f5f3ff;">
+                                <td><span class="ui-pill" style="background:#7c3aed; color:#fff;">BAG-A</span></td>
+                                <td><strong>[DOXO]</strong> 60 mg/m²</td>
+                                <td style="text-align:center;">0%</td>
+                                <td style="color:#dc2626; font-weight:700;">96.0 mg</td>
+                                <td>NSS 50 mL <span class="ui-pill" style="background:#e0f2fe; color:#0369a1;">+สารผสมได้</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="ui-pill" style="background:#e2e8f0; color:#334155;">แยกขวด</span></td>
+                                <td><strong>[CYCLO]</strong> 600 mg/m²</td>
+                                <td style="text-align:center; color:#dc2626;">-10%</td>
+                                <td style="color:#dc2626; font-weight:700;">860.0 mg</td>
+                                <td>NSS 100 mL (in 15 min)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:4px;">
+                        <span class="ui-pill" style="background:#e0f2fe; color:#0369a1;">Pre-med: Ondansetron 8mg + Dexa 10mg + Olanzapine + Famotidine 40mg PO</span>
+                        <span class="ui-pill" style="background:#fef3c7; color:#92400e;">Home-med: Olanzapine 5mg + Dexa + FeSO4 + Folic + Senokot</span>
+                    </div>
+                </div>
             </div>
-            <div class="card card-green">
-                <h3><i class="bi bi-check-circle-fill" style="color:var(--teal);"></i> เป้าหมายของระบบ COPS™</h3>
-                <ul>
-                    <li>คำนวณขนาดยาอัตโนมัติ (Mosteller BSA, Cockcroft-Gault GFR, Dose Banding ±5%)</li>
-                    <li>เชื่อมโยงข้อมูลไร้รอยต่อแบบ Real-time จากห้องตรวจ → ห้องผสมยา → หอผู้ป่วย</li>
-                    <li>แยกตารางให้ยารายวัน (<code>onc_dayrecord</code>) ชัดเจน <strong>แสดงเฉพาะตรงวัน</strong></li>
-                    <li>มาตรฐานสติกเกอร์ <strong>9 × 7 cm</strong> พร้อม <strong>ลำดับให้ยา (1/3)</strong> และ <strong>Barcode</strong></li>
-                    <li>รองรับการเชื่อมต่อ <strong>HOSxP</strong> ในอนาคตเมื่อได้รับอนุมัติ</li>
-                </ul>
+
+            <div class="ui-window">
+                <div class="ui-chrome">
+                    <div class="ui-dots"><span class="ui-dot" style="background:#ef4444;"></span><span class="ui-dot" style="background:#f59e0b;"></span><span class="ui-dot" style="background:#22c55e;"></span></div>
+                    <div class="ui-url">http://127.0.0.1:8000/doctor</div>
+                </div>
+                <div class="ui-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <strong style="color:#1e3a8a; font-size:12px;">รายการคำสั่งใช้ยาประจำวัน (04/12/2026)</strong>
+                        <span class="ui-pill" style="background:#0f172a; color:#fff;">+ สั่งใช้ยาใหม่</span>
+                    </div>
+                    <table class="ui-mini-tbl">
+                        <thead><tr><th>HN / ชื่อผู้ป่วย</th><th>หอฯ / สูตร</th><th>สถานะ</th><th>คำสั่ง</th></tr></thead>
+                        <tbody>
+                            <tr style="background:#fef9c3;">
+                                <td><strong>นางสมศรี ใจดีมาก</strong><br><span style="color:#1d4ed8;">HN: 6702001</span></td>
+                                <td>OPD Chemo<br><strong>AC (OPD)</strong></td>
+                                <td><span class="ui-pill" style="background:#f59e0b; color:#000;">รอเภสัชกรรับ</span></td>
+                                <td><span class="ui-pill" style="background:#0f172a; color:#fff;">พิมพ์ A4</span></td>
+                            </tr>
+                            <tr style="background:#dcfce7;">
+                                <td><strong>นายวิชัย สุขสวัสดิ์</strong><br><span style="color:#1d4ed8;">HN: 6702002</span></td>
+                                <td>C-6 ชาย 1<br><strong>FOLFIRI (IPD)</strong></td>
+                                <td><span class="ui-pill" style="background:#16a34a; color:#fff;">รับคำสั่งแล้ว</span></td>
+                                <td><span class="ui-pill" style="background:#0f172a; color:#fff;">พิมพ์ A4</span></td>
+                            </tr>
+                            <tr style="background:#e2e8f0; opacity:0.75;">
+                                <td style="text-decoration:line-through;">นายสมหมาย เพชรรัตน์</td>
+                                <td>D-8 ศัลยฯ</td>
+                                <td><span class="ui-pill" style="background:#dc2626; color:#fff;">ยกเลิกแล้ว</span></td>
+                                <td><span class="ui-pill" style="background:#64748b; color:#fff;">ดูประวัติ</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:7px; background:#f8fafc; border-left:3px solid #1e3a8a; padding:5px 7px; font-size:10.5px;">
+                        <strong>จุดเด่น:</strong> แยกสีสถานะชัดเจน (เหลือง=รอรับ / เขียว=รับแล้ว / เทา=ยกเลิก), คลิกที่ <strong>HN</strong> เพื่อเปิดดู <strong>Patient Profile</strong> และพิมพ์ <strong>ใบสั่งยา A4</strong> แบบข้อความต่อเนื่องได้ทันที
+                    </div>
+                </div>
             </div>
         </div>
         <div class="slide-footer">
-            <span>COPS™ Oncology — Documentation &amp; Slides</span>
-            <span>2 / 12</span>
+            <span>COPS™ Oncology — Visual Screen Showcase (Doctor Module)</span>
+            <span>11 / 15</span>
         </div>
     </section>
 
-    <!-- SLIDE 3: END-TO-END WORKFLOW -->
+    <!-- SLIDE 12: UI SHOWCASE 2 - PHARMACIST STATION, STICKER & DISPATCH -->
     <section class="slide">
         <div class="slide-header">
-            <h2>2. ภาพรวมกระบวนการทำงาน (End-to-End Workflow)</h2>
-            <span class="slide-tag">Workflow</span>
+            <h2>11. ตัวอย่างหน้าจอการทำงานจริง (2/3): ระบบเภสัชกร สติกเกอร์ &amp; ใบนำส่ง</h2>
+            <span class="slide-tag">UI Showcase — Pharmacist</span>
         </div>
-        <div class="grid-4" style="margin: auto 0;">
-            <div class="flow-step" style="border-color:var(--sky);">
-                <div class="flow-num" style="background:var(--sky);">1</div>
-                <h3>แพทย์ (Doctor)</h3>
-                <p style="font-size:14px;">กรอก HN เช็ค Cycle อัตโนมัติ, คำนวณ BSA/GFR, เลือก Regimen/ลดขนาดรายตัว, เลือก Pre-med &amp; Pre-hydration</p>
+        <div class="grid-2" style="gap: 18px;">
+            <div class="ui-window">
+                <div class="ui-chrome">
+                    <div class="ui-dots"><span class="ui-dot" style="background:#ef4444;"></span><span class="ui-dot" style="background:#f59e0b;"></span><span class="ui-dot" style="background:#22c55e;"></span></div>
+                    <div class="ui-url">http://127.0.0.1:8000/pharmacist</div>
+                </div>
+                <div class="ui-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                        <strong style="color:#0f766e; font-size:12px;">ระบบเภสัชกร (Auto-Refresh Real-time)</strong>
+                        <span class="ui-pill" style="background:#7c3aed; color:#fff;">ส่งยา &amp; ใบนำส่ง</span>
+                    </div>
+                    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:5px; padding:4px 6px; margin-bottom:6px; font-size:10px;">
+                        <strong style="color:#dc2626;">ซ่อนหอผู้ป่วย:</strong>
+                        <span class="ui-pill" style="background:#dc2626; color:#fff;">OPD Chemo (ซ่อน)</span>
+                        <span class="ui-pill" style="background:#e2e8f0; color:#334155;">C-6 ชาย 1</span>
+                        <span class="ui-pill" style="background:#e2e8f0; color:#334155;">B-7 หญิง 1</span>
+                        <span class="ui-pill" style="background:#e2e8f0; color:#334155;">นรีเวชฯ</span>
+                    </div>
+                    <table class="ui-mini-tbl">
+                        <thead><tr><th>ผู้ป่วย / หอฯ</th><th>สถานะการทำงาน</th><th>ปุ่มจัดการ</th></tr></thead>
+                        <tbody>
+                            <tr style="background:#fef9c3;">
+                                <td><strong>นางสมศรี ใจดีมาก</strong> (OPD)</td>
+                                <td><span class="ui-pill" style="background:#dc2626; color:#fff;">รอรับคำสั่งใหม่</span></td>
+                                <td><span class="ui-pill" style="background:#16a34a; color:#fff;">Confirm</span></td>
+                            </tr>
+                            <tr style="background:#dcfce7;">
+                                <td><strong>นายวิชัย สุขสวัสดิ์</strong> (C-6)</td>
+                                <td><span class="ui-pill" style="background:#0ea5e9; color:#fff;">เตรียมยาแล้วรอส่ง</span></td>
+                                <td><span class="ui-pill" style="background:#0f172a; color:#fff;">ใบจัดยา A5</span></td>
+                            </tr>
+                            <tr style="background:#dcfce7;">
+                                <td><strong>น.ส.นภาวรรณ ศรีสุข</strong> (นรีเวช)</td>
+                                <td><span class="ui-pill" style="background:#7c3aed; color:#fff;">ส่งยาให้หอผู้ป่วยแล้ว</span><br><small style="color:#6d28d9;">DISP-261204-001</small></td>
+                                <td><span class="ui-pill" style="background:#f59e0b; color:#000;">แก้ไขยา</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:6px; font-size:10px; color:#475569;">
+                        &bull; คลิก <strong>พิมพ์ใบจัดยา A5</strong> → เปลี่ยนเป็น <strong>เตรียมยาแล้วรอส่ง</strong> อัตโนมัติ<br>
+                        &bull; หน้า <strong>ส่งยา &amp; ใบนำส่ง</strong> แสดงเฉพาะเคสที่เตรียมเสร็จแล้ว และไม่ปนเคสเก่าในรอบใหม่
+                    </div>
+                </div>
             </div>
-            <div class="flow-step" style="border-color:var(--teal);">
-                <div class="flow-num" style="background:var(--teal);">2</div>
-                <h3>เภสัชกร (Verify)</h3>
-                <p style="font-size:14px;">รับคำสั่งแบบ Real-time, ตรวจสอบ Pre-med/Hydration &amp; ลำดับให้ยา, กด Confirm แตกวันลง <code>onc_dayrecord</code></p>
-            </div>
-            <div class="flow-step" style="border-color:var(--amber);">
-                <div class="flow-num" style="background:var(--amber);">3</div>
-                <h3>เตรียมยา &amp; ฉลาก</h3>
-                <p style="font-size:14px;">พิมพ์ใบจัดยา A5 แนวนอน และสติกเกอร์ขนาด 9×7 cm แสดงลำดับ <code>1/3, 2/3, 3/3</code> พร้อม Barcode <code>or_id</code></p>
-            </div>
-            <div class="flow-step" style="border-color:var(--navy);">
-                <div class="flow-num" style="background:var(--navy);">4</div>
-                <h3>พยาบาล (Nurse)</h3>
-                <p style="font-size:14px;">ดูรายการยาเฉพาะตรงวัน แยกตามผู้ป่วย: <strong>Pre-med → Pre-hydration → Chemo</strong> และยืนยัน 5 Rights</p>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="ui-sticker-demo">
+                    <div style="background:#0f172a; color:#fff; padding:2px 6px; border-radius:3px; display:flex; justify-content:space-between; font-weight:700;">
+                        <span>สติกเกอร์ขนาดจริง 9 × 7 cm &bull; ลำดับ: 1/2 [ผสมรวม BAG-A]</span>
+                        <span>04/12/2026 (Day 1/1)</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding:3px 0;">
+                        <div><strong>นายวิชัย สุขสวัสดิ์</strong> | HN: 6702002 | C-6 ชาย 1</div>
+                        <div><strong>ID:</strong> OR261204110002</div>
+                    </div>
+                    <div style="border:1.5px solid #dc2626; background:#fff5f5; border-radius:4px; padding:4px 6px; margin:4px 0;">
+                        <div style="display:flex; justify-content:space-between; font-weight:700; color:#dc2626;">
+                            <span>Doxorubicin + Vincristine + Etoposide</span>
+                            <span style="color:#0f172a;">ผสมรวมในถุงเดียว</span>
+                        </div>
+                        <div style="color:#0369a1; font-weight:700;">+ สารผสม: 7.5% NaHCO3 50 mEq (50 mL)</div>
+                        <div><strong>สารน้ำ:</strong> NSS 500 mL (รวม <strong>582.50 mL</strong>) &bull; IV Continuous 24 hr</div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:9px; color:#475569;">
+                        <span>ผู้เตรียม: .............. ผู้ตรวจ: ..............</span>
+                        <span style="font-family:monospace; letter-spacing:2px; font-weight:700; color:#000;">|||| ||| || ||||</span>
+                    </div>
+                </div>
+
+                <div class="ui-window">
+                    <div class="ui-chrome">
+                        <div class="ui-dots"><span class="ui-dot" style="background:#ef4444;"></span><span class="ui-dot" style="background:#f59e0b;"></span><span class="ui-dot" style="background:#22c55e;"></span></div>
+                        <div class="ui-url">/pharmacist/dispatch/DISP-261204-001/print</div>
+                    </div>
+                    <div class="ui-body" style="padding:7px 10px;">
+                        <div style="display:flex; justify-content:space-between; font-weight:700; color:#4c1d95; border-bottom:1.5px solid #4c1d95; padding-bottom:3px;">
+                            <span>ใบนำส่งยาเคมีบำบัด (A4): DISP-261204-001</span>
+                            <span>ส่งออก 09:30 น. (4 ราย / 7 ถุง)</span>
+                        </div>
+                        <div style="font-size:10px; margin-top:4px; color:#334155;">
+                            แยกตามหอผู้ป่วย + รายการถุงยา + ช่องติ๊กตรวจครบ <code>[ ]</code> + ช่องลายเซ็นพยาบาลผู้รับยาและเวลารับ
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="slide-footer">
-            <span>COPS™ Oncology — End-to-End Clinical Workflow</span>
-            <span>3 / 12</span>
+            <span>COPS™ Oncology — Visual Screen Showcase (Pharmacist &amp; Dispatch Module)</span>
+            <span>12 / 15</span>
         </div>
     </section>
 
-    <!-- SLIDE 4: ARCHITECTURE & RBAC -->
+    <!-- SLIDE 13: UI SHOWCASE 3 - NURSE STATION & TAT REPORT -->
     <section class="slide">
         <div class="slide-header">
-            <h2>3. สถาปัตยกรรมระบบและสิทธิ์ผู้ใช้งาน (Architecture &amp; RBAC)</h2>
-            <span class="slide-tag">Architecture</span>
+            <h2>12. ตัวอย่างหน้าจอการทำงานจริง (3/3): ระบบพยาบาล &amp; รายงานสรุปเวลา (TAT)</h2>
+            <span class="slide-tag">UI Showcase — Nurse &amp; Reports</span>
         </div>
-        <div class="grid-2">
-            <div class="card card-navy">
-                <h3>โครงสร้างทางเทคนิค (Tech Stack)</h3>
-                <ul>
-                    <li><strong>Backend:</strong> Laravel 12 Framework (PHP 8.3.30 / MAMP)</li>
-                    <li><strong>Architecture:</strong> Laravel MVC (Controllers + Blade + Fetch AJAX)</li>
-                    <li><strong>Database:</strong> MySQL <code>oncospr</code> (<code>utf8mb4_unicode_ci</code>)</li>
-                    <li><strong>UI &amp; Print:</strong> Bootstrap 5.3 + Print CSS (A5 &amp; 9×7 cm) + JsBarcode</li>
-                    <li><strong>Security:</strong> CSRF Protection, Eloquent Parameter Binding, Role Middleware</li>
-                </ul>
+        <div class="grid-2" style="gap: 18px;">
+            <div class="ui-window">
+                <div class="ui-chrome">
+                    <div class="ui-dots"><span class="ui-dot" style="background:#ef4444;"></span><span class="ui-dot" style="background:#f59e0b;"></span><span class="ui-dot" style="background:#22c55e;"></span></div>
+                    <div class="ui-url">http://127.0.0.1:8000/nurse</div>
+                </div>
+                <div class="ui-body">
+                    <div style="font-weight:700; color:#0369a1; font-size:12px; margin-bottom:6px;">ระบบพยาบาล (แสดงเฉพาะยาตรงวัน — ย่อการ์ดอ่านง่าย)</div>
+                    <div style="border:1px solid #cbd5e1; border-top:3px solid #7c3aed; border-radius:6px; padding:6px 8px; margin-bottom:6px; background:#f8fafc;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div><span class="ui-pill" style="background:#0f172a; color:#fff;">HN: 6702003</span> <strong>น.ส.นภาวรรณ ศรีสุข</strong> (นรีเวชฯ)</div>
+                            <span class="ui-pill" style="background:#7c3aed; color:#fff;">ส่งยาให้หอผู้ป่วยแล้ว (09:30 น.)</span>
+                        </div>
+                        <div style="margin-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:10px;">
+                            <span>สูตร: CarboPaclitaxel (OPD) &bull; BSA 1.56 m²</span>
+                            <div>
+                                <span class="ui-pill" style="background:#1d4ed8; color:#fff;">แสดงรายการยา (2)</span>
+                                <span class="ui-pill" style="background:#16a34a; color:#fff;">ยืนยันรับ/ให้ยา</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="border:1px solid #cbd5e1; border-top:3px solid #0ea5e9; border-radius:6px; padding:6px 8px; margin-bottom:6px; background:#fff;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div><span class="ui-pill" style="background:#0f172a; color:#fff;">HN: 6702002</span> <strong>นายวิชัย สุขสวัสดิ์</strong> (C-6 ชาย 1)</div>
+                            <span class="ui-pill" style="background:#0ea5e9; color:#fff;">เตรียมยาแล้วรอส่ง</span>
+                        </div>
+                        <div style="margin-top:4px; display:flex; justify-content:space-between; align-items:center; font-size:10px;">
+                            <span>สูตร: FOLFIRI (IPD) &bull; BSA 1.78 m²</span>
+                            <span class="ui-pill" style="background:#e2e8f0; color:#64748b;">ล็อก: รอห้องยาส่งยา</span>
+                        </div>
+                    </div>
+                    <div style="border:1px solid #86efac; background:#f0fdf4; border-radius:6px; padding:5px 8px; font-size:10px;">
+                        <strong style="color:#15803d;">บันทึกเวลาเริ่ม–สิ้นสุดจริง:</strong> เมื่อกดยืนยันให้ยา เปิด Modal ระบุ <strong>เริ่ม 10:15 น.</strong> &ndash; <strong>จบ 11:20 น.</strong> พร้อมชื่อพยาบาลและหมายเหตุ
+                    </div>
+                </div>
             </div>
-            <div class="card card-blue">
-                <h3>การแบ่งสิทธิ์ตามบทบาท (<code>onc_users</code>)</h3>
-                <table>
-                    <thead><tr><th>Role</th><th>สิทธิ์การเข้าถึง</th></tr></thead>
-                    <tbody>
-                        <tr><td><span class="badge b-red">Superadmin</span></td><td>ทุกโมดูล + จัดการบัญชีผู้ใช้ (<code>onc_users</code>)</td></tr>
-                        <tr><td><span class="badge" style="background:#e2e8f0;">Admin</span></td><td>แพทย์/เภสัช/พยาบาล + จัดการ <code>medcyto</code> &amp; Regimens</td></tr>
-                        <tr><td><span class="badge b-blue">Doctor</span></td><td>สั่งใช้ยาเคมีบำบัด &amp; ดูประวัติคำสั่ง</td></tr>
-                        <tr><td><span class="badge b-green">Pharmacist</span></td><td>รับคำสั่ง, เตรียมยา, พิมพ์ใบจัดยา/สติกเกอร์</td></tr>
-                        <tr><td><span class="badge b-amber">Nurse</span></td><td>บริหารยารายวันตรงวัน &amp; ยืนยัน 5 Rights</td></tr>
-                    </tbody>
-                </table>
+
+            <div class="ui-window">
+                <div class="ui-chrome">
+                    <div class="ui-dots"><span class="ui-dot" style="background:#ef4444;"></span><span class="ui-dot" style="background:#f59e0b;"></span><span class="ui-dot" style="background:#22c55e;"></span></div>
+                    <div class="ui-url">/reports/orders/OR261204110002/visit-report</div>
+                </div>
+                <div class="ui-body">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                        <strong style="color:#1e3a8a; font-size:12px;">รายงานประวัติการรักษาต่อครั้ง &amp; สรุปเวลา (A4)</strong>
+                        <span class="ui-pill" style="background:#f59e0b; color:#000;">รวม 1 ชม. 18 นาที</span>
+                    </div>
+                    <div class="ui-tat-row">
+                        <div class="ui-tat-step"><strong>1. แพทย์สั่ง</strong><br>08:15 น.</div>
+                        <div class="ui-tat-step"><strong>2. รับคำสั่ง</strong><br>08:28 น.</div>
+                        <div class="ui-tat-step"><strong>3. เตรียมเสร็จ</strong><br>09:05 น.</div>
+                        <div class="ui-tat-step" style="border-color:#7c3aed; background:#f5f3ff;"><strong>4. ส่งหอฯ</strong><br>09:18 น.</div>
+                        <div class="ui-tat-step final"><strong>5. บริหารยา</strong><br>09:33 น.</div>
+                    </div>
+                    <table class="ui-mini-tbl">
+                        <thead><tr><th>แพทย์→รับ</th><th>รับ→เตรียม</th><th>เตรียม→ส่ง</th><th>ส่ง→ให้ยา</th><th style="background:#fef3c7;">รวม TAT</th></tr></thead>
+                        <tbody>
+                            <tr style="text-align:center; font-weight:700;">
+                                <td style="color:#1d4ed8;">13 นาที</td>
+                                <td style="color:#0369a1;">37 นาที</td>
+                                <td style="color:#7c3aed;">13 นาที</td>
+                                <td style="color:#15803d;">15 นาที</td>
+                                <td style="background:#fef3c7; color:#dc2626;">1 ชม. 18 น.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:7px; border:1px solid #fecaca; background:#fff5f5; border-radius:6px; padding:5px 8px; font-size:10px;">
+                        <strong style="color:#dc2626;">Patient Profile &amp; Cumulative Dose Tracker:</strong> รวมยอดขนาดยาสะสมตลอดการรักษาทุก Cycle (<code>mg</code> และ <code>mg/m²</code>) เพื่อเฝ้าระวังพิษสะสม พร้อมพิมพ์ A4 ได้ทุกเบราว์เซอร์
+                    </div>
+                </div>
             </div>
         </div>
         <div class="slide-footer">
-            <span>COPS™ Oncology — System Architecture</span>
-            <span>4 / 12</span>
+            <span>COPS™ Oncology — Visual Screen Showcase (Nurse &amp; Reporting Module)</span>
+            <span>13 / 15</span>
         </div>
     </section>
 
-    <!-- SLIDE 5: DATABASE SCHEMA -->
-    <section class="slide">
-        <div class="slide-header">
-            <h2>4. โครงสร้างฐานข้อมูลหลัก (Database Schema: <code>oncospr</code>)</h2>
-            <span class="slide-tag">Database (15 Tables)</span>
-        </div>
-        <div class="grid-2">
-            <div class="card card-blue">
-                <h3>กลุ่มตารางคำสั่งใช้ยา (Transactions)</h3>
-                <table>
-                    <thead><tr><th>ตาราง</th><th>หน้าที่หลัก</th></tr></thead>
-                    <tbody>
-                        <tr><td><code>order_h</code></td><td>หัวใบสั่งยา (HN, BSA, GFR, Regimen, Cycle, % ลด, สถานะ Confirm)</td></tr>
-                        <tr><td><code>order_d</code></td><td>รายการยาเคมีบำบัด (<code>or_orderno</code>, <code>or_reduce_pct</code>, Final Dose, Working Vol)</td></tr>
-                        <tr><td><code>onc_dayrecord</code></td><td>ตารางแตกคำสั่งรายวัน (<code>or_daterec</code>, สถานะเตรียม/ส่งมอบยา)</td></tr>
-                        <tr><td><code>order_supportive_meds</code></td><td>รายการ Pre-med / Pre-hydration ที่แพทย์สั่งจริงต่อใบสั่งยา</td></tr>
-                    </tbody>
-                </table>
+    <!-- SLIDE 14: DEVELOPMENT TIMELINE -->
+        <section class="slide">
+            <div class="slide-header">
+                <h2>10. สรุปความคืบหน้าการพัฒนา (Development Log v1.0 – v3.3)</h2>
+                <span class="slide-tag">Changelog</span>
             </div>
-            <div class="card card-green">
-                <h3>กลุ่มตารางข้อมูลหลัก (Master Data)</h3>
-                <table>
-                    <thead><tr><th>ตาราง</th><th>หน้าที่หลัก</th></tr></thead>
-                    <tbody>
-                        <tr><td><code>medcyto</code></td><td>บัญชียาเคมีบำบัด (ความเข้มข้น <code>dg_conc</code>, ราคา, High-Alert)</td></tr>
-                        <tr><td><code>reg_h</code> / <code>reg_d</code></td><td>สูตรยาเคมีบำบัดมาตรฐาน + ลำดับการให้ยา (<code>rd_orderno</code>)</td></tr>
-                        <tr><td><code>supportive_meds</code></td><td>บัญชียา Pre-med (11 ตัว) &amp; Pre-hydration (6 ตัว) + ปุ่มขนาดยาด่วน</td></tr>
-                        <tr><td><code>regimen_supportive_meds</code></td><td>ตารางผูกค่าเริ่มต้น Pre-med &amp; Pre-hydration กับแต่ละ Regimen</td></tr>
-                        <tr><td><code>onc_users</code> &amp; Lookups</td><td>ผู้ใช้ + <code>units</code>, <code>solutions</code>, <code>routes</code>, <code>timing</code>, <code>wardtbls</code></td></tr>
-                    </tbody>
-                </table>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:90px;">เวอร์ชัน</th>
+                        <th style="width:120px;">วันที่</th>
+                        <th>ความสามารถที่พัฒนาและส่งมอบแล้ว</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>v1.0</strong></td>
+                        <td>16 พ.ย. 2026</td>
+                        <td>วางโครงสร้าง Database <code>oncospr</code>, ระบบ Auth/RBAC 5 สิทธิ์, โมดูล แพทย์ / เภสัชกร /
+                            พยาบาล / Regimen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.1</strong></td>
+                        <td>17 พ.ย. 2026</td>
+                        <td>หน้าพยาบาลแสดงเฉพาะยาตรงวัน + จัดกลุ่มตาม HN/ชื่อผู้ป่วย + รายการยาย่อย</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.2</strong></td>
+                        <td>18 พ.ย. 2026</td>
+                        <td>กรองวันที่ (Default = วันนี้) หน้าแพทย์ &amp; เภสัชกร + สร้างระบบ CRUD ข้อมูลยา
+                            <code>medcyto</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.3</strong></td>
+                        <td>18 พ.ย. 2026</td>
+                        <td>สติกเกอร์ 9×7 cm + ลำดับการให้ยาอัตโนมัติ (<code>1/3, 2/3, 3/3</code>) + Barcode
+                            <code>or_id</code> + Auto-Check Cycle จาก HN + หน้าหลักยอดรายวัน</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.4</strong></td>
+                        <td>20 พ.ย. 2026</td>
+                        <td>ปรับลดขนาดยาเฉพาะรายตัว + ระบบ <strong>Pre-medication</strong> (11 รายการ) ผูกตาม Regimen
+                            ครบ 3 ฝ่าย</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.5</strong></td>
+                        <td>20 พ.ย. 2026</td>
+                        <td>ระบบ <strong>Pre-hydration</strong> (6 รายการ) ผูกอัตโนมัติกับสูตร Cisplatin/AC ครบ 3 ฝ่าย +
+                            เอกสารและสไลด์ชุดเผยแพร่</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.6</strong></td>
+                        <td>20 พ.ย. 2026</td>
+                        <td>ระบบ <strong>Post-medication (MESNA Auto-Calculator 60–120% แบ่ง 3 ครั้ง 0-3-6 ชม.)</strong>
+                            พร้อมตัวเลือกชั่วโมง 0 (ผสมในขวดยาเลย / แยกผสม NSS ต่างหาก) ครบ 3 ฝ่าย</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.7</strong></td>
+                        <td>20 พ.ย. 2026</td>
+                        <td>ระบบ <strong>Post-hydration</strong> (NSS, 5% D/NSS, KCl, MgSO4, Furosemide, Oral Hydration)
+                            ผูกอัตโนมัติตาม Regimen ครบ 3 ฝ่าย</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.8</strong></td>
+                        <td>20 พ.ย. 2026</td>
+                        <td>ระบบ <strong>Home-medication</strong> 11 รายการ (รวม Lorazepam 0.5 mg) ผูกอัตโนมัติตาม
+                            Regimen ครบทั้ง แพทย์ / เภสัชกร / พยาบาล</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.9</strong></td>
+                        <td>21 พ.ย. 2026</td>
+                        <td>จัดการสูตรยา <strong>Regimen แบบ 5 แท็บ</strong> กำหนด Pre-med, Pre-hyd, Post-med (MESNA),
+                            Post-hyd, Home-med + <strong>Searchable Dropdown ค้นหาสูตรยา</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>v1.10</strong></td>
+                        <td>21 พ.ย. 2026</td>
+                        <td>เพิ่มปุ่มพิมพ์ <strong>ใบสั่งยาเคมีบำบัดเต็มรูปแบบ (A4)</strong> ในหน้าแพทย์ เรียงครบ
+                            Pre-med → Pre-hyd → Chemo → Post-hyd → Post-med → Home-med</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v2.0</strong></td>
+                        <td>22 พ.ย. 2026</td>
+                        <td><strong>Multi-Drug Admixture &amp; Unlimited Additives:</strong>
+                            รองรับผสมยาเคมีบำบัดหลายตัวลงถุงเดียวกัน (<code>BAG-A</code>–<code>BAG-D</code>) +
+                            ผสมสารอื่นในขวดไม่จำกัด (<code>NaHCO3</code>, <code>Mannitol</code>, <code>KCl</code>,
+                            พิมพ์เอง) รวมพิมพ์เป็น <strong>1 สติกเกอร์ (9×7 cm)</strong>,
+                            <strong>ผสานเซลล์ถุงรวมในใบจัดยา (A5)</strong> และใบสั่งยา A4 ครบ 3 ฝ่าย</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v2.1</strong></td>
+                        <td>22 พ.ย. 2026</td>
+                        <td><strong>Pharmacist Order Edit &amp; A4 Print:</strong>
+                            หน้าแก้ไขคำสั่งยาเคมีบำบัดสำหรับเภสัชกรหลังปรึกษาแพทย์ (ปรับขนาดยา/%ลด/ถุงรวม/สารผสม/วันที่)
+                            พร้อม <strong>Intervention Note</strong>, แตก <code>onc_dayrecord</code> อัตโนมัติ และปุ่ม
+                            <strong>พิมพ์ใบสั่งยา (A4)</strong> รูปแบบเดียวกับแพทย์</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v2.2</strong></td>
+                        <td>22 พ.ย. 2026</td>
+                        <td><strong>Order Cancellation &amp; 9×7 cm Thermal Sticker Page:</strong>
+                            ระบบยกเลิกคำสั่งใช้ยาสำหรับแพทย์/เภสัชกร (ไม่ลบข้อมูล ตัดออกจากพยาบาล/สติกเกอร์อัตโนมัติ) +
+                            ตั้งค่าหน้ากระดาษพิมพ์สติกเกอร์ <code>9cm × 7cm</code> (1 ดวง/หน้า)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v2.3</strong></td>
+                        <td>22 พ.ย. 2026</td>
+                        <td><strong>4-Stage Pharmacy-to-Nurse Handoff:</strong> เพิ่มสถานะ
+                            <strong>เตรียมยาแล้วรอส่ง</strong> และ <strong>กำลังส่งยาไปหอผู้ป่วย</strong>
+                            (<code>or_dispatch</code> + Timestamp) เชื่อมโยงหน้าเภสัชกรและหน้าพยาบาลแบบครบวงจร</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v2.4</strong></td>
+                        <td>22 พ.ย. 2026</td>
+                        <td><strong>Patient Profile &amp; Per-Visit TAT Report:</strong> หน้า <strong>Profile
+                                การรับยาผู้ป่วย</strong> (แพทย์ &amp; เภสัชกร) พร้อม <strong>Cumulative Dose
+                                Tracker</strong> และ <strong>รายงานประวัติการรักษาต่อครั้ง (A4)</strong> แสดงเส้นเวลา 5
+                            ขั้นตอนและสรุปเวลา (TAT) แพทย์→เภสัชกร→พยาบาล</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v2.5</strong></td>
+                        <td>4 ธ.ค. 2026</td>
+                        <td><strong>Nurse Start–End Time &amp; A4 Print Support:</strong>
+                            บันทึก/ปรับเวลาเริ่ม–สิ้นสุดการให้ยาจริง (<code>or_admin_end_at</code>) บนหน้าพยาบาล +
+                            ปรับปรุงการพิมพ์กระดาษ A4 ในหน้ารายงานการรักษาและเพิ่มปุ่มพิมพ์ A4 ในหน้า Profile
+                            ผู้ป่วยรองรับ Safari/Chrome</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v3.0</strong></td>
+                        <td>4 ธ.ค. 2026</td>
+                        <td><strong>SPR Hospital Standing Orders (76 Regimens):</strong> นำเข้าสูตรยาจริงครบทั้ง
+                            <strong>53 OPD + 23 IPD</strong>, เพิ่มยาเคมี/ยามุ่งเป้าใหม่ <strong>19 ชนิด</strong>, ปรับ
+                            Pre-med/Hydration/Home-med (<strong>Famotidine 40 mg PO</strong>,
+                            <strong>Olanzapine</strong>), รองรับ <code>mg/kg</code>, ไฮไลต์สีเขียวอ่อน
+                            (รับแล้ว)/เหลืองอ่อน (รอรับ) + กรองเลือก/ซ่อนหอผู้ป่วย</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v3.1</strong></td>
+                        <td>4 ธ.ค. 2026</td>
+                        <td><strong>Batch Dispatch &amp; Nurse Safety Lock:</strong> พิมพ์ใบจัดยา→เปลี่ยนเป็น
+                            <strong>เตรียมยาแล้วรอส่ง</strong> อัตโนมัติ, หน้าทำใบนำส่งแสดงเฉพาะเคสที่เตรียมแล้ว,
+                            ออกใบนำส่ง A4→เปลี่ยนเป็น <strong>ส่งยาให้หอผู้ป่วยแล้ว</strong>
+                            และล็อกปุ่มพยาบาลจนกว่าจะส่งยาแล้ว</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v3.2</strong></td>
+                        <td>4 ธ.ค. 2026</td>
+                        <td><strong>Executive Analytics &amp; KPI Center:</strong> ศูนย์รายงานสถิติ 6 หมวด
+                            (ปริมาณการใช้ยา/Vial, จัดอันดับ Regimen, สารน้ำ/Additives/Supportive Meds, TAT KPI 5 ขั้นตอน
+                            OPD vs IPD, ปริมาณงานหอผู้ป่วย &amp; รอบจัดส่ง, ความปลอดภัย &amp; Intervention) พร้อมหน้า
+                            <strong>ภาพก่อนพิมพ์ขนาด A4 แยกทุกรายงาน</strong> (หัวกระดาษ/ช่องลงนาม) และส่งออก Excel CSV (สิทธิ์ SuperAdmin / Admin)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>v3.3</strong></td>
+                        <td>4 ธ.ค. 2026</td>
+                        <td><strong>Vial Sharing &amp; Cost Savings Report:</strong> เพิ่มหมวดที่ 7 รายงาน
+                            <strong>มูลค่าการประหยัดยาจากการผสมรวมศูนย์ (Same-Day Vial Sharing)</strong> เทียบจ่ายแยก vs
+                            แชร์ขวดรายวัน (ขวด, <code>mg</code> สูญเสีย, บาท) พร้อมหน้าภาพก่อนพิมพ์ A4 และส่งออก Excel CSV</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="slide-footer">
+                <span>COPS™ Oncology — Iterative Development History</span>
+                <span>14 / 15</span>
             </div>
-        </div>
-        <div class="slide-footer">
-            <span>COPS™ Oncology — Relational Database Design</span>
-            <span>5 / 12</span>
-        </div>
-    </section>
+        </section>
 
-    <!-- SLIDE 6: DOCTOR MODULE (ORDERING & CALCULATION) -->
-    <section class="slide">
-        <div class="slide-header">
-            <h2>5. ระบบแพทย์ (Doctor Ordering) — การคำนวณและปรับลดขนาดยา</h2>
-            <span class="slide-tag">Doctor Module</span>
-        </div>
-        <div class="grid-2">
-            <div class="card card-blue">
-                <h3>ความสามารถหลักในการสั่งใช้ยา</h3>
-                <ul>
-                    <li><strong>กรองวันที่แสดงผล:</strong> หน้า <code>doctor/index</code> แสดงเฉพาะคำสั่งของวันที่เลือก (Default = วันนี้)</li>
-                    <li><strong>Auto-Check Cycle จาก HN:</strong> ค้นหาประวัติเก่าและเติม <code>Cycle ถัดไป</code> อัตโนมัติ (แพทย์แก้ไขได้)</li>
-                    <li><strong>คำนวณอัตโนมัติ:</strong> BSA (Mosteller), GFR (Cockcroft-Gault), Calvert Formula สำหรับ Carboplatin</li>
-                    <li><strong>Clinical Dose Banding:</strong> ปัดขนาดยาภายใน ±5% หรือตามปริมาตร Syringe (0.2 / 0.5 mL)</li>
-                </ul>
+        <!-- SLIDE 12: NEXT STEPS & HOSXP ROADMAP -->
+        <section class="slide slide-cover">
+            <div class="slide-header" style="border-bottom-color:rgba(255,255,255,0.2);">
+                <h2 style="color:#fff;">11. แผนการพัฒนาระยะถัดไป (Next Steps &amp; Roadmap)</h2>
+                <span class="slide-tag" style="background:rgba(255,255,255,0.18); color:#fff;">Future Roadmap</span>
             </div>
-            <div class="card card-amber">
-                <h3>การปรับลดขนาดยาและสั่งยาแบบยืดหยุ่น</h3>
-                <ul>
-                    <li><strong>ลดขนาดยาทั้งสูตร (Global Reduction):</strong> ปุ่มลัด <code>0% ถึง -50%</code> ปรับทุกตัวยาพร้อมกัน</li>
-                    <li><strong>ลดขนาดยาเฉพาะตัว (Per-Drug Reduction):</strong> ปรับลด <code>%</code> แยกทีละตัวยาได้อิสระ พร้อมบันทึกเหตุผลทางคลินิก</li>
-                    <li><strong>ON/OFF ยาในสูตร &amp; สั่งอิสระ (CUSTOM):</strong> ยกเว้นยาบางตัวหรือเพิ่มตัวยาเองได้</li>
-                    <li><strong>ลำดับการให้ยา:</strong> ดึงอัตโนมัติจากสูตรยา Regimen (<code>rd_orderno</code>)</li>
-                </ul>
+            <div class="grid-3" style="margin:auto 0;">
+                <div class="card"
+                    style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">
+                    <h3 style="color:#7dd3fc;">1. เติมราคาทุนยาครบ 100%</h3>
+                    <p style="font-size:15px;">กรอกราคาทุนต่อขวด (<code>dg_price</code>) ของยาใหม่ 19 ชนิดในหน้า
+                        <code>/medcyto</code> เพื่อให้รายงาน <strong>Vial Sharing &amp; Cost Savings</strong>
+                        คำนวณมูลค่าประหยัดครอบคลุมทุกสูตรยา</p>
+                </div>
+                <div class="card"
+                    style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">
+                    <h3 style="color:#7dd3fc;">2. ขยายสิทธิ์รายงานผู้บริหาร</h3>
+                    <p style="font-size:15px;">เปิดสิทธิ์เข้าถึงศูนย์รายงานสถิติ 7 หมวด
+                        (<code>/reports/analytics</code>) ให้หัวหน้ากลุ่มงานและทีมสหสาขาวิชาชีพตามนโยบายโรงพยาบาล</p>
+                </div>
+                <div class="card"
+                    style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">
+                    <h3 style="color:#fde047;">3. Phase 4.0: HOSxP Integration</h3>
+                    <p style="font-size:15px;">เชื่อมต่อฐานข้อมูล <strong>HOSxP</strong> (Read-Only) ดึงชื่อผู้ป่วย,
+                        น้ำหนัก/ส่วนสูง, ผล Lab (SCr/CBC) และประวัติแพ้ยาอัตโนมัติเมื่อได้รับอนุมัติ</p>
+                </div>
             </div>
-        </div>
-        <div class="slide-footer">
-            <span>COPS™ Oncology — Doctor Ordering System</span>
-            <span>6 / 12</span>
-        </div>
-    </section>
+            <div class="slide-footer">
+                <span>ขอบคุณครับ — COPS™ Oncology Development Team (SPR Hospital)</span>
+                <span>15 / 15</span>
+            </div>
+        </section>
 
-    <!-- SLIDE 7: PRE-MEDICATION & PRE-HYDRATION -->
-    <section class="slide">
-        <div class="slide-header">
-            <h2>6. ระบบ Pre-medication &amp; Pre-hydration อัตโนมัติตาม Regimen</h2>
-            <span class="slide-tag">Supportive Care</span>
-        </div>
-        <div class="grid-2">
-            <div class="card card-blue">
-                <h3>ส่วนที่ 3: Pre-medication (11 รายการ)</h3>
-                <p><strong>Antiemetics (6):</strong> Ondansetron inj. *(ปรับเพิ่มขนาด 8/12/16/24 mg ได้)*, Dexamethasone inj., Olanzapine tab., Metoclopramide inj., Palonosetron inj., Aprepitant tab.</p>
-                <p style="margin-top:8px;"><strong>Anti-Hypersensitivity (5):</strong> Famotidine tab., CPM inj., Hydrocortisone inj., Atropine inj., Paracetamol 500 mg. tab</p>
-            </div>
-            <div class="card card-green">
-                <h3>ส่วนที่ 4: Pre-hydration (6 รายการ)</h3>
-                <p><strong>สารน้ำ &amp; อิเล็กโทรไลต์:</strong> 0.9% NaCl (NSS 500/1,000 mL), 5% D/NSS, KCl inj. (10/20/40 mEq), MgSO4 inj. (1/2 g), 20% Mannitol, Furosemide inj.</p>
-                <p style="margin-top:8px;"><strong>Auto-Mapping:</strong> เมื่อเลือกสูตรเช่น <code>Pacli+Carbo</code> หรือ <code>Cisplatin+5FU</code> ระบบเปิดค่าเริ่มต้นให้ทันที และแพทย์เปิด/ปิดหรือปรับขนาดได้ทุกตัว แสดงผลครบทั้ง แพทย์ / เภสัชกร / พยาบาล</p>
-            </div>
-        </div>
-        <div class="slide-footer">
-            <span>COPS™ Oncology — Supportive Medication Protocol</span>
-            <span>7 / 12</span>
-        </div>
-    </section>
+    </div>
 
-    <!-- SLIDE 8: PHARMACIST MODULE -->
-    <section class="slide">
-        <div class="slide-header">
-            <h2>7. ระบบเภสัชกร (Pharmacist Station) — รับคำสั่งและเตรียมยา</h2>
-            <span class="slide-tag">Pharmacist Module</span>
-        </div>
-        <div class="grid-2">
-            <div class="card card-green">
-                <h3>การตรวจสอบและรับคำสั่งแบบ Real-time</h3>
-                <ul>
-                    <li><strong>กรองตามวันที่ (Default = วันนี้)</strong> พร้อม <strong>Auto-Refresh Polling ทุก 5 วินาที</strong></li>
-                    <li>ตรวจสอบรายการ <strong>Pre-medication</strong>, <strong>Pre-hydration</strong>, BSA/GFR และเหตุผลลดขนาดยา</li>
-                    <li><strong>กำหนดลำดับการให้ยา (`or_orderno`):</strong> กรณีแพทย์สั่งแบบไม่มี Regimen (`CUSTOM`) เภสัชกรกรอกลำดับได้ทันทีในหน้ารายละเอียด</li>
-                    <li><strong>กด Confirm รับคำสั่ง:</strong> ระบบแตกคำสั่งรายวันลง <code>onc_dayrecord</code> ตามช่วง <code>or_start - or_stop</code> อัตโนมัติ</li>
-                </ul>
-            </div>
-            <div class="card card-navy">
-                <h3>ระบบงานพิมพ์ทางเภสัชกรรม</h3>
-                <ul>
-                    <li><strong>ใบจัดยา Working Formula (A5 แนวนอน):</strong> แสดงปริมาตรดูดยา (<code>mL</code>) และปริมาตรรวม</li>
-                    <li><strong>สติกเกอร์มาตรฐาน 9 × 7 cm ทุกดวง:</strong>
-                        <ul>
-                            <li>สติกเกอร์สรุปรายการยาประจำวัน (+1 ดวง/คนไข้) พร้อม <strong>Barcode <code>or_id</code></strong> ด้านล่าง</li>
-                            <li>สติกเกอร์ยารายขวด แสดง <strong>ลำดับการให้ยา <code>1/3, 2/3, 3/3</code></strong></li>
-                        </ul>
-                    </li>
-                    <li>เลือกพิมพ์ <strong>ทั้งหมดทุกคน</strong>, <strong>เฉพาะรายคนไข้</strong>, หรือ <strong>ทีละดวง</strong> ได้ทันที</li>
-                </ul>
-            </div>
-        </div>
-        <div class="slide-footer">
-            <span>COPS™ Oncology — Pharmacist Station</span>
-            <span>8 / 12</span>
-        </div>
-    </section>
+    <div class="controls">
+        <button onclick="prevSlide()"><i class="bi bi-arrow-left"></i> ก่อนหน้า</button>
+        <button onclick="nextSlide()">ถัดไป <i class="bi bi-arrow-right"></i></button>
+        <button onclick="window.print()"><i class="bi bi-printer-fill"></i> พิมพ์ / PDF</button>
+    </div>
 
-    <!-- SLIDE 9: NURSE MODULE -->
-    <section class="slide">
-        <div class="slide-header">
-            <h2>8. ระบบพยาบาล (Nurse Station) — บริหารยาข้างเตียง</h2>
-            <span class="slide-tag">Nurse Module</span>
-        </div>
-        <div class="grid-2">
-            <div class="card card-blue">
-                <h3>การแสดงผลเพื่อความปลอดภัยสูงสุด</h3>
-                <ul>
-                    <li><strong>แสดงเฉพาะยาที่ให้ตรงวัน (Default = วันนี้):</strong> ไม่นำรายการยาของวันถัดไปมาแสดงปะปน ลดความสับสนหน้างาน</li>
-                    <li><strong>จัดกลุ่มตามผู้ป่วย:</strong> หัวการ์ดแสดง <strong>HN และ ชื่อ-นามสกุลผู้ป่วย</strong> หอผู้ป่วย, Regimen, BSA/GFR</li>
-                    <li><strong>ลำดับการบริหารยาชัดเจน:</strong> แสดงแถบ <strong>1. Pre-medication → 2. Pre-hydration → 3. ตารางยาเคมีบำบัดย่อย</strong> เรียงตามลำดับ <code>#1, #2, #3</code></li>
-                </ul>
-            </div>
-            <div class="card card-green">
-                <h3>การยืนยันการบริหารยา (5 Rights)</h3>
-                <ul>
-                    <li>แสดงข้อควรระวังพิเศษ (<strong>High-Alert / Vesicant / Filter</strong>) แยกชัดเจนในแต่ละตัวยา</li>
-                    <li>แสดงสถานะการเตรียมยาจากห้องผสมยาแบบ Real-time (กำลังเตรียม / เตรียมพร้อมใช้ / บริหารแล้ว)</li>
-                    <li>ยืนยันรับ/บริหารยาได้ทั้งแบบ <strong>รายขวด</strong> และปุ่ม <strong>ยืนยันครบทุกรายการวันนี้</strong> ของผู้ป่วยรายนั้น</li>
-                </ul>
-            </div>
-        </div>
-        <div class="slide-footer">
-            <span>COPS™ Oncology — Nurse Administration Station</span>
-            <span>9 / 12</span>
-        </div>
-    </section>
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let current = 0;
 
-    <!-- SLIDE 10: MASTER DATA & HOME DASHBOARD -->
-    <section class="slide">
-        <div class="slide-header">
-            <h2>9. หน้าหลัก (Home) และระบบจัดการข้อมูลหลัก (Admin)</h2>
-            <span class="slide-tag">Admin &amp; Dashboard</span>
-        </div>
-        <div class="grid-3">
-            <div class="card card-blue">
-                <h3>หน้าหลัก (<code>home.blade</code>)</h3>
-                <p>แสดงเฉพาะสิทธิ์ของแต่ละวิชาชีพ ตัวเลขหลักแสดง <strong>ยอดเฉพาะวันปัจจุบัน</strong> และยอดสะสมทั้งหมดเป็นตัวอักษรขนาดเล็กด้านล่าง</p>
-            </div>
-            <div class="card card-red">
-                <h3>จัดการยา <code>medcyto</code></h3>
-                <p>CRUD ข้อมูลยาเคมีบำบัดครบถ้วน (เฉพาะ Admin/Superadmin) ตรวจสอบความเข้มข้น &gt; 0 และป้องกันการลบยาที่ถูกใช้งานในสูตรหรือใบสั่งยาแล้ว</p>
-            </div>
-            <div class="card card-amber">
-                <h3>จัดการสูตร Regimen</h3>
-                <p>สร้างและแก้ไขสูตรยาเคมีบำบัดพร้อมระบบ <strong>รันลำดับการให้ยาอัตโนมัติ (1..N)</strong> ปุ่มเลื่อนแถว <code>▲/▼</code> และแก้ไขลำดับได้ตลอดเวลา</p>
-            </div>
-        </div>
-        <div class="slide-footer">
-            <span>COPS™ Oncology — Administration &amp; Master Data</span>
-            <span>10 / 12</span>
-        </div>
-    </section>
+        function showSlide(index) {
+            slides[current].classList.remove('active');
+            current = (index + slides.length) % slides.length;
+            slides[current].classList.add('active');
+        }
+        function nextSlide() { showSlide(current + 1); }
+        function prevSlide() { showSlide(current - 1); }
 
-    <!-- SLIDE 11: DEVELOPMENT TIMELINE -->
-    <section class="slide">
-        <div class="slide-header">
-            <h2>10. สรุปความคืบหน้าการพัฒนา (Development Log v1.0 – v2.4)</h2>
-            <span class="slide-tag">Changelog</span>
-        </div>
-        <table>
-            <thead>
-                <tr><th style="width:90px;">เวอร์ชัน</th><th style="width:120px;">วันที่</th><th>ความสามารถที่พัฒนาและส่งมอบแล้ว</th></tr>
-            </thead>
-            <tbody>
-                <tr><td><strong>v1.0</strong></td><td>16 พ.ย. 2026</td><td>วางโครงสร้าง Database <code>oncospr</code>, ระบบ Auth/RBAC 5 สิทธิ์, โมดูล แพทย์ / เภสัชกร / พยาบาล / Regimen</td></tr>
-                <tr><td><strong>v1.1</strong></td><td>17 พ.ย. 2026</td><td>หน้าพยาบาลแสดงเฉพาะยาตรงวัน + จัดกลุ่มตาม HN/ชื่อผู้ป่วย + รายการยาย่อย</td></tr>
-                <tr><td><strong>v1.2</strong></td><td>18 พ.ย. 2026</td><td>กรองวันที่ (Default = วันนี้) หน้าแพทย์ &amp; เภสัชกร + สร้างระบบ CRUD ข้อมูลยา <code>medcyto</code></td></tr>
-                <tr><td><strong>v1.3</strong></td><td>18 พ.ย. 2026</td><td>สติกเกอร์ 9×7 cm + ลำดับการให้ยาอัตโนมัติ (<code>1/3, 2/3, 3/3</code>) + Barcode <code>or_id</code> + Auto-Check Cycle จาก HN + หน้าหลักยอดรายวัน</td></tr>
-                <tr><td><strong>v1.4</strong></td><td>20 พ.ย. 2026</td><td>ปรับลดขนาดยาเฉพาะรายตัว + ระบบ <strong>Pre-medication</strong> (11 รายการ) ผูกตาม Regimen ครบ 3 ฝ่าย</td></tr>
-                <tr><td><strong>v1.5</strong></td><td>20 พ.ย. 2026</td><td>ระบบ <strong>Pre-hydration</strong> (6 รายการ) ผูกอัตโนมัติกับสูตร Cisplatin/AC ครบ 3 ฝ่าย + เอกสารและสไลด์ชุดเผยแพร่</td></tr>
-                <tr><td><strong>v1.6</strong></td><td>20 พ.ย. 2026</td><td>ระบบ <strong>Post-medication (MESNA Auto-Calculator 60–120% แบ่ง 3 ครั้ง 0-3-6 ชม.)</strong> พร้อมตัวเลือกชั่วโมง 0 (ผสมในขวดยาเลย / แยกผสม NSS ต่างหาก) ครบ 3 ฝ่าย</td></tr>
-                <tr><td><strong>v1.7</strong></td><td>20 พ.ย. 2026</td><td>ระบบ <strong>Post-hydration</strong> (NSS, 5% D/NSS, KCl, MgSO4, Furosemide, Oral Hydration) ผูกอัตโนมัติตาม Regimen ครบ 3 ฝ่าย</td></tr>
-                <tr><td><strong>v1.8</strong></td><td>20 พ.ย. 2026</td><td>ระบบ <strong>Home-medication</strong> 11 รายการ (รวม Lorazepam 0.5 mg) ผูกอัตโนมัติตาม Regimen ครบทั้ง แพทย์ / เภสัชกร / พยาบาล</td></tr>
-                <tr><td><strong>v1.9</strong></td><td>21 พ.ย. 2026</td><td>จัดการสูตรยา <strong>Regimen แบบ 5 แท็บ</strong> กำหนด Pre-med, Pre-hyd, Post-med (MESNA), Post-hyd, Home-med + <strong>Searchable Dropdown ค้นหาสูตรยา</strong></td></tr>
-                <tr><td><strong>v1.10</strong></td><td>21 พ.ย. 2026</td><td>เพิ่มปุ่มพิมพ์ <strong>ใบสั่งยาเคมีบำบัดเต็มรูปแบบ (A4)</strong> ในหน้าแพทย์ เรียงครบ Pre-med → Pre-hyd → Chemo → Post-hyd → Post-med → Home-med</td></tr>
-                <tr><td><strong>v2.0</strong></td><td>22 พ.ย. 2026</td><td><strong>Multi-Drug Admixture &amp; Unlimited Additives:</strong> รองรับผสมยาเคมีบำบัดหลายตัวลงถุงเดียวกัน (<code>BAG-A</code>–<code>BAG-D</code>) + ผสมสารอื่นในขวดไม่จำกัด (<code>NaHCO3</code>, <code>Mannitol</code>, <code>KCl</code>, พิมพ์เอง) รวมพิมพ์เป็น <strong>1 สติกเกอร์ (9×7 cm)</strong>, <strong>ผสานเซลล์ถุงรวมในใบจัดยา (A5)</strong> และใบสั่งยา A4 ครบ 3 ฝ่าย</td></tr>
-                <tr><td><strong>v2.1</strong></td><td>22 พ.ย. 2026</td><td><strong>Pharmacist Order Edit &amp; A4 Print:</strong> หน้าแก้ไขคำสั่งยาเคมีบำบัดสำหรับเภสัชกรหลังปรึกษาแพทย์ (ปรับขนาดยา/%ลด/ถุงรวม/สารผสม/วันที่) พร้อม <strong>Intervention Note</strong>, แตก <code>onc_dayrecord</code> อัตโนมัติ และปุ่ม <strong>พิมพ์ใบสั่งยา (A4)</strong> รูปแบบเดียวกับแพทย์</td></tr>
-                <tr><td><strong>v2.2</strong></td><td>22 พ.ย. 2026</td><td><strong>Order Cancellation &amp; 9×7 cm Thermal Sticker Page:</strong> ระบบยกเลิกคำสั่งใช้ยาสำหรับแพทย์/เภสัชกร (ไม่ลบข้อมูล ตัดออกจากพยาบาล/สติกเกอร์อัตโนมัติ) + ตั้งค่าหน้ากระดาษพิมพ์สติกเกอร์ <code>9cm × 7cm</code> (1 ดวง/หน้า)</td></tr>
-                <tr><td><strong>v2.3</strong></td><td>22 พ.ย. 2026</td><td><strong>4-Stage Pharmacy-to-Nurse Handoff:</strong> เพิ่มสถานะ <strong>เตรียมยาแล้วรอส่ง</strong> และ <strong>กำลังส่งยาไปหอผู้ป่วย</strong> (<code>or_dispatch</code> + Timestamp) เชื่อมโยงหน้าเภสัชกรและหน้าพยาบาลแบบครบวงจร</td></tr>
-                <tr><td><strong>v2.4</strong></td><td>22 พ.ย. 2026</td><td><strong>Patient Profile &amp; Per-Visit TAT Report:</strong> หน้า <strong>Profile การรับยาผู้ป่วย</strong> (แพทย์ &amp; เภสัชกร) พร้อม <strong>Cumulative Dose Tracker</strong> และ <strong>รายงานประวัติการรักษาต่อครั้ง (A4)</strong> แสดงเส้นเวลา 5 ขั้นตอนและสรุปเวลา (TAT) แพทย์→เภสัชกร→พยาบาล</td></tr>
-            </tbody>
-        </table>
-        <div class="slide-footer">
-            <span>COPS™ Oncology — Iterative Development History</span>
-            <span>11 / 12</span>
-        </div>
-    </section>
-
-    <!-- SLIDE 12: NEXT STEPS & HOSXP ROADMAP -->
-    <section class="slide slide-cover">
-        <div class="slide-header" style="border-bottom-color:rgba(255,255,255,0.2);">
-            <h2 style="color:#fff;">11. แผนการพัฒนาระยะถัดไป (Next Steps &amp; Roadmap)</h2>
-            <span class="slide-tag" style="background:rgba(255,255,255,0.18); color:#fff;">Future Roadmap</span>
-        </div>
-        <div class="grid-3" style="margin:auto 0;">
-            <div class="card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">
-                <h3 style="color:#7dd3fc;">Phase 1.6: Post-hydration</h3>
-                <p style="font-size:15px;">เพิ่มระบบสารน้ำและอิเล็กโทรไลต์หลังให้เคมีบำบัด เชื่อมโยงกับ Regimen และแสดงผลครบทั้ง 3 ฝ่าย</p>
-            </div>
-            <div class="card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">
-                <h3 style="color:#7dd3fc;">Phase 1.7: Home-medication</h3>
-                <p style="font-size:15px;">เพิ่มระบบยากลับบ้าน (Delayed Antiemetics / Supportive meds) พร้อมคำแนะนำผู้ป่วย</p>
-            </div>
-            <div class="card" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.25); color:#fff;">
-                <h3 style="color:#fde047;">Phase 2.0: HOSxP Integration</h3>
-                <p style="font-size:15px;">เชื่อมต่อฐานข้อมูล <strong>HOSxP</strong> (Read-Only) ดึงชื่อผู้ป่วย, น้ำหนัก/ส่วนสูง, ผล Lab (SCr/CBC) และประวัติแพ้ยาอัตโนมัติเมื่อได้รับอนุมัติ</p>
-            </div>
-        </div>
-        <div class="slide-footer">
-            <span>ขอบคุณครับ — COPS™ Oncology Development Team (SPR Hospital)</span>
-            <span>12 / 12</span>
-        </div>
-    </section>
-
-</div>
-
-<div class="controls">
-    <button onclick="prevSlide()"><i class="bi bi-arrow-left"></i> ก่อนหน้า</button>
-    <button onclick="nextSlide()">ถัดไป <i class="bi bi-arrow-right"></i></button>
-    <button onclick="window.print()"><i class="bi bi-printer-fill"></i> พิมพ์ / PDF</button>
-</div>
-
-<script>
-    const slides = document.querySelectorAll('.slide');
-    let current = 0;
-
-    function showSlide(index) {
-        slides[current].classList.remove('active');
-        current = (index + slides.length) % slides.length;
-        slides[current].classList.add('active');
-    }
-    function nextSlide() { showSlide(current + 1); }
-    function prevSlide() { showSlide(current - 1); }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
-        if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
-    });
-</script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+        });
+    </script>
 </body>
+
 </html>

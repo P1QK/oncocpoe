@@ -13,6 +13,7 @@ class RegimenHeader extends Model
 
     protected $fillable = [
         'rh_code',
+        'rh_setting',
         'rh_used',
         'rh_created',
     ];

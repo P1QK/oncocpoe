@@ -90,11 +90,16 @@
                                 <i class="bi bi-tags-fill me-1"></i> พิมพ์สติกเกอร์ยารายวัน
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-pill-role {{ request()->routeIs('pharmacist.dispatch.*') ? 'active' : '' }}" href="{{ route('pharmacist.dispatch.index') }}">
+                                <i class="bi bi-truck me-1"></i> ส่งยา &amp; ใบนำส่ง
+                            </a>
+                        </li>
                     @endif
 
                     @if(auth()->user()->canAccessDoctor() || auth()->user()->canAccessPharmacist())
                         <li class="nav-item">
-                            <a class="nav-link nav-pill-role {{ request()->routeIs('reports.*') ? 'active' : '' }}" href="{{ route('reports.patients.index') }}">
+                            <a class="nav-link nav-pill-role {{ (request()->routeIs('reports.patients.*') || request()->routeIs('reports.visit')) ? 'active' : '' }}" href="{{ route('reports.patients.index') }}">
                                 <i class="bi bi-person-lines-fill me-1"></i> Profile ผู้ป่วย / รายงาน
                             </a>
                         </li>
@@ -117,6 +122,11 @@
                         <li class="nav-item">
                             <a class="nav-link nav-pill-role {{ request()->routeIs('regimens.*') ? 'active' : '' }}" href="{{ route('regimens.index') }}">
                                 <i class="bi bi-journal-medical me-1"></i> จัดการสูตรยา Regimen
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-pill-role {{ request()->routeIs('reports.analytics.*') ? 'active' : '' }}" href="{{ route('reports.analytics.index') }}">
+                                <i class="bi bi-bar-chart-line-fill me-1"></i> รายงานสถิติ / KPI
                             </a>
                         </li>
                     @endif

@@ -1154,6 +1154,8 @@
                 { code: '03', label: 'mg/m2 (xBSA)' },
                 { code: '01', label: 'mg (Fixed)' },
                 { code: '04', label: 'AUC (Calvert)' },
+                { code: '07', label: 'mg/kg (xWt)' },
+                { code: '06', label: 'Units (Fixed)' },
             ].map(u => `<option value="${u.code}" ${u.code === item.medunit ? 'selected' : ''}>${u.label}</option>`).join('');
 
             const bagGroupOptions = [
@@ -1482,14 +1484,18 @@
     function recalculateAllRows() {
         const bsa = parseFloat(document.getElementById('or_bsa').value) || 1.0;
         const gfr = parseFloat(document.getElementById('or_gfr').value) || 60.0;
+        const wt  = parseFloat(document.getElementById('or_wt').value) || 60.0;
 
         currentItems.forEach((item, idx) => {
             let stdDose = 0;
             // Unit 04 = AUC (Calvert Formula: AUC * (GFR + 25))
             if (item.medunit === '04' || (item.un_unit && item.un_unit.toUpperCase() === 'AUC')) {
                 stdDose = item.base_dose * (gfr + 25);
-            } else if (item.medunit === '01') {
-                // Unit 01 = mg (Fixed Dose ไม่คูณ BSA)
+            } else if (item.medunit === '07' || (item.un_unit && item.un_unit.toLowerCase() === 'mg/kg')) {
+                // Unit 07 = mg/kg (คูณน้ำหนักตัว kg เช่น Bevacizumab, Trastuzumab, Aflibercept)
+                stdDose = item.base_dose * wt;
+            } else if (item.medunit === '01' || item.medunit === '06') {
+                // Unit 01 = mg (Fixed Dose), Unit 06 = Units (Fixed Dose เช่น Bleomycin)
                 stdDose = item.base_dose;
             } else {
                 // Unit 03 = mg/m2 (คูณ BSA)

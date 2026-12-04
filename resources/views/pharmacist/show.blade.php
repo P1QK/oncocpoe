@@ -461,7 +461,7 @@
                                     <input type="hidden" name="or_daterec" value="{{ $dateStr }}">
                                     <input type="hidden" name="action" value="dispatch">
                                     <button type="submit" class="btn btn-sm text-white fw-semibold" style="background-color: #7c3aed;">
-                                        <i class="bi bi-truck me-1"></i> กำลังส่งยาไปหอผู้ป่วย
+                                        <i class="bi bi-truck me-1"></i> ส่งยาให้หอผู้ป่วยแล้ว
                                     </button>
                                 </form>
                             @endif
@@ -520,7 +520,7 @@
                                                 </span>
                                             @elseif(($rec->or_dispatch ?? 0) == 1)
                                                 <span class="badge text-white" style="background-color: #7c3aed;">
-                                                    <i class="bi bi-truck me-1"></i>กำลังส่งยาไปหอผู้ป่วย
+                                                    <i class="bi bi-truck me-1"></i>ส่งยาให้หอผู้ป่วยแล้ว
                                                 </span>
                                                 @if($rec->or_dispatched_at)
                                                     <div class="small text-muted" style="font-size: 0.7rem;">

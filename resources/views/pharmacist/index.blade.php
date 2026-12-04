@@ -2,6 +2,21 @@
 
 @section('title', 'ระบบเภสัชกร - รับคำสั่งและเตรียมยาเคมีบำบัด')
 
+@section('css_before')
+<style>
+    /* พื้นหลังสีเขียวอ่อนสำหรับคำสั่งใช้ยาที่เภสัชกรรับคำสั่งแล้ว */
+    .table tbody tr.row-confirmed {
+        --bs-table-bg: #dcfce7;
+        --bs-table-hover-bg: #bbf7d0;
+    }
+    /* พื้นหลังสีเหลืองอ่อนสำหรับคำสั่งใช้ยาที่รอเภสัชกรรับคำสั่ง */
+    .table tbody tr.row-pending {
+        --bs-table-bg: #fef9c3;
+        --bs-table-hover-bg: #fef08a;
+    }
+</style>
+@endsection
+
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
     <div>
@@ -21,6 +36,9 @@
                 (วันนี้)
             @endif
         </span>
+        <a href="{{ route('pharmacist.dispatch.index', ['date' => $selectedDate]) }}" class="btn text-white fw-semibold shadow-sm" style="background-color: #7c3aed;">
+            <i class="bi bi-truck me-1"></i> ส่งยา &amp; พิมพ์ใบนำส่งยา
+        </a>
         <a href="{{ route('pharmacist.stickers', ['date' => $selectedDate]) }}" class="btn btn-primary fw-semibold shadow-sm">
             <i class="bi bi-tags-fill me-1"></i> พิมพ์สติกเกอร์ตามวันที่ให้ยา (รวมทุกผู้ป่วย)
         </a>
@@ -65,30 +83,64 @@
 <!-- ตัวกรองค้นหา -->
 <div class="card card-medical bg-white mb-4">
     <div class="card-body py-3">
-        <form method="GET" action="{{ route('pharmacist.index') }}" class="row g-2 align-items-end">
-            <div class="col-md-3">
-                <label class="form-label small fw-bold text-secondary mb-1">วันที่สั่งใช้ยา (เลือกวันที่แสดง):</label>
-                <input type="date" name="date" class="form-control fw-bold border-success" value="{{ $selectedDate }}" onchange="this.form.submit()">
-            </div>
-            <div class="col-md-4">
-                <label class="form-label small fw-bold text-secondary mb-1">ค้นหาผู้ป่วย / ใบสั่งยา:</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
-                    <input type="text" name="search" class="form-control" value="{{ request('search') }}" placeholder="ค้นหา HN, ชื่อผู้ป่วย, เลขที่ใบสั่งยา, สูตร Regimen...">
+        <form method="GET" action="{{ route('pharmacist.index') }}" id="pharmacistFilterForm">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold text-secondary mb-1">วันที่สั่งใช้ยา:</label>
+                    <input type="date" name="date" class="form-control fw-bold border-success" value="{{ $selectedDate }}" onchange="this.form.submit()">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-secondary mb-1">ค้นหาผู้ป่วย / ใบสั่งยา:</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                        <input type="text" name="search" class="form-control" value="{{ request('search') }}" placeholder="HN, ชื่อ, Order ID, สูตร...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-secondary mb-1">เลือกแสดงเฉพาะหอผู้ป่วย:</label>
+                    <select name="ward" class="form-select border-primary" onchange="this.form.submit()">
+                        <option value="">-- ทุกหอผู้ป่วย (All Wards) --</option>
+                        @foreach($wards as $w)
+                            <option value="{{ $w->wd_code }}" {{ $selectedWard === $w->wd_code ? 'selected' : '' }}>
+                                [{{ $w->wd_code }}] {{ $w->wd_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold text-secondary mb-1">สถานะคำสั่ง:</label>
+                    <select name="status" class="form-select" onchange="this.form.submit()">
+                        <option value="">-- ทุกสถานะ --</option>
+                        <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>รอรับคำสั่ง (Pending)</option>
+                        <option value="confirmed" {{ request('status') === 'confirmed' ? 'selected' : '' }}>รับคำสั่งแล้ว (Confirmed)</option>
+                        <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>ยกเลิกแล้ว (Cancelled)</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <button type="submit" class="btn btn-success w-100"><i class="bi bi-funnel-fill me-1"></i> กรอง</button>
+                    <a href="{{ route('pharmacist.index') }}" class="btn btn-outline-secondary" title="รีเซ็ตตัวกรองทั้งหมด">วันนี้</a>
                 </div>
             </div>
-            <div class="col-md-3">
-                <label class="form-label small fw-bold text-secondary mb-1">สถานะคำสั่ง:</label>
-                <select name="status" class="form-select" onchange="this.form.submit()">
-                    <option value="">-- ทุกสถานะคำสั่ง --</option>
-                    <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>รอรับคำสั่ง (Pending)</option>
-                    <option value="confirmed" {{ request('status') === 'confirmed' ? 'selected' : '' }}>รับคำสั่งแล้ว (Confirmed)</option>
-                    <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>ยกเลิกแล้ว (Cancelled)</option>
-                </select>
-            </div>
-            <div class="col-md-2 d-flex gap-1">
-                <button type="submit" class="btn btn-success w-100"><i class="bi bi-funnel-fill me-1"></i> กรองข้อมูล</button>
-                <a href="{{ route('pharmacist.index') }}" class="btn btn-outline-secondary" title="กลับสู่วันปัจจุบัน">วันนี้</a>
+
+            <!-- แถบเลือกซ่อนหอผู้ป่วยที่ไม่ต้องการแสดงผล (Exclude Wards) -->
+            <div class="mt-3 pt-2 border-top d-flex flex-wrap align-items-center gap-2">
+                <span class="small fw-bold text-danger text-nowrap">
+                    <i class="bi bi-eye-slash-fill me-1"></i>ไม่แสดงผลจากหอผู้ป่วย (คลิกเพื่อซ่อน):
+                </span>
+                @foreach($wards as $w)
+                    @php $isExcl = in_array($w->wd_code, $excludedWards ?? [], true); @endphp
+                    <label class="btn btn-sm py-0 px-2 {{ $isExcl ? 'btn-danger fw-bold' : 'btn-outline-secondary' }}" style="font-size: 0.78rem; cursor: pointer;">
+                        <input type="checkbox" name="exclude_wards[]" value="{{ $w->wd_code }}" class="d-none"
+                               {{ $isExcl ? 'checked' : '' }} onchange="document.getElementById('pharmacistFilterForm').submit()">
+                        <i class="bi {{ $isExcl ? 'bi-eye-slash-fill' : 'bi-hospital' }} me-1"></i>{{ $w->wd_name }}
+                    </label>
+                @endforeach
+                @if(!empty($excludedWards))
+                    <a href="{{ route('pharmacist.index', array_filter(['date' => $selectedDate, 'search' => request('search'), 'ward' => $selectedWard, 'status' => request('status')])) }}"
+                       class="small text-primary text-decoration-none fw-semibold ms-1">
+                        <i class="bi bi-x-circle me-1"></i>แสดงทุกหออีกครั้ง ({{ count($excludedWards) }} หอถูกซ่อน)
+                    </a>
+                @endif
             </div>
         </form>
     </div>
@@ -113,7 +165,7 @@
             <tbody>
                 @forelse($orders as $order)
                     @php $isCancelled = (int) ($order->or_cancel ?? 0) === 1; @endphp
-                    <tr class="{{ $isCancelled ? 'table-danger opacity-75' : ($order->or_confirm == 0 ? 'table-warning' : '') }}">
+                    <tr class="{{ $isCancelled ? 'table-secondary opacity-75' : ($order->or_confirm == 1 ? 'row-confirmed' : 'row-pending') }}">
                         <td>
                             <div class="fw-bold {{ $isCancelled ? 'text-decoration-line-through text-danger' : 'text-dark' }}">{{ $order->or_id }}</div>
                             <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i>เริ่ม: {{ \Carbon\Carbon::parse($order->or_date)->format('d/m/Y') }}</small>
@@ -161,9 +213,33 @@
                                     <small class="d-block text-danger mt-1">{{ $order->or_cancelled_by }}</small>
                                 @endif
                             @elseif($order->or_confirm == 1)
-                                <span class="badge bg-success px-2 py-1">
-                                    <i class="bi bi-check-circle-fill me-1"></i>รับคำสั่งแล้ว
-                                </span>
+                                @php
+                                    $todayRecs = $order->dayRecords->where('or_daterec', $selectedDate);
+                                    $allSentToday = $todayRecs->isNotEmpty() && $todayRecs->every(fn($r) => (int)$r->or_send === 1);
+                                    $anyDispatchedToday = $todayRecs->contains(fn($r) => (int)($r->or_dispatch ?? 0) === 1);
+                                    $allPreppedToday = $todayRecs->isNotEmpty() && $todayRecs->every(fn($r) => (int)$r->or_prep === 1);
+                                    $batchNoToday = $todayRecs->pluck('or_dispatch_batch')->filter()->first();
+                                @endphp
+                                @if($allSentToday)
+                                    <span class="badge bg-success px-2 py-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i>พยาบาลบริหารยาแล้ว
+                                    </span>
+                                @elseif($anyDispatchedToday)
+                                    <span class="badge text-white px-2 py-1" style="background-color: #7c3aed;">
+                                        <i class="bi bi-truck me-1"></i>ส่งยาให้หอผู้ป่วยแล้ว
+                                    </span>
+                                    @if($batchNoToday)
+                                        <small class="d-block fw-semibold mt-1" style="color: #6d28d9;">{{ $batchNoToday }}</small>
+                                    @endif
+                                @elseif($allPreppedToday)
+                                    <span class="badge bg-info text-dark px-2 py-1">
+                                        <i class="bi bi-box-seam-fill me-1"></i>เตรียมยาแล้วรอส่ง
+                                    </span>
+                                @else
+                                    <span class="badge bg-success px-2 py-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i>รับคำสั่งแล้ว
+                                    </span>
+                                @endif
                                 @if($order->or_pharmacist_name)
                                     <small class="d-block text-muted mt-1">{{ $order->or_pharmacist_name }}</small>
                                 @endif

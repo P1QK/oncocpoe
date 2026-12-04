@@ -2,8 +2,71 @@
 
 @section('title', 'Patient Chemotherapy Profile - HN ' . $hn)
 
+@section('css_before')
+<style>
+    .print-only-header { display: none; }
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+    @media print {
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        html, body {
+            background: #fff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 11.5px !important;
+        }
+        nav.navbar, footer, .no-print {
+            display: none !important;
+        }
+        main.container, .container {
+            max-width: 100% !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .print-only-header {
+            display: flex !important;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1e3a8a;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+        .card-medical {
+            box-shadow: none !important;
+            border: 1px solid #cbd5e1 !important;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .table-responsive {
+            overflow: visible !important;
+        }
+    }
+</style>
+@endsection
+
 @section('content')
-<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+<!-- หัวเอกสารสำหรับตอนสั่งพิมพ์กระดาษ A4 เท่านั้น -->
+<div class="print-only-header">
+    <div class="d-flex align-items-center gap-2">
+        <img src="{{ asset('images/spr.jpg') }}" alt="SPR" width="40" height="40" class="rounded-circle border border-dark">
+        <div>
+            <div class="fw-bold fs-6">PATIENT CHEMOTHERAPY PROFILE &amp; CUMULATIVE DOSE SUMMARY</div>
+            <div class="small text-secondary">COPS&trade; Oncology &bull; Sterile Products Pharmacy Service, SPR Hospital</div>
+        </div>
+    </div>
+    <div class="text-end small">
+        <div class="fw-bold">HN: {{ $hn }} &mdash; {{ $latest->or_patname }}</div>
+        <div class="text-secondary">พิมพ์เมื่อ: {{ now()->format('d/m/Y H:i น.') }}</div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2 no-print">
     <div>
         <h4 class="fw-bold text-primary mb-0">
             <i class="bi bi-person-vcard-fill me-2"></i>Profile การรับยาเคมีบำบัดของผู้ป่วย (Patient Chemotherapy Profile)
@@ -13,6 +76,9 @@
         </small>
     </div>
     <div class="d-flex gap-2">
+        <button type="button" onclick="window.print()" class="btn btn-primary fw-bold shadow-sm">
+            <i class="bi bi-printer-fill me-1"></i> พิมพ์ Profile ผู้ป่วย (A4)
+        </button>
         <a href="{{ route('reports.patients.index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left me-1"></i> กลับหน้ารายชื่อผู้ป่วย
         </a>
@@ -144,7 +210,7 @@
                     <th>BSA / GFR ณ วันนั้น</th>
                     <th>รายการยาเคมีบำบัดที่สั่ง</th>
                     <th>สถานะคำสั่ง</th>
-                    <th class="text-end pe-3">รายงาน / เอกสาร</th>
+                    <th class="text-end pe-3 no-print">รายงาน / เอกสาร</th>
                 </tr>
             </thead>
             <tbody>
@@ -208,7 +274,7 @@
                                 <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>รอรับคำสั่ง</span>
                             @endif
                         </td>
-                        <td class="text-end pe-3">
+                        <td class="text-end pe-3 no-print">
                             <div class="d-flex flex-column gap-1 align-items-end">
                                 <a href="{{ route('reports.visit', $ord->or_id) }}" class="btn btn-sm btn-primary fw-semibold shadow-sm">
                                     <i class="bi bi-clock-history me-1"></i> รายงานการรักษา &amp; เวลา

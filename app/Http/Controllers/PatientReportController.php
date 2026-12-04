@@ -197,10 +197,12 @@ class PatientReportController extends Controller
             $prepAt  = $recs->pluck('or_prepared_at')->filter()->sort()->first();
             $dispAt  = $recs->pluck('or_dispatched_at')->filter()->sort()->first();
             $admAt   = $recs->pluck('or_administered_at')->filter()->sort()->last();
+            $endAt   = $recs->pluck('or_admin_end_at')->filter()->sort()->last();
 
             $pCarbon = $prepAt ? Carbon::parse($prepAt) : null;
             $dCarbon = $dispAt ? Carbon::parse($dispAt) : null;
             $aCarbon = $admAt ? Carbon::parse($admAt) : null;
+            $eCarbon = $endAt ? Carbon::parse($endAt) : null;
 
             return (object) [
                 'date'               => $dateStr,
@@ -210,6 +212,7 @@ class PatientReportController extends Controller
                 'dispatched_at'      => $dCarbon,
                 'dispatched_by'      => $recs->pluck('or_dispatched_by')->filter()->first(),
                 'administered_at'    => $aCarbon,
+                'admin_end_at'       => $eCarbon,
                 'administered_by'    => $recs->pluck('or_administered_by')->filter()->unique()->implode(', '),
                 'prep_to_dispatch'   => $this->diffMinutes($pCarbon, $dCarbon),
                 'dispatch_to_admin'  => $this->diffMinutes($dCarbon, $aCarbon),

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\OncDayRecord;
 use App\Models\OrderHeader;
 use App\Models\Ward;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -77,10 +78,14 @@ class NurseController extends Controller
                 'or_adjust_reason'  => optional($header)->or_adjust_reason,
                 'ward_code'         => optional($header)->or_ward ?? '-',
                 'ward_name'         => optional(optional($header)->ward)->wd_name ?? optional($header)->or_ward ?? '-',
-                'doses_count'       => $items->count(),
-                'prep_count'        => $items->where('or_prep', 1)->count(),
-                'send_count'        => $items->where('or_send', 1)->count(),
-                'all_sent'          => $items->every(fn ($item) => (int) $item->or_send === 1),
+                'doses_count'      => $items->count(),
+                'prep_count'       => $items->where('or_prep', 1)->count(),
+                'dispatched_count' => $items->where('or_dispatch', 1)->count(),
+                'send_count'       => $items->where('or_send', 1)->count(),
+                'all_dispatched'   => $items->every(fn ($item) => (int) ($item->or_dispatch ?? 0) === 1),
+                'all_sent'         => $items->every(fn ($item) => (int) $item->or_send === 1),
+                'dispatched_at'    => $items->pluck('or_dispatched_at')->filter()->sort()->last(),
+                'dispatch_batch'   => $items->pluck('or_dispatch_batch')->filter()->first(),
                 'pre_meds'          => optional($header)->supportiveMeds
                     ? $header->supportiveMeds->whereIn('category', ['pre_med_antiemetic', 'pre_med_hypersensitivity'])->values()
                     : collect(),
@@ -127,25 +132,70 @@ class NurseController extends Controller
     public function acknowledge(Request $request)
     {
         $request->validate([
-            'or_id'      => ['required', 'string'],
-            'or_daterec' => ['required', 'date'],
-            'or_orderno' => ['nullable', 'integer'],
+            'or_id'            => ['required', 'string'],
+            'or_daterec'       => ['required', 'date'],
+            'or_orderno'       => ['nullable', 'integer'],
+            'admin_start_time' => ['nullable', 'date_format:H:i'],
+            'admin_end_time'   => ['nullable', 'date_format:H:i'],
+            'admin_note'       => ['nullable', 'string', 'max:255'],
         ]);
+
+        $baseDateStr = Carbon::parse($request->input('or_daterec'))->format('Y-m-d');
+        $startTimeStr = $request->input('admin_start_time');
+        $endTimeStr   = $request->input('admin_end_time');
+
+        $startAt = $startTimeStr
+            ? Carbon::parse("{$baseDateStr} {$startTimeStr}:00")
+            : now();
+
+        $endAt = null;
+        if ($endTimeStr) {
+            $endAt = Carbon::parse("{$baseDateStr} {$endTimeStr}:00");
+            // กรณีให้ยาข้ามคืน (เวลาสิ้นสุดน้อยกว่าเวลาเริ่ม เช่น เริ่ม 22:00 จบ 02:00)
+            if ($endAt->lt($startAt)) {
+                $endAt->addDay();
+            }
+        }
 
         $query = DB::table('onc_dayrecord')
             ->where('or_id', $request->input('or_id'))
-            ->whereDate('or_daterec', $request->input('or_daterec'));
+            ->whereDate('or_daterec', $baseDateStr);
 
         if ($request->filled('or_orderno')) {
             $query->where('or_orderno', $request->input('or_orderno'));
         }
 
-        $query->update([
-            'or_send'            => 1,
-            'or_administered_at' => now(),
-            'or_administered_by' => Auth::user()->name ?? 'พยาบาลหอผู้ป่วย',
-        ]);
+        // ตรวจสอบความปลอดภัย: เภสัชกรต้องกดส่งยา (or_dispatch = 1) แล้วเท่านั้น พยาบาลจึงจะยืนยันให้ยาได้
+        $undispatchedCount = (clone $query)
+            ->where(fn ($q) => $q->whereNull('or_dispatch')->orWhere('or_dispatch', 0))
+            ->count();
 
-        return back()->with('success', 'พยาบาลยืนยันการรับยาและตรวจสอบ 5 Rights เรียบร้อยแล้ว');
+        if ($undispatchedCount > 0) {
+            return back()->with('error', 'ไม่สามารถยืนยันการให้ยาได้ เนื่องจากเภสัชกรยังไม่ได้เลือกส่งยารายการนี้มายังหอผู้ป่วย');
+        }
+
+        $updateData = [
+            'or_send'            => 1,
+            'or_administered_at' => $startAt,
+            'or_administered_by' => Auth::user()->name ?? 'พยาบาลหอผู้ป่วย',
+        ];
+
+        if ($request->has('admin_end_time')) {
+            $updateData['or_admin_end_at'] = $endAt;
+        }
+        if ($request->has('admin_note')) {
+            $updateData['or_admin_note'] = trim((string) $request->input('admin_note')) ?: null;
+        }
+
+        $query->update($updateData);
+        OrderHeader::where('or_id', $request->input('or_id'))->update(['or_sendflag' => 1]);
+
+        $msg = 'บันทึกการรับยา/บริหารยาเรียบร้อยแล้ว (เริ่ม: ' . $startAt->format('H:i น.');
+        if ($endAt) {
+            $msg .= ' – สิ้นสุด: ' . $endAt->format('H:i น.');
+        }
+        $msg .= ')';
+
+        return back()->with('success', $msg);
     }
 }

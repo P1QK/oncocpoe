@@ -47,7 +47,7 @@
     </div>
     <div class="col-md col-6">
         <div class="card card-medical bg-white p-3 border-start border-4" style="border-left-color: #7c3aed !important;">
-            <div class="small text-secondary">กำลังส่งยาไปหอฯ</div>
+            <div class="small text-secondary">ส่งยาให้หอผู้ป่วยแล้ว</div>
             <div class="fs-3 fw-bold" style="color: #7c3aed;">{{ $stats['in_transit'] }}</div>
         </div>
     </div>
@@ -95,10 +95,34 @@
     </div>
 </div>
 
-<!-- รายการผู้ป่วยและรายการยาย่อยใต้ชื่อผู้ป่วย (เฉพาะยาที่ให้ตรงวัน) -->
+<!-- รายการผู้ป่วย (แสดงเฉพาะข้อมูลผู้ป่วยและหอผู้ป่วย + ปุ่มเปิด/ซ่อนรายการยา) -->
+@if($patientsGroup->isNotEmpty())
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="small fw-bold text-secondary">
+            <i class="bi bi-people-fill text-info me-1"></i>รายชื่อผู้ป่วยที่ได้รับยาวันนี้ ({{ $patientsGroup->count() }} ราย) &mdash; คลิกปุ่ม <strong>"แสดงรายการยา"</strong> เพื่อดูรายละเอียดและยืนยันการให้ยา
+        </div>
+        <div class="d-flex gap-1">
+            <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="toggleAllPatientMeds(true)">
+                <i class="bi bi-arrows-expand me-1"></i>ขยายทั้งหมด
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="toggleAllPatientMeds(false)">
+                <i class="bi bi-arrows-collapse me-1"></i>ย่อทั้งหมด
+            </button>
+        </div>
+    </div>
+@endif
+
 @forelse($patientsGroup as $patIndex => $patient)
-    <div class="card card-medical bg-white mb-4 border-top border-4 {{ $patient->all_sent ? 'border-success' : 'border-info' }}">
-        <!-- ส่วนหัวข้อมูลผู้ป่วย: HN และ ชื่อ-นามสกุลผู้ป่วย -->
+    @php
+        $cardBorderClass = $patient->all_sent
+            ? 'border-success'
+            : ($patient->all_dispatched ? '' : 'border-info');
+        $cardBorderStyle = (!$patient->all_sent && $patient->all_dispatched)
+            ? 'border-top-color: #7c3aed !important;'
+            : '';
+    @endphp
+    <div class="card card-medical bg-white mb-3 border-top border-4 {{ $cardBorderClass }}" style="{{ $cardBorderStyle }}">
+        <!-- ส่วนหัวข้อมูลผู้ป่วย: HN, ชื่อ-นามสกุล, หอผู้ป่วย, รายละเอียดผู้ป่วย และปุ่มแสดงรายการยา -->
         <div class="card-header bg-light py-3 px-4">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
                 <div class="d-flex align-items-center flex-wrap gap-2">
@@ -117,24 +141,43 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <span class="badge bg-info-subtle text-dark border border-info px-3 py-2">
-                        รายการยาวันนี้: <strong>{{ $patient->doses_count }}</strong> รายการ
-                        (บริหารแล้ว {{ $patient->send_count }}/{{ $patient->doses_count }})
-                    </span>
+                    <button type="button"
+                            class="btn btn-sm btn-primary fw-bold shadow-sm nurse-toggle-meds-btn"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#patientMeds_{{ $patIndex }}"
+                            aria-expanded="false"
+                            aria-controls="patientMeds_{{ $patIndex }}">
+                        <i class="bi bi-capsule-pill me-1"></i> แสดงรายการยา ({{ $patient->doses_count }} รายการ)
+                        <i class="bi bi-chevron-down ms-1"></i>
+                    </button>
 
-                    @if(!$patient->all_sent)
+                    @if($patient->all_sent)
+                        <span class="badge bg-success px-3 py-2">
+                            <i class="bi bi-check-circle-fill me-1"></i> บริหารยาครบแล้ว ({{ $patient->send_count }}/{{ $patient->doses_count }})
+                        </span>
+                    @elseif($patient->all_dispatched)
+                        <span class="badge text-white px-3 py-2 shadow-sm" style="background-color: #7c3aed;">
+                            <i class="bi bi-truck me-1"></i> ส่งยาให้หอผู้ป่วยแล้ว
+                            @if($patient->dispatched_at)
+                                ({{ \Carbon\Carbon::parse($patient->dispatched_at)->format('H:i น.') }})
+                            @endif
+                        </span>
                         <form method="POST" action="{{ route('nurse.acknowledge') }}" class="d-inline"
                               onsubmit="return confirm('ยืนยันการรับยาและบริหารยาครบทุกรายการของ {{ $patient->or_patname }} (HN: {{ $patient->or_hn }}) ประจำวันที่ {{ \Carbon\Carbon::parse($selectedDate)->format('d/m/Y') }} ใช่หรือไม่?');">
                             @csrf
                             <input type="hidden" name="or_id" value="{{ $patient->or_id }}">
                             <input type="hidden" name="or_daterec" value="{{ $selectedDate }}">
                             <button type="submit" class="btn btn-sm btn-success fw-semibold shadow-sm">
-                                <i class="bi bi-check2-all me-1"></i> ยืนยันให้ยาครบทุกรายการวันนี้
+                                <i class="bi bi-check2-all me-1"></i> ยืนยันรับ/ให้ยาครบทุกรายการ
                             </button>
                         </form>
+                    @elseif($patient->prep_count === $patient->doses_count)
+                        <span class="badge bg-info text-dark px-3 py-2" title="ห้องยาเตรียมยาเสร็จแล้ว รอจัดส่ง">
+                            <i class="bi bi-box-seam-fill me-1"></i> เตรียมยาแล้วรอส่ง
+                        </span>
                     @else
-                        <span class="badge bg-success px-3 py-2">
-                            <i class="bi bi-check-circle-fill me-1"></i> บริหารยาวันนี้ครบแล้ว
+                        <span class="badge bg-warning text-dark px-3 py-2" title="เภสัชกรกำลังเตรียมยาและยังไม่ได้ส่งมายังหอผู้ป่วย">
+                            <i class="bi bi-hourglass-split me-1"></i> กำลังเตรียมยา (รอห้องยาส่งยา)
                         </span>
                     @endif
                 </div>
@@ -160,6 +203,9 @@
                 @endif
             </div>
         </div>
+
+        <!-- ส่วนรายการยาทั้งหมด (ซ่อนไว้เป็นค่าเริ่มต้น เปิดเมื่อคลิกปุ่ม "แสดงรายการยา") -->
+        <div class="collapse patient-meds-collapse" id="patientMeds_{{ $patIndex }}">
 
         <!-- แถบแสดงรายการ Pre-medication ที่ต้องให้ก่อนเริ่มยาเคมีบำบัด -->
         @if(isset($patient->pre_meds) && $patient->pre_meds->isNotEmpty())
@@ -276,9 +322,23 @@
                                 <td class="text-center">
                                     @if($rec->or_send == 1)
                                         <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i>บริหารยาแล้ว</span>
+                                        <div class="small text-dark mt-1" style="font-size: 0.72rem; line-height: 1.3;">
+                                            @if($rec->or_administered_at)
+                                                <div><strong>เริ่ม:</strong> {{ \Carbon\Carbon::parse($rec->or_administered_at)->format('H:i น.') }}</div>
+                                            @endif
+                                            @if($rec->or_admin_end_at)
+                                                <div class="text-success"><strong>จบ:</strong> {{ \Carbon\Carbon::parse($rec->or_admin_end_at)->format('H:i น.') }}</div>
+                                            @endif
+                                            @if($rec->or_administered_by)
+                                                <div class="text-secondary">{{ $rec->or_administered_by }}</div>
+                                            @endif
+                                            @if($rec->or_admin_note)
+                                                <div class="text-primary fst-italic" title="{{ $rec->or_admin_note }}">{{ \Illuminate\Support\Str::limit($rec->or_admin_note, 28) }}</div>
+                                            @endif
+                                        </div>
                                     @elseif(($rec->or_dispatch ?? 0) == 1)
                                         <span class="badge text-white" style="background-color: #7c3aed;">
-                                            <i class="bi bi-truck me-1"></i>กำลังส่งยาไปหอผู้ป่วย
+                                            <i class="bi bi-truck me-1"></i>ส่งยาให้หอผู้ป่วยแล้ว
                                         </span>
                                         @if($rec->or_dispatched_at)
                                             <div class="small text-muted mt-1" style="font-size: 0.72rem;">
@@ -301,18 +361,28 @@
                                     @endif
                                 </td>
                                 <td class="text-end pe-4">
+                                    @php
+                                        $startVal = $rec->or_administered_at ? \Carbon\Carbon::parse($rec->or_administered_at)->format('H:i') : '';
+                                        $endVal   = $rec->or_admin_end_at ? \Carbon\Carbon::parse($rec->or_admin_end_at)->format('H:i') : '';
+                                        $drugLabel = optional($rec->medication)->dg_name ?? $rec->or_medcode;
+                                    @endphp
                                     @if($rec->or_send == 0)
-                                        <form method="POST" action="{{ route('nurse.acknowledge') }}">
-                                            @csrf
-                                            <input type="hidden" name="or_id" value="{{ $rec->or_id }}">
-                                            <input type="hidden" name="or_daterec" value="{{ $rec->or_daterec }}">
-                                            <input type="hidden" name="or_orderno" value="{{ $rec->or_orderno }}">
-                                            <button type="submit" class="btn btn-sm btn-outline-success fw-semibold">
+                                        @if((int) ($rec->or_dispatch ?? 0) === 1)
+                                            <button type="button" class="btn btn-sm btn-outline-success fw-semibold"
+                                                    onclick="openAdminTimeModal('{{ $rec->or_id }}', '{{ $rec->or_daterec }}', '{{ $rec->or_orderno }}', '{{ addslashes($patient->or_patname) }}', '{{ addslashes($drugLabel) }}', '', '', '')">
                                                 <i class="bi bi-check2-circle me-1"></i> ยืนยันให้ยา
                                             </button>
-                                        </form>
+                                        @else
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" disabled
+                                                    title="เภสัชกรยังไม่ได้เลือกส่งยารายการนี้มายังหอผู้ป่วย">
+                                                <i class="bi bi-lock-fill me-1"></i> รอห้องยาส่งยา
+                                            </button>
+                                        @endif
                                     @else
-                                        <span class="text-success small fw-semibold"><i class="bi bi-check-all"></i> เรียบร้อย</span>
+                                        <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size: 0.75rem;"
+                                                onclick="openAdminTimeModal('{{ $rec->or_id }}', '{{ $rec->or_daterec }}', '{{ $rec->or_orderno }}', '{{ addslashes($patient->or_patname) }}', '{{ addslashes($drugLabel) }}', '{{ $startVal }}', '{{ $endVal }}', '{{ addslashes($rec->or_admin_note ?? '') }}')">
+                                            <i class="bi bi-clock-history me-1"></i> ปรับเวลาเริ่ม–จบ
+                                        </button>
                                     @endif
                                 </td>
                             </tr>
@@ -390,6 +460,7 @@
                 </div>
             </div>
         @endif
+        </div><!-- /.patient-meds-collapse -->
     </div>
 @empty
     <div class="card card-medical bg-white">
@@ -403,4 +474,91 @@
         </div>
     </div>
 @endforelse
+<!-- Modal บันทึก/ปรับเวลาเริ่ม–สิ้นสุดการบริหารยาจริง (พยาบาล) -->
+<div class="modal fade" id="adminTimeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-success">
+            <form method="POST" action="{{ route('nurse.acknowledge') }}">
+                @csrf
+                <input type="hidden" name="or_id" id="adm_or_id">
+                <input type="hidden" name="or_daterec" id="adm_or_daterec">
+                <input type="hidden" name="or_orderno" id="adm_or_orderno">
+
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-clock-history me-2"></i>บันทึกเวลาเริ่ม &ndash; สิ้นสุดการให้ยา (5 Rights)
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-light border small mb-3">
+                        <div><strong>ผู้ป่วย:</strong> <span id="adm_patname" class="text-dark fw-bold">-</span></div>
+                        <div><strong>รายการยา:</strong> <span id="adm_drugname" class="text-danger fw-bold">-</span></div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold text-primary small">เวลาเริ่มให้ยาจริง (Start Time) <span class="text-danger">*</span></label>
+                            <input type="time" name="admin_start_time" id="adm_start_time" class="form-control form-control-lg fw-bold text-center" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold text-success small">เวลาสิ้นสุดการให้ยา (End Time)</label>
+                            <input type="time" name="admin_end_time" id="adm_end_time" class="form-control form-control-lg fw-bold text-center">
+                            <div class="d-flex justify-content-end mt-1">
+                                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none" onclick="setNowToEndTime()">ใช้เวลาปัจจุบัน</button>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-secondary">หมายเหตุการบริหารยา (ถ้ามี):</label>
+                            <input type="text" name="admin_note" id="adm_note" class="form-control form-control-sm"
+                                   placeholder="เช่น ให้ครบตามเวลา ไม่มีอาการแพ้ / เปลี่ยนตำแหน่ง IV...">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="submit" class="btn btn-success fw-bold">
+                        <i class="bi bi-check-circle-fill me-1"></i> บันทึกเวลาการให้ยา
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endsection
+
+@section('js_after')
+<script>
+    function getCurrentHHMM() {
+        const now = new Date();
+        return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+
+    function openAdminTimeModal(orId, dateRec, orderNo, patName, drugName, startTime, endTime, note) {
+        document.getElementById('adm_or_id').value = orId;
+        document.getElementById('adm_or_daterec').value = dateRec;
+        document.getElementById('adm_or_orderno').value = orderNo;
+        document.getElementById('adm_patname').innerText = patName;
+        document.getElementById('adm_drugname').innerText = drugName;
+        document.getElementById('adm_start_time').value = startTime || getCurrentHHMM();
+        document.getElementById('adm_end_time').value = endTime || '';
+        document.getElementById('adm_note').value = note || '';
+
+        const modalEl = document.getElementById('adminTimeModal');
+        const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        modal.show();
+    }
+
+    function setNowToEndTime() {
+        document.getElementById('adm_end_time').value = getCurrentHHMM();
+    }
+
+    function toggleAllPatientMeds(expand) {
+        document.querySelectorAll('.patient-meds-collapse').forEach(el => {
+            const inst = bootstrap.Collapse.getOrCreateInstance(el, { toggle: false });
+            if (expand) inst.show();
+            else inst.hide();
+        });
+    }
+</script>
 @endsection

@@ -90,8 +90,19 @@
             background-color: #f1f5f9 !important;
             font-weight: 700;
         }
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
         @media print {
-            body { background: #fff !important; margin: 0 !important; }
+            html, body {
+                width: 100% !important;
+                height: auto !important;
+                background: #fff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
             .no-print { display: none !important; }
             .a4-sheet {
                 width: 100% !important;
@@ -99,6 +110,22 @@
                 margin: 0 !important;
                 padding: 0 !important;
                 box-shadow: none !important;
+                display: block !important;
+            }
+            .timeline-grid {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 6px !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .timeline-step {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+            }
+            .tat-box, table {
+                page-break-inside: avoid;
+                break-inside: avoid;
             }
         }
     </style>
@@ -215,7 +242,7 @@
         </div>
         <div class="timeline-step {{ $dispatchedAt ? 'done' : '' }}">
             <div class="step-num">4</div>
-            <div class="fw-bold small">กำลังส่งยาไปหอฯ</div>
+            <div class="fw-bold small">ส่งยาให้หอผู้ป่วยแล้ว</div>
             <div class="fw-bold mt-1" style="font-size: 11px; color: #7c3aed;">
                 {{ $dispatchedAt ? $dispatchedAt->format('d/m/Y H:i') : '-' }}
             </div>
@@ -245,8 +272,8 @@
                     <tr>
                         <th>แพทย์สั่ง &rarr; เภสัชกรรับคำสั่ง</th>
                         <th>รับคำสั่ง &rarr; เตรียมยาเสร็จ</th>
-                        <th>เตรียมยาเสร็จ &rarr; ส่งยาไปหอฯ</th>
-                        <th>ส่งยาไปหอฯ &rarr; พยาบาลบริหารยา</th>
+                        <th>เตรียมยาเสร็จ &rarr; ส่งยาให้หอฯ</th>
+                        <th>ส่งยาให้หอฯ &rarr; พยาบาลบริหารยา</th>
                         <th class="bg-warning-subtle text-dark">รวมทั้งหมด (แพทย์ &rarr; พยาบาล)</th>
                     </tr>
                 </thead>
@@ -271,7 +298,8 @@
                             <th>จำนวนโดส</th>
                             <th>เตรียมเสร็จ</th>
                             <th>ส่งยาไปหอฯ</th>
-                            <th>พยาบาลบริหารยา</th>
+                            <th>เริ่มให้ยา</th>
+                            <th>สิ้นสุดให้ยา</th>
                             <th>ผู้บริหารยา</th>
                             <th>เวลาเตรียม &rarr; บริหารยา</th>
                         </tr>
@@ -285,6 +313,7 @@
                                 <td>{{ $dt->prepared_at ? $dt->prepared_at->format('H:i น.') : '-' }}</td>
                                 <td>{{ $dt->dispatched_at ? $dt->dispatched_at->format('H:i น.') : '-' }}</td>
                                 <td class="fw-bold text-success">{{ $dt->administered_at ? $dt->administered_at->format('H:i น.') : '-' }}</td>
+                                <td class="fw-bold text-primary">{{ $dt->admin_end_at ? $dt->admin_end_at->format('H:i น.') : '-' }}</td>
                                 <td class="text-start">{{ $dt->administered_by ?: '-' }}</td>
                                 <td class="fw-bold text-primary">{{ $fmtMin($dt->prep_to_admin) }}</td>
                             </tr>

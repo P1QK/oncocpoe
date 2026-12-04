@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ChemoAdditive;
+use App\Models\DispatchBatch;
 use App\Models\Medcyto;
 use App\Models\OncDayRecord;
 use App\Models\OrderDetail;
@@ -12,6 +13,7 @@ use App\Models\Route as MedRoute;
 use App\Models\Solution;
 use App\Models\Timing;
 use App\Models\Unit;
+use App\Models\Ward;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,7 +26,7 @@ class PharmacistController extends Controller
         // แสดงเฉพาะคำสั่งใช้ยาตามวันที่ที่เลือก (ค่าเริ่มต้น = วันที่ปัจจุบัน)
         $selectedDate = $request->input('date') ?: today()->format('Y-m-d');
 
-        $query = OrderHeader::with(['details.medication', 'details.solution', 'ward'])
+        $query = OrderHeader::with(['details.medication', 'details.solution', 'dayRecords', 'ward'])
             ->whereDate('or_date', $selectedDate)
             ->orderBy('or_confirm', 'asc') // แสดงคำสั่งที่ยังไม่รับคำสั่งขึ้นก่อน
             ->orderByDesc('or_date')
@@ -50,12 +52,32 @@ class PharmacistController extends Controller
             }
         }
 
+        // กรองหอผู้ป่วย: เลือกเฉพาะหอที่ต้องการ (ward) และ/หรือ ซ่อนหอผู้ป่วยที่ไม่ต้องการแสดง (exclude_wards[])
+        $selectedWard = trim((string) $request->input('ward', ''));
+        $excludedWards = array_values(array_filter(array_map('trim', (array) $request->input('exclude_wards', []))));
+
+        if ($selectedWard !== '') {
+            $query->where('or_ward', $selectedWard);
+        }
+        if (!empty($excludedWards)) {
+            $query->whereNotIn('or_ward', $excludedWards);
+        }
+
         $orders = $query->paginate(15)->withQueryString();
+        $wards  = Ward::orderBy('wd_code')->get();
 
         $stats = $this->getStats($selectedDate);
         $latestToken = $this->getStateToken($selectedDate);
 
-        return view('pharmacist.index', compact('orders', 'stats', 'latestToken', 'selectedDate'));
+        return view('pharmacist.index', compact(
+            'orders',
+            'stats',
+            'latestToken',
+            'selectedDate',
+            'wards',
+            'selectedWard',
+            'excludedWards'
+        ));
     }
 
     /**
@@ -573,7 +595,7 @@ class PharmacistController extends Controller
                 'or_dispatched_by' => Auth::user()->name,
             ]);
             OrderHeader::where('or_id', $orId)->update(['or_prepflag' => 1]);
-            $msg = 'อัปเดตสถานะเป็น "กำลังส่งยาไปยังหอผู้ป่วย" เรียบร้อยแล้ว';
+            $msg = 'อัปเดตสถานะเป็น "ส่งยาให้หอผู้ป่วยแล้ว" เรียบร้อยแล้ว';
         } elseif ($action === 'send') {
             $query->update([
                 'or_prep'     => 1,
@@ -613,6 +635,7 @@ class PharmacistController extends Controller
 
     /**
      * พิมพ์ใบจัดยา (Working Formula) ขนาด A5 แนวนอน
+     * เมื่อคลิกพิมพ์ใบจัดยา ให้เปลี่ยนสถานะจาก "รอผสม" เป็น "เตรียมยาแล้วรอส่ง" (or_prep = 1) อัตโนมัติ
      */
     public function workingFormula(string $orId)
     {
@@ -625,6 +648,20 @@ class PharmacistController extends Controller
             'dayRecords',
             'ward',
         ])->findOrFail($orId);
+
+        // หากรับคำสั่งแล้วและยังไม่ถูกยกเลิก ให้อัปเดตสถานะเป็น "เตรียมยาแล้วรอส่ง" (or_prep = 1)
+        if ((int) ($order->or_cancel ?? 0) === 0 && (int) ($order->or_confirm ?? 0) === 1) {
+            DB::table('onc_dayrecord')
+                ->where('or_id', $order->or_id)
+                ->where('or_prep', 0)
+                ->where(fn ($q) => $q->whereNull('or_discont')->orWhere('or_discont', 0))
+                ->update([
+                    'or_prep'        => 1,
+                    'or_prepared_at' => DB::raw('COALESCE(or_prepared_at, NOW())'),
+                ]);
+
+            OrderHeader::where('or_id', $order->or_id)->update(['or_prepflag' => 1]);
+        }
 
         return view('pharmacist.print-working-formula', compact('order'));
     }
@@ -845,5 +882,223 @@ class PharmacistController extends Controller
             'allStickersOnDate',
             'activeDates'
         ));
+    }
+
+    /**
+     * ศูนย์จัดส่งยาและออกใบนำส่งยาแบบแยกรอบ (Batch Dispatch — เฉพาะเคสที่ยังไม่เคยส่ง)
+     */
+    public function dispatchIndex(Request $request)
+    {
+        $selectedDate  = $request->query('date', today()->format('Y-m-d'));
+        $selectedWard  = trim((string) $request->query('ward', ''));
+        $excludedWards = array_values(array_filter(array_map('trim', (array) $request->query('exclude_wards', []))));
+
+        // คิวผู้ป่วยรอจัดส่ง: เฉพาะรายการที่ "เตรียมยาแล้วรอส่ง" (or_prep=1) และยังไม่เคยออกใบนำส่ง (or_dispatch=0, or_dispatch_batch IS NULL, or_send=0, ไม่ยกเลิก)
+        $pendingQuery = OncDayRecord::with([
+            'orderHeader.ward',
+            'medication',
+            'unit',
+            'solution',
+            'route',
+            'timing',
+        ])
+            ->whereDate('or_daterec', $selectedDate)
+            ->where('or_prep', 1)
+            ->where('or_dispatch', 0)
+            ->whereNull('or_dispatch_batch')
+            ->where('or_send', 0)
+            ->where(fn ($q) => $q->whereNull('or_discont')->orWhere('or_discont', 0))
+            ->whereHas('orderHeader', function ($q) use ($selectedWard, $excludedWards) {
+                $q->where('or_cancel', 0);
+                if ($selectedWard !== '') {
+                    $q->where('or_ward', $selectedWard);
+                }
+                if (!empty($excludedWards)) {
+                    $q->whereNotIn('or_ward', $excludedWards);
+                }
+            })
+            ->orderBy('or_id')
+            ->orderBy('or_orderno');
+
+        $pendingRecords = $pendingQuery->get();
+
+        // จัดกลุ่มตามผู้ป่วย (1 แถว = 1 ผู้ป่วยในวันนั้น) พร้อมนับจำนวนถุงจริง (ตาม or_bag_group)
+        $pendingPatients = $pendingRecords->groupBy('or_id')->map(function ($items, $orId) {
+            $first  = $items->first();
+            $header = $first->orderHeader;
+
+            $bagKeys = $items->map(fn ($it, $i) => !empty($it->or_bag_group) ? ('BAG:' . $it->or_bag_group) : ('S:' . $it->or_orderno . '_' . $i))->unique();
+
+            return (object) [
+                'or_id'       => $orId,
+                'or_hn'       => optional($header)->or_hn ?? '-',
+                'or_patname'  => optional($header)->or_patname ?? '-',
+                'or_reg_code' => optional($header)->or_reg_code ?? '-',
+                'or_cycle'    => optional($header)->or_cycle ?? 1,
+                'ward_code'   => optional($header)->or_ward ?? '-',
+                'ward_name'   => optional(optional($header)->ward)->wd_name ?? optional($header)->or_ward ?? '-',
+                'all_prepped' => $items->every(fn ($i) => (int) $i->or_prep === 1),
+                'doses_count' => $items->count(),
+                'bags_count'  => $bagKeys->count(),
+                'items'       => $items->sortBy('or_orderno')->values(),
+            ];
+        })->sortBy('ward_name')->values();
+
+        // ประวัติใบนำส่งยาที่ออกไปแล้วในวันที่เลือก (พิมพ์ซ้ำได้)
+        $dispatchedBatches = DispatchBatch::whereDate('dispatch_date', $selectedDate)
+            ->orderByDesc('dispatched_at')
+            ->orderByDesc('id')
+            ->get();
+
+        $wards = Ward::orderBy('wd_code')->get();
+
+        return view('pharmacist.dispatch', compact(
+            'selectedDate',
+            'selectedWard',
+            'excludedWards',
+            'wards',
+            'pendingPatients',
+            'dispatchedBatches'
+        ));
+    }
+
+    /**
+     * บันทึกการปล่อยยาออกรอบใหม่ -> เปลี่ยนสถานะเป็นกำลังนำส่ง & สร้างเลขที่ใบนำส่งใหม่ (ไม่มีเคสเก่าปน)
+     */
+    public function dispatchStore(Request $request)
+    {
+        $validated = $request->validate([
+            'dispatch_date' => ['required', 'date'],
+            'or_ids'        => ['required', 'array', 'min:1'],
+            'or_ids.*'      => ['required', 'string', 'max:20'],
+            'runner_name'   => ['nullable', 'string', 'max:150'],
+            'note'          => ['nullable', 'string', 'max:255'],
+        ], [
+            'or_ids.required' => 'กรุณาติ๊กเลือกผู้ป่วยที่ต้องการนำส่งอย่างน้อย 1 ราย',
+        ]);
+
+        $dateStr = Carbon::parse($validated['dispatch_date'])->format('Y-m-d');
+        $selectedOrIds = array_values(array_unique($validated['or_ids']));
+
+        // กรองซ้ำระดับฐานข้อมูลอีกครั้ง เอาเฉพาะเคสที่เตรียมยาเสร็จแล้ว (or_prep=1) และยังไม่เคยถูกส่งออกจริง (ป้องกันกดซ้ำ/ปนเคสเก่า 100%)
+        $eligibleRecords = OncDayRecord::whereDate('or_daterec', $dateStr)
+            ->whereIn('or_id', $selectedOrIds)
+            ->where('or_prep', 1)
+            ->where('or_dispatch', 0)
+            ->whereNull('or_dispatch_batch')
+            ->where('or_send', 0)
+            ->where(fn ($q) => $q->whereNull('or_discont')->orWhere('or_discont', 0))
+            ->get();
+
+        if ($eligibleRecords->isEmpty()) {
+            return redirect()
+                ->route('pharmacist.dispatch.index', ['date' => $dateStr])
+                ->with('error', 'รายการที่เลือกถูกส่งออกไปแล้ว หรือไม่มีรายการที่พร้อมนำส่ง');
+        }
+
+        $batchNo = DB::transaction(function () use ($dateStr, $eligibleRecords, $validated) {
+            $prefix = 'DISP-' . Carbon::parse($dateStr)->format('ymd') . '-';
+            $existingCount = DispatchBatch::where('batch_no', 'like', $prefix . '%')->count();
+            $seq = $existingCount + 1;
+            $batchNo = $prefix . str_pad((string) $seq, 3, '0', STR_PAD_LEFT);
+            while (DispatchBatch::where('batch_no', $batchNo)->exists()) {
+                $seq++;
+                $batchNo = $prefix . str_pad((string) $seq, 3, '0', STR_PAD_LEFT);
+            }
+
+            $orIdsToDispatch = $eligibleRecords->pluck('or_id')->unique()->values();
+            $totalBags = 0;
+            foreach ($eligibleRecords->groupBy('or_id') as $items) {
+                $totalBags += $items->map(fn ($it, $i) => !empty($it->or_bag_group) ? ('BAG:' . $it->or_bag_group) : ('S:' . $it->or_orderno . '_' . $i))->unique()->count();
+            }
+
+            DispatchBatch::create([
+                'batch_no'       => $batchNo,
+                'dispatch_date'  => $dateStr,
+                'patients_count' => $orIdsToDispatch->count(),
+                'bags_count'     => $totalBags,
+                'dispatched_by'  => Auth::user()->name,
+                'runner_name'    => trim((string) ($validated['runner_name'] ?? '')) ?: null,
+                'note'           => trim((string) ($validated['note'] ?? '')) ?: null,
+                'dispatched_at'  => now(),
+            ]);
+
+            DB::table('onc_dayrecord')
+                ->whereDate('or_daterec', $dateStr)
+                ->whereIn('or_id', $orIdsToDispatch->toArray())
+                ->where('or_dispatch', 0)
+                ->whereNull('or_dispatch_batch')
+                ->where('or_send', 0)
+                ->update([
+                    'or_prep'           => 1,
+                    'or_dispatch'       => 1,
+                    'or_dispatch_batch' => $batchNo,
+                    'or_prepared_at'    => DB::raw('COALESCE(or_prepared_at, NOW())'),
+                    'or_dispatched_at'  => now(),
+                    'or_dispatched_by'  => Auth::user()->name,
+                ]);
+
+            OrderHeader::whereIn('or_id', $orIdsToDispatch->toArray())->update(['or_prepflag' => 1]);
+
+            return $batchNo;
+        });
+
+        return redirect()
+            ->route('pharmacist.dispatch.print', $batchNo)
+            ->with('success', "สร้างใบนำส่งยาเลขที่ {$batchNo} และเปลี่ยนสถานะเป็น \"ส่งยาให้หอผู้ป่วยแล้ว\" เรียบร้อยแล้ว");
+    }
+
+    /**
+     * พิมพ์ใบนำส่งยาเคมีบำบัด (ขนาด A4 — แสดงเฉพาะเคสในรอบ batch_no นี้เท่านั้น)
+     */
+    public function dispatchPrint(string $batchNo)
+    {
+        $batch = DispatchBatch::where('batch_no', $batchNo)->firstOrFail();
+
+        $records = OncDayRecord::with([
+            'orderHeader.ward',
+            'medication',
+            'unit',
+            'solution',
+            'route',
+            'timing',
+        ])
+            ->where('or_dispatch_batch', $batch->batch_no)
+            ->orderBy('or_id')
+            ->orderBy('or_orderno')
+            ->get();
+
+        // จัดกลุ่มตามผู้ป่วย เรียงตามหอผู้ป่วย
+        $patients = $records->groupBy('or_id')->map(function ($items, $orId) {
+            $first  = $items->first();
+            $header = $first->orderHeader;
+
+            $sorted = $items->sortBy('or_orderno')->values();
+            $bags = collect();
+            $bMap = [];
+            foreach ($sorted as $idx => $it) {
+                $bKey = !empty($it->or_bag_group) ? ('BAG:' . $it->or_bag_group) : ('S:' . $it->or_orderno . '_' . $idx);
+                if (!isset($bMap[$bKey])) {
+                    $bMap[$bKey] = $bags->count();
+                    $bags->push((object) ['bag_group' => $it->or_bag_group, 'items' => collect([$it])]);
+                } else {
+                    $bags[$bMap[$bKey]]->items->push($it);
+                }
+            }
+
+            return (object) [
+                'or_id'       => $orId,
+                'or_hn'       => optional($header)->or_hn ?? '-',
+                'or_patname'  => optional($header)->or_patname ?? '-',
+                'or_reg_code' => optional($header)->or_reg_code ?? '-',
+                'or_cycle'    => optional($header)->or_cycle ?? 1,
+                'ward_code'   => optional($header)->or_ward ?? '-',
+                'ward_name'   => optional(optional($header)->ward)->wd_name ?? optional($header)->or_ward ?? '-',
+                'bags'        => $bags,
+                'bags_count'  => $bags->count(),
+            ];
+        })->sortBy('ward_name')->values();
+
+        return view('pharmacist.print-dispatch', compact('batch', 'patients'));
     }
 }

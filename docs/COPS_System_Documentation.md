@@ -3,7 +3,7 @@
 > **ชื่อระบบ:** COPS™ Oncology — ระบบบริหารจัดการคำสั่งใช้ยา การเตรียมยา และการบริหารยาเคมีบำบัดชนิดฉีด  
 > **หน่วยงาน:** Sterile Products Pharmacy Service, SPR Hospital  
 > **เทคโนโลยีหลัก:** Laravel 12 (PHP 8.3.30 / MAMP), MySQL (`oncospr`), Bootstrap 5, JavaScript (ES6 / Fetch AJAX), JsBarcode  
-> **อัปเดตล่าสุด:** 22 พฤศจิกายน 2026 (Version 2.4)
+> **อัปเดตล่าสุด:** 4 ธันวาคม 2026 (Version 3.3)
 
 ---
 
@@ -27,13 +27,13 @@
 
 ### 2.2 สิทธิ์การใช้งานตามบทบาท (Role-Based Access Control)
 
-| Role | หน้าหลัก (`/home`) | ระบบแพทย์ (`/doctor`) | ระบบเภสัชกร (`/pharmacist`) | ระบบพยาบาล (`/nurse`) | จัดการ `medcyto` & `regimens` | จัดการผู้ใช้ (`/users`) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`superadmin`** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **`admin`** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| **`doctor`** | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ |
-| **`pharmacist`** | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| **`nurse`** | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Role | หน้าหลัก (`/home`) | ระบบแพทย์ (`/doctor`) | ระบบเภสัชกร (`/pharmacist`) | ระบบพยาบาล (`/nurse`) | Profile ผู้ป่วย (`/reports/patients`) | รายงานสถิติ/KPI (`/reports/analytics`) | จัดการ `medcyto` & `regimens` | จัดการผู้ใช้ (`/users`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`superadmin`** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **`admin`** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| **`doctor`** | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| **`pharmacist`** | ✅ | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
+| **`nurse`** | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
 
 ---
 
@@ -56,33 +56,38 @@ erDiagram
     order_h ||--o{ order_supportive_meds : "has pre-med/hydration"
 ```
 
-### 3.2 รายละเอียดตารางฐานข้อมูลทั้งหมด (15 ตาราง)
+### 3.2 รายละเอียดตารางฐานข้อมูลทั้งหมด (17 ตาราง)
 
-#### กลุ่มที่ 1: ตารางคำสั่งใช้ยาและการบริหารยารายวัน (Transaction Tables)
+#### กลุ่มที่ 1: ตารางคำสั่งใช้ยา การจัดส่ง และการบริหารยารายวัน (Transaction Tables — 5 ตาราง)
 1. **`order_h` (Order Header — หัวใบคำสั่งใช้ยา)**
    - **PK:** `or_id` (`varchar(20)`)
-   - **คอลัมน์สำคัญ:** `or_guid`, `or_hn`, `or_patname`, `or_age`, `or_sex`, `or_wt`, `or_ht`, `or_bsa`, `or_scr`, `or_gfr`, `or_reg_code`, `or_cycle`, `or_date`, `or_ward`, `or_confirm` (0=รอรับ, 1=รับแล้ว), `or_adjust_percent`, `or_adjust_reason`, `or_doctor_id`, `or_doctor_name`, `or_pharmacist_id`, `or_pharmacist_name`, `or_confirmed_at`
+   - **คอลัมน์สำคัญ:** `or_guid`, `or_hn`, `or_patname`, `or_age`, `or_sex`, `or_wt`, `or_ht`, `or_bsa`, `or_scr`, `or_gfr`, `or_reg_code` (`varchar(80)`), `or_cycle`, `or_date`, `or_created_at`, `or_ward`, `or_confirm` (0=รอรับ, 1=รับแล้ว), `or_cancel` / `or_cancel_reason` / `or_cancelled_by` / `or_cancelled_at` (Soft Cancel), `or_adjust_percent`, `or_adjust_reason`, `or_doctor_id`, `or_doctor_name`, `or_pharmacist_id`, `or_pharmacist_name`, `or_confirmed_at`
 2. **`order_d` (Order Detail — รายการยาเคมีบำบัดในคำสั่ง)**
    - **FK:** `or_id` → `order_h.or_id`, `or_medcode` → `medcyto.dg_code`
-   - **คอลัมน์สำคัญ:** `or_orderno` (ลำดับการให้ยา), `or_medcode`, `or_std_dose`, `or_reduce_pct` (% ลดเฉพาะตัว), `or_meddose` (Final Dose mg), `or_medunit`, `or_soln`, `or_solvol`, `or_medroute`, `or_medtime`, `or_start`, `or_stop`, `or_duration`, `or_working` (mL ดูดยา), `or_totalvol` (mL รวม), `or_text`, `or_cf`
+   - **คอลัมน์สำคัญ:** `or_orderno`, `or_bag_group` (`BAG-A`–`BAG-D`), `or_medcode`, `or_std_dose`, `or_reduce_pct`, `or_meddose`, `or_medunit`, `or_soln`, `or_solvol`, `or_additives` (JSON สารผสมในขวด), `or_medroute`, `or_medtime`, `or_start`, `or_stop`, `or_duration`, `or_working`, `or_totalvol`, `or_text`, `or_cf`, `or_discont`
 3. **`onc_dayrecord` (Daily Administration Schedule — ตารางแตกคำสั่งรายวัน)**
    - แตกจาก `order_d` ตามช่วงวันที่ `or_start` ถึง `or_stop` เมื่อเภสัชกรกด Confirm
-   - **คอลัมน์สำคัญ:** `or_id`, `or_daterec` (วันที่ให้ยาจริง), `or_orderno`, `or_medcode`, `or_meddose`, `or_working`, `or_totalvol`, `or_text` (เช่น `Day 1/2`), `or_check`, `or_prep` (0=กำลังเตรียม, 1=เตรียมพร้อม), `or_send` (0=ยังไม่ให้, 1=บริหารยาแล้ว)
+   - **คอลัมน์สำคัญ:** `or_id`, `or_daterec`, `or_orderno`, `or_bag_group`, `or_medcode`, `or_meddose`, `or_additives`, `or_working`, `or_totalvol`, `or_text` (เช่น `Day 1/2`), `or_check`, `or_prep` (`or_prepared_at`), `or_dispatch` (`or_dispatch_batch`, `or_dispatched_at`, `or_dispatched_by`), `or_send` (`or_administered_at`, `or_admin_end_at`, `or_administered_by`, `or_admin_note`), `or_discont`
 4. **`order_supportive_meds` (ยาสนับสนุนที่แพทย์สั่งจริงในแต่ละใบสั่งยา)**
    - **FK:** `or_id` → `order_h.or_id`
-   - **คอลัมน์สำคัญ:** `sm_code`, `sm_name`, `category` (`pre_med_antiemetic`, `pre_med_hypersensitivity`, `pre_hydration`, *(รองรับ `post_hydration`, `home_med`)*), `dose`, `route`, `instruction`, `sort_order`
+   - **คอลัมน์สำคัญ:** `sm_code`, `sm_name`, `category` (`pre_med_antiemetic`, `pre_med_hypersensitivity`, `pre_hydration`, `post_medication`, `post_hydration`, `home_med`), `dose`, `route`, `instruction`, `sort_order`
+5. **`dispatch_batches` (หัวใบนำส่งยาเคมีบำบัดแต่ละรอบ — Batch Delivery Slip)**
+   - **PK:** `id`, **Unique:** `batch_no` (`DISP-yymmdd-xxx`)
+   - **คอลัมน์สำคัญ:** `dispatch_date`, `patients_count`, `bags_count`, `dispatched_by`, `runner_name`, `note`, `dispatched_at`
 
-#### กลุ่มที่ 2: ตารางสูตรยาและข้อมูลหลัก (Master Tables)
-5. **`medcyto` (บัญชียาเคมีบำบัด — PK: `dg_code`)**
+#### กลุ่มที่ 2: ตารางสูตรยาและข้อมูลหลัก (Master Tables — 12 ตาราง)
+6. **`medcyto` (บัญชียาเคมีบำบัดและยามุ่งเป้า — 34 รายการ, PK: `dg_code`)**
    - คอลัมน์: `dg_code`, `dg_name`, `dg_brand`, `dg_fullname`, `dg_conc` (mg/mL), `dg_vol` (mL/vial), `dg_price`, `dg_saleprc`, `dg_recon`, `dg_precaution` (High-Alert), `dg_exprecon`, `dg_expdilute`, `dg_time`
-6. **`reg_h` (Regimen Header — PK: `rh_id`)** — `rh_code`, `rh_used`, `rh_created`
-7. **`reg_d` (Regimen Detail)** — `rd_id` → `reg_h.rh_id`, `rd_orderno` (ลำดับการให้ยาในสูตร), `rd_medcode`, `rd_meddose`, `rd_medunit`, `rd_sol`, `rd_solvol`, `rd_medroute`, `rd_medtime`, `rd_start`, `rd_duration`
-8. **`supportive_meds` (บัญชียาสนับสนุน — PK: `id`, Unique: `sm_code`)**
-   - เก็บรายการ Pre-medication (Antiemetics 6 รายการ, Anti-Hypersensitivity 5 รายการ) และ Pre-hydration (6 รายการ) พร้อม `dose_options` (JSON ปุ่มเลือกขนาดยาด่วน)
-9. **`regimen_supportive_meds` (ตารางผูกค่าเริ่มต้น Pre-med / Hydration กับ Regimen)**
-   - เชื่อม `rh_id` ↔ `sm_code` พร้อม `override_dose`, `override_route`, `override_instruction`, `is_default`
-10. **`onc_users` (ผู้ใช้งานระบบ)** — `username`, `name`, `email`, `role`, `license_no`, `department`, `is_active`, `password`
-11. **ตารางอ้างอิงพื้นฐาน:** `units` (`un_code`, `un_unit`), `solutions` (`so_code`, `so_name`), `routes` (`rt_code`, `rt_name`), `timing` (`tm_code`, `tm_time`), `wardtbls` (`wd_code`, `wd_name`)
+7. **`chemo_additives` (บัญชีสารผสมเพิ่มเติมในขวดยาเคมีบำบัด — 8 สารมาตรฐาน + พิมพ์เองได้)**
+   - คอลัมน์: `ad_code`, `ad_name`, `default_dose`, `default_unit`, `default_vol_ml`, `sort_order`, `is_active`
+8. **`reg_h` (Regimen Header — 83 สูตร รวม 76 SPR Standing Orders OPD/IPD, PK: `rh_id`)** — `rh_code` (`varchar(80)`), `rh_setting` (`OPD`/`IPD`), `rh_used`, `rh_created`
+9. **`reg_d` (Regimen Detail)** — `rd_id` → `reg_h.rh_id`, `rd_orderno`, `rd_bag_group`, `rd_medcode`, `rd_meddose`, `rd_medunit`, `rd_sol`, `rd_solvol`, `rd_additives`, `rd_medroute`, `rd_medtime`, `rd_start`, `rd_duration`
+10. **`supportive_meds` (บัญชียาสนับสนุน — 45 รายการ, PK: `id`, Unique: `sm_code`)**
+    - ครอบคลุมครบ 6 หมวด: Pre-med (Antiemetics + Anti-HSR รวม `Famotidine 40 mg PO` และ `Olanzapine`), Pre-hydration, Post-medication (`MESNA`, `Leucovorin Rescue`), Post-hydration, และ Home-medication
+11. **`regimen_supportive_meds` (ตารางผูกค่าเริ่มต้นยาสนับสนุนกับ Regimen — 1,005 รายการ)**
+    - เชื่อม `rh_id` ↔ `sm_code` พร้อม `override_dose`, `override_route`, `override_instruction`, `is_default`
+12. **`onc_users` (ผู้ใช้งานระบบ)** — `username`, `name`, `email`, `role`, `license_no`, `department`, `is_active`, `password`
+13. **ตารางอ้างอิงพื้นฐาน (5 ตาราง):** `units` (รวม `mg/kg`, `Units`), `solutions` (รวม `D5N2`), `routes` (รวม `PO`), `timing`, `wardtbls`
 
 ---
 
@@ -90,17 +95,18 @@ erDiagram
 
 | ชั้นงาน | ไฟล์หลัก | หน้าที่ความรับผิดชอบ |
 | :--- | :--- | :--- |
-| **Routes** | `routes/web.php` | กำหนดเส้นทางและ Role Middleware ทั้ง 6 กลุ่ม |
-| **Controllers** | `DoctorController.php` | สั่งใช้ยา, เช็คประวัติ Cycle (`/doctor/patient-history`), บันทึกคำสั่ง+Pre-med/Hydration |
-| | `PharmacistController.php` | รับคำสั่ง, Real-time Polling, กำหนดลำดับยา, Confirm แตกวัน, พิมพ์ใบจัดยา/สติกเกอร์ |
-| | `NurseController.php` | แสดงรายการให้ยาตรงวันแบบจัดกลุ่มผู้ป่วย, แสดง Pre-med/Hydration, ยืนยันให้ยา 5 Rights |
-| | `MedcytoController.php` | CRUD บัญชียาเคมีบำบัด (`medcyto`) พร้อมตรวจ Referential Integrity ก่อนลบ |
-| | `RegimenController.php` | จัดการสูตรยา Regimen และลำดับการให้ยา (`rd_orderno`) |
-| | `AuthController.php` | Login/Logout และจัดการผู้ใช้งาน (`onc_users`) |
-| **Views** | `resources/views/home.blade.php` | หน้าหลักแสดงสถิติเฉพาะวันปัจจุบัน + ยอดสะสมทั้งหมด |
-| | `resources/views/doctor/{index,create,show}.blade.php` | ระบบแพทย์ (กรองวันที่, สั่งยา+คำนวณ+ลดขนาดรายตัว+Pre-med+Pre-hydration, ใบสั่งยา) |
-| | `resources/views/pharmacist/{index,show,daily-stickers,print-labels,print-working-formula}.blade.php` | ระบบเภสัชกร (กรองวันที่, Real-time, ลำดับยา, สติกเกอร์ 9×7 cm + Barcode) |
-| | `resources/views/nurse/index.blade.php` | ระบบพยาบาล (ตรงวัน, จัดกลุ่ม HN/ชื่อผู้ป่วย, Pre-med/Hydration, ยาย่อย) |
+| **Routes** | `routes/web.php` | กำหนดเส้นทางและ Role Middleware ทั้ง 7 กลุ่ม (รวม `reports.*` และ `pharmacist.dispatch.*`) |
+| **Controllers** | `DoctorController.php` | สั่งใช้ยา (BSA/GFR/mg/kg/ถุงรวม/สารผสม), เช็ค Cycle จาก HN, พิมพ์ใบสั่งยา A4, ยกเลิกคำสั่ง |
+| | `PharmacistController.php` | รับคำสั่ง, กรองเลือก/ซ่อนหอผู้ป่วย, แก้ไขยาเคมีบำบัด, พิมพ์ใบสั่งยา A4 / ใบจัดยา A5 (เปลี่ยนเป็นเตรียมเสร็จอัตโนมัติ) / สติกเกอร์ 9×7 cm, ศูนย์จัดส่งยา & ใบนำส่ง A4, ยกเลิกคำสั่ง |
+| | `NurseController.php` | แสดงรายการให้ยาตรงวันแบบย่อการ์ด, ล็อกปุ่มยืนยันจนกว่าห้องยาจะส่งยาแล้ว, บันทึกเวลาเริ่ม–สิ้นสุดจริง |
+| | `PatientReportController.php` | หน้า Patient Chemotherapy Profile (Cumulative Dose Tracker) และรายงานประวัติการรักษาต่อครั้ง & สรุปเวลา TAT (A4) |
+| | `AnalyticsReportController.php` | ศูนย์รายงานสถิติและ KPI 7 หมวด (การใช้ยา, อันดับ Regimen, สารน้ำ/ยาเสริม, TAT KPI, ภาระงานหอผู้ป่วย, ความปลอดภัย/Intervention, มูลค่าประหยัด Vial Sharing) + ภาพก่อนพิมพ์ A4 + Export CSV |
+| | `MedcytoController.php` / `RegimenController.php` / `AuthController.php` | จัดการข้อมูลหลัก `medcyto`, สูตร Regimen (5 แท็บ + Searchable Dropdown) และบัญชีผู้ใช้ |
+| **Seeders** | `SprStandingOrderSeeder.php` / `DemoOrdersSeeder.php` | นำเข้า SPR Standing Orders 76 สูตร + ยาใหม่ 19 ตัว และชุดข้อมูลจำลองผู้ป่วย |
+| **Views** | `resources/views/doctor/{index,create,show,print-order}.blade.php` | ระบบแพทย์ (แถวสีเขียว/เหลือง, ถุงรวม/สารผสม, ใบสั่งยา A4 ข้อความต่อเนื่อง) |
+| | `resources/views/pharmacist/{index,show,edit,dispatch,print-dispatch,daily-stickers,print-labels,print-working-formula}.blade.php` | ระบบเภสัชกรครบวงจร (กรองหอผู้ป่วย, แก้ไขคำสั่ง, สติกเกอร์ 9×7 cm, ใบจัดยา A5, ใบนำส่งยา A4) |
+| | `resources/views/nurse/index.blade.php` | ระบบพยาบาล (ย่อการ์ดผู้ป่วย, ปุ่มแสดงรายการยา, ล็อกปุ่มรอส่งยา, Modal เวลาเริ่ม–จบ) |
+| | `resources/views/reports/{patients-index,patient-profile,visit-report,analytics,analytics-print}.blade.php` | ระบบรายงาน Profile ผู้ป่วย, Cumulative Dose, รายงานประวัติการรักษา & TAT, และศูนย์รายงานสถิติ KPI 7 หมวดพร้อมภาพก่อนพิมพ์ A4 |
 | | `resources/views/medcyto.blade.php`, `regimens/index.blade.php`, `admin/users.blade.php` | ระบบจัดการข้อมูลหลักสำหรับ Admin / Superadmin |
 
 ---
@@ -127,12 +133,23 @@ erDiagram
 | **v2.2** | 22 พ.ย. 2026 | Order Cancellation & 9×7 cm Sticker Page Size | 1) เพิ่มฟิลด์ `or_cancel`, `or_cancel_reason`, `or_cancelled_by`, `or_cancelled_at` ใน `order_h` และระบบ **ยกเลิกคำสั่งใช้ยา (ไม่ลบข้อมูล)** สำหรับทั้ง **แพทย์** และ **เภสัชกร** พร้อม Modal ระบุเหตุผล, เปลี่ยนสถานะ `or_discont = 1` ใน `order_d`/`onc_dayrecord`, ซ่อนรายการที่ถูกยกเลิกจากหน้าพยาบาลและสติกเกอร์รายวันโดยอัตโนมัติ และเพิ่มตัวกรองสถานะ `ยกเลิกแล้ว` ในหน้ารายการแพทย์และเภสัชกร<br>2) ตั้งค่าหน้ากระดาษพิมพ์สติกเกอร์ (`@page { size: 9cm 7cm; margin: 0; }`) แบบ **1 ดวงต่อ 1 หน้า** สำหรับเครื่องพิมพ์สติกเกอร์ความร้อนใน `daily-stickers.blade.php` และ `print-labels.blade.php` |
 | **v2.3** | 22 พ.ย. 2026 | Pharmacy-to-Nurse Handoff Status (4-Stage Pipeline) | เพิ่มฟิลด์ `or_dispatch`, `or_prepared_at`, `or_dispatched_at`, `or_dispatched_by` ใน `onc_dayrecord` แยกสถานะการส่งต่อยาระหว่างเภสัชกรและพยาบาลชัดเจนครบ 4 ขั้นตอน: **กำลังเตรียมยา → เตรียมยาแล้วรอส่ง → กำลังส่งยาไปหอผู้ป่วย (พร้อมเวลาส่ง) → พยาบาลรับ/บริหารยาแล้ว** พร้อมปุ่มกดอัปเดตในหน้าเภสัชกรและการ์ดสถิติ 5 ช่องในหน้าพยาบาล |
 | **v2.4** | 22 พ.ย. 2026 | Patient Chemotherapy Profile & Per-Visit TAT Report | 1) เพิ่มฟิลด์ `order_h.or_created_at`, `onc_dayrecord.or_administered_at`, `onc_dayrecord.or_administered_by` เพื่อเก็บเวลาจริงครบทั้ง 5 ขั้นตอน<br>2) สร้าง `PatientReportController` และหน้า **Profile การรับยาของผู้ป่วย** (`/reports/patients`, `/reports/patients/{hn}/profile`) แสดงได้ทั้ง **แพทย์และเภสัชกร** พร้อมตาราง **Cumulative Dose Tracker** (ขนาดยาสะสม mg และ mg/m²) และประวัติทุก Cycle<br>3) สร้าง **รายงานประวัติการรับการรักษาต่อครั้ง** (`/reports/orders/{orId}/visit-report`) แสดงเส้นเวลา 5 ขั้นตอนตั้งแต่แพทย์สั่งจนถึงพยาบาลบริหารยา + **สรุปเวลา Turnaround Time (TAT)** รายช่วงและเวลารวม + พิมพ์ขนาด A4 |
+| **v2.5** | 4 ธ.ค. 2026 | Nurse Start/End Infusion Time & A4 Report Print Fix | 1) เพิ่มคอลัมน์ `or_admin_end_at` และ `or_admin_note` ใน `onc_dayrecord` พร้อม Modal **บันทึก/ปรับเวลาเริ่ม–สิ้นสุดการให้ยาจริง** (`nurse/index.blade.php` & `NurseController@acknowledge`) และแสดงเวลาเริ่ม–จบพร้อมชื่อพยาบาลบนหน้าพยาบาลและรายงานการรักษาชัดเจน<br>2) ปรับปรุงการพิมพ์กระดาษ A4 สำหรับทั้งหน้า `visit-report.blade.php` (ใช้ Flex + `print-color-adjust: exact` รองรับ Safari/Chrome 100%) และเพิ่มปุ่ม **พิมพ์ Profile ผู้ป่วย (A4)** พร้อมหัวเอกสารโรงพยาบาลในหน้า `patient-profile.blade.php` |
+| **v3.0** | 4 ธ.ค. 2026 | SPR Hospital Standing Orders Import (76 Regimens + 19 Drugs) | 1) สกัดและนำเข้า **Standing Order เคมีบำบัดของ รพ.สวรรค์ประชารักษ์ ครบทั้ง 76 สูตร** (OPD **53 สูตร** + IPD **23 สูตร**) ลง `reg_h`, `reg_d`, `regimen_supportive_meds` ผ่าน `SprStandingOrderSeeder`<br>2) เพิ่มยาเคมีบำบัดและยามุ่งเป้าใหม่ **19 ชนิด** ลง `medcyto` (รวมทั้งหมด 34 รายการ) + ขยาย `rh_code`/`or_reg_code` เป็น `varchar(80)` + เพิ่ม `reg_h.rh_setting` (`OPD`/`IPD`)<br>3) ปรับปรุง `supportive_meds` ตามบัญชียาปัจจุบัน (ไม่เพิ่ม Ramosetron/Granisetron/Prochlorperazine, แทนที่ Ranitidine 50 mg ด้วย **Famotidine 40 mg tab PO**, ผูก **Olanzapine tab** ทั้ง Pre-med & Home-med, เพิ่ม Benadryl, Vit B12, NSS 500 mL, NaHCO3, LV Rescue, FeSO4, Folic, Senokot, Tramadol, Prednisolone)<br>4) เพิ่มหน่วย **`mg/kg`** (`× น้ำหนักตัว`) และ **`Units`** ในระบบคำนวณขนาดยาของแพทย์ (`doctor/create.blade.php`)<br>5) ปรับสีแถวคำสั่งในหน้าแพทย์และเภสัชกรให้สอดคล้องกัน: **รับคำสั่งแล้ว = สีเขียวอ่อน (`#dcfce7`)**, **รอเภสัชกรรับคำสั่ง = สีเหลืองอ่อน (`#fef9c3`)**, **ยกเลิกแล้ว = สีเทาจาง** พร้อมตัวกรองเลือก/ซ่อนหอผู้ป่วย (`ward` / `exclude_wards[]`) และตั้งค่า `Paginator::useBootstrapFive()` |
+| **v3.1** | 4 ธ.ค. 2026 | Batch Dispatch & Delivery Slip System | 1) สร้างตาราง `dispatch_batches` และเพิ่มคอลัมน์ `onc_dayrecord.or_dispatch_batch` (Model `DispatchBatch`)<br>2) สร้างหน้า **ศูนย์จัดส่งยาและออกใบนำส่ง (`/pharmacist/dispatch`)** แสดง **เฉพาะเคสที่เตรียมยาแล้วรอส่ง (`or_prep = 1`)** โดยเมื่อเภสัชกรคลิก **พิมพ์ใบจัดยา (`workingFormula`)** ระบบจะเปลี่ยนสถานะจากรอผสมเป็น **`เตรียมยาแล้วรอส่ง`** อัตโนมัติ และเมื่อกดออกใบนำส่ง (`DISP-yymmdd-xxx`) จะเปลี่ยนสถานะเป็น **`ส่งยาให้หอผู้ป่วยแล้ว`** พร้อมตัดออกจากคิวไม่ปนในรอบใหม่<br>3) สร้างแบบฟอร์ม **พิมพ์ใบนำส่งยาเคมีบำบัด (A4)** (`/pharmacist/dispatch/{batchNo}/print`) พร้อม Barcode, ตารางผู้ป่วยเรียงตามหอผู้ป่วย, ช่องตรวจรับ และช่องลายเซ็นพยาบาลผู้รับยา + ประวัติใบนำส่งสำหรับพิมพ์ซ้ำได้<br>4) ปรับหน้าพยาบาล (`nurse/index.blade.php` & `NurseController`) ให้แสดงเฉพาะข้อมูลผู้ป่วยและหอผู้ป่วยเป็นค่าเริ่มต้น พร้อมปุ่ม **`แสดงรายการยา`** (Collapse) และ **ล็อกปุ่มยืนยันการให้ยา** หากเภสัชกรยังไม่ได้กดส่งยารายการนั้นมายังหอผู้ป่วย (`or_dispatch = 1` ทั้งฝั่ง UI และ Backend) |
+| **v3.2** | 4 ธ.ค. 2026 | Executive Analytics & KPI Reporting Center | สร้าง `AnalyticsReportController` และหน้า **`/reports/analytics`** (จำกัดสิทธิ์ `superadmin` และ `admin` ในเบื้องต้น) ครบ 6 หมวดรายงาน: 1) การใช้ยาเคมีบำบัดแต่ละชนิด + ประมาณการขวด/มูลค่า 2) อันดับสูตรยา Regimen 3) ปริมาณการใช้สารน้ำ สารผสม และยาสนับสนุน 4) ตัวชี้วัดระยะเวลารอคอย (TAT KPI แยก All/OPD/IPD) 5) ภาระงานรายหอผู้ป่วยและรอบใบนำส่ง 6) ความปลอดภัยด้านยา การลดขนาดยา การแทรกแซง และ Cost-Avoidance พร้อมหน้า **ภาพก่อนพิมพ์ขนาด A4 แยกทุกรายงาน (`/reports/analytics/print/{section}`)** (มีหัวกระดาษโรงพยาบาล, สลับดูครบทุกหมวด, ช่องลงนาม) และ **ส่งออก Excel (CSV ภาษาไทย)** |
+| **v3.3** | 4 ธ.ค. 2026 | Centralized Vial Sharing & Cost Savings Report | เพิ่มรายงานหมวดที่ 7 **มูลค่าการประหยัดยาจากการผสมรวมศูนย์ (Same-Day Vial Sharing)** ในหน้า `/reports/analytics` คำนวณเปรียบเทียบ **จำนวนขวด/ปริมาณยาเหลือทิ้ง (`mg`) หากจ่ายแยกแต่ละราย vs แชร์ขวดรวมในวันเดียวกัน** จาก `dg_conc × dg_vol` และราคาทุน `dg_price` พร้อมยอดประหยัดจริง (ขวด, `mg`, `%`, บาท), แจ้งเตือนยากรณียังไม่ระบุราคาทุน, หน้า **ภาพก่อนพิมพ์ A4 (`/reports/analytics/print/savings`)** และส่งออก Excel CSV (`section=savings`) |
 
 ---
 
-## 6. แผนการพัฒนาระยะถัดไป (Roadmap)
+## 6. แผนการพัฒนาระยะถัดไป (Roadmap & Future Phases)
 
-- [x] **Phase 1.6:** พัฒนาส่วน **Post-medication (MESNA Auto-Calculator 0-3-6 ชม.)**
-- [x] **Phase 1.7:** พัฒนาส่วน **Post-hydration** (สารน้ำและอิเล็กโทรไลต์หลังให้เคมีบำบัด)
-- [x] **Phase 1.8:** พัฒนาส่วน **Home-medication** (ยากลับบ้าน 11 รายการรวม Lorazepam 0.5 mg)
-- [ ] **Phase 2.0 (เมื่อได้รับอนุมัติ):** เชื่อมต่อระบบโรงพยาบาล **HOSxP** (ดึงข้อมูลผู้ป่วย, น้ำหนัก/ส่วนสูง, ผล Lab `SCr`/`CBC`, และประวัติแพ้ยาแบบ Read-Only อัตโนมัติ)
+### ความสำเร็จที่ส่งมอบครบถ้วนแล้ว (Completed Milestones — v1.0 ถึง v3.3)
+- [x] **Phase 1.6 – 1.8:** ระบบ Supportive Care ครบ 5 กลุ่ม (**Pre-med, Pre-hydration, Post-med MESNA, Post-hydration, Home-med**)
+- [x] **Phase 2.0 – 2.5:** Multi-Drug Admixture, Pharmacist Edit & Intervention, Soft Cancel, 4-Stage Handoff, Patient Profile & Cumulative Dose, Nurse Start–End Infusion Time & A4 Print
+- [x] **Phase 3.0 – 3.1:** นำเข้า **76 SPR Hospital Standing Orders (53 OPD + 23 IPD)** + 19 ยาใหม่ + ระบบ **Batch Dispatch & Delivery Slip (A4)** + Nurse Safety Lock
+- [x] **Phase 3.2 – 3.3:** **Executive Analytics & KPI Reporting Center ครบ 7 หมวด** (รวมรายงาน **มูลค่าการประหยัดยาจากการผสมรวมศูนย์ Same-Day Vial Sharing**), หน้า **ภาพก่อนพิมพ์ A4 แยกทุกรายงาน**, และส่งออก Excel CSV
+
+### แผนพัฒนาระยะถัดไป (Upcoming Roadmap)
+- [ ] **Master Data Pricing:** กรอกราคาทุนต่อขวด (`dg_price`) ให้ครบสำหรับยาเคมีบำบัด/ยามุ่งเป้าใหม่ 19 รายการในหน้า `/medcyto` เพื่อให้รายงานมูลค่าประหยัด (บาท) ครอบคลุม 100%
+- [ ] **Analytics RBAC Expansion:** ขยายสิทธิ์การเข้าถึงศูนย์รายงานสถิติ `/reports/analytics` ให้หัวหน้ากลุ่มงาน/เภสัชกร/แพทย์ผู้บริหารตามนโยบายโรงพยาบาล
+- [ ] **Phase 4.0 (เมื่อได้รับอนุมัติ):** เชื่อมต่อระบบโรงพยาบาล **HOSxP** (ดึงข้อมูลผู้ป่วย, น้ำหนัก/ส่วนสูง, ผล Lab `SCr`/`CBC`, และประวัติแพ้ยาแบบ Read-Only อัตโนมัติ)

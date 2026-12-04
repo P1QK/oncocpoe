@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnalyticsReportController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\MedcytoController;
@@ -77,6 +78,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/', [PharmacistController::class, 'index'])->name('index');
         Route::get('/poll', [PharmacistController::class, 'poll'])->name('poll');
         Route::get('/stickers', [PharmacistController::class, 'dailyStickers'])->name('stickers');
+        Route::get('/dispatch', [PharmacistController::class, 'dispatchIndex'])->name('dispatch.index');
+        Route::post('/dispatch', [PharmacistController::class, 'dispatchStore'])->name('dispatch.store');
+        Route::get('/dispatch/{batchNo}/print', [PharmacistController::class, 'dispatchPrint'])->name('dispatch.print');
         Route::get('/order/{orId}', [PharmacistController::class, 'show'])->name('show');
         Route::get('/order/{orId}/edit', [PharmacistController::class, 'edit'])->name('edit');
         Route::put('/order/{orId}', [PharmacistController::class, 'update'])->name('update');
@@ -117,5 +121,12 @@ Route::middleware('auth')->group(function () {
         Route::post('/', [MedcytoController::class, 'store'])->name('store');
         Route::put('/{dgCode}', [MedcytoController::class, 'update'])->name('update');
         Route::delete('/{dgCode}', [MedcytoController::class, 'destroy'])->name('destroy');
+    });
+
+    // 7. EXECUTIVE ANALYTICS & KPI REPORTS (Accessible by superadmin and admin ONLY initially)
+    Route::middleware('role:superadmin,admin')->prefix('reports/analytics')->name('reports.analytics.')->group(function () {
+        Route::get('/', [AnalyticsReportController::class, 'index'])->name('index');
+        Route::get('/print/{section}', [AnalyticsReportController::class, 'printPreview'])->name('print');
+        Route::get('/export', [AnalyticsReportController::class, 'exportCsv'])->name('export');
     });
 });

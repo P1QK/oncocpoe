@@ -1,0 +1,3730 @@
+[
+  {
+    "rh_code": "AC (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "AC regimen OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 60.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Avastin (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Avastin OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "BEVA",
+        "rd_meddose": 5,
+        "rd_medunit": "07",
+        "rd_sol": "NSS",
+        "rd_solvol": 100,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "TRAST",
+        "rd_meddose": 6,
+        "rd_medunit": "07",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO"
+    ]
+  },
+  {
+    "rh_code": "BCNUCarmustine (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "BCNUCarmustine OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "BCNU",
+        "rd_meddose": 150.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Bleomycin (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Bleomycin OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "BLEO",
+        "rd_meddose": 30,
+        "rd_medunit": "06",
+        "rd_sol": "D5W",
+        "rd_solvol": 20.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_PARA",
+      "PM_PARA"
+    ]
+  },
+  {
+    "rh_code": "CAV (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CAV OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 40.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "VINC",
+        "rd_meddose": 1.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CE CCRT NSCLC (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CE CCRT NSCLC OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 50.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "ETOP",
+        "rd_meddose": 50.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS500",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "CE (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CE OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "ETOP",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "ETOP",
+        "rd_meddose": 150.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "06",
+        "rd_medtime": "13",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CMFiv (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CMFiv OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "5FU",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "MTX",
+        "rd_meddose": 40.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CMForal (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CMForal OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "5FU",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "MTX",
+        "rd_meddose": 40.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "NONE",
+        "rd_solvol": 0,
+        "rd_medroute": "06",
+        "rd_medtime": "13",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CMV modify (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CMV modify.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "MTX",
+        "rd_meddose": 30.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "VBL",
+        "rd_meddose": 3.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Capecitabine (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Capecitabine OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CAPE",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NONE",
+        "rd_solvol": 0,
+        "rd_medroute": "06",
+        "rd_medtime": "13",
+        "rd_start": 1,
+        "rd_duration": 14
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "HM_TRAMADOL",
+      "PM_DEXA"
+    ]
+  },
+  {
+    "rh_code": "CapecitabineIxabelpilone (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CapecitabineIxabelpilone OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "IXAB",
+        "rd_meddose": 40.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CAPE",
+        "rd_meddose": 2000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NONE",
+        "rd_solvol": 0,
+        "rd_medroute": "06",
+        "rd_medtime": "13",
+        "rd_start": 1,
+        "rd_duration": 14
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "IXAB",
+        "rd_meddose": 40,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "HM_TRAMADOL",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CarboDocetaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CarboDocetaxel OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CarboGem (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CarboGem OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CarboPaclitaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CarboPaclitaxel OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 175.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 175,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "CarboPemetrexate (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CarboPemetrexate OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "PEME",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "PM_VITB12"
+    ]
+  },
+  {
+    "rh_code": "CarboVNB (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CarboVNB OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "VNB",
+        "rd_meddose": 25.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Cetuximab (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Cetuximab OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CETUX",
+        "rd_meddose": 400,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO"
+    ]
+  },
+  {
+    "rh_code": "CisGemBiliaryTract (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "CisGemBiliaryTract OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 25.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS500",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Dacarbazine (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Dacarbazine.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DTIC",
+        "rd_meddose": 800.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Doxorubicin (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Doxorubicin OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 60.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "EC (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "EC OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "EPI",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FAC (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "FAC OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "5FU",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 50.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FEC (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "FEC OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "5FU",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "EPI",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FLOX135 (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "FLOX135 OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 85.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "5FU",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FLOX246 (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "FLOX246 OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "LV",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "5FU",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "GemDocetaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "GemDocetaxel OPD.doc.docx",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "GemOx (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "GemOx OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Gemcape (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Gemcape OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CAPE",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NONE",
+        "rd_solvol": 0,
+        "rd_medroute": "06",
+        "rd_medtime": "13",
+        "rd_start": 1,
+        "rd_duration": 7
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Gemcitabine (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Gemcitabine OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Herceptin (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Herceptin OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "TRAST",
+        "rd_meddose": 6,
+        "rd_medunit": "07",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO"
+    ]
+  },
+  {
+    "rh_code": "IFL (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "IFL.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "LV",
+        "rd_meddose": 20.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "5FU",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 125.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "11",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 4,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 180,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LOPE",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_ATRO",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Irinotecan (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Irinotecan OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 300.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "11",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 180,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LOPE",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_ATRO",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "LiposomalDoxorubicin (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "LiposomalDoxorubicin OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "LDOXO",
+        "rd_meddose": 40.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "MayoFULV (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "MayoFULV OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "LV",
+        "rd_meddose": 20.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "5FU",
+        "rd_meddose": 425.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Mitoxantrone+prednisolone (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Mitoxantrone+prednisolone regimen OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "MITOX",
+        "rd_meddose": 12.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_PRED",
+      "HM_SENOKOT",
+      "HM_TRAMADOL",
+      "PM_BENA",
+      "PM_CPM",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Pemetrexed (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Pemetrexed OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "PEME",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_ONDA",
+      "PM_VITB12"
+    ]
+  },
+  {
+    "rh_code": "RoswellParkFUHDLV (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "RoswellParkFUHDLV OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "LV",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "5FU",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Single Ixabelpilone (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Single Ixabelpilone OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "IXAB",
+        "rd_meddose": 40.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "IXAB",
+        "rd_meddose": 40,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "HM_TRAMADOL",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Single Paclitaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Single Paclitaxel OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 175.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 175,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "HM_TRAMADOL",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "SingleCarbo (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "SingleCarbo OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "SingleDocetaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "SingleDocetaxel OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "SingleMMC (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "SingleMMC.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "MMC",
+        "rd_meddose": 20.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "PM_DEXA",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "TCMDCUOPD (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "TCMDCUOPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_GCSF",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "VAC (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "VAC OPD.docx",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "VINC",
+        "rd_meddose": 1.4,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 60.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 800.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "01",
+        "rd_medtime": "06",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "VACmodify (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "VACmodify IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "VINC",
+        "rd_meddose": 1.4,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 60.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 200.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 4,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "01",
+        "rd_medtime": "06",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL",
+      "POST_MESNA"
+    ]
+  },
+  {
+    "rh_code": "Vincristine (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Vincristine OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "VINC",
+        "rd_meddose": 1.4,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT"
+    ]
+  },
+  {
+    "rh_code": "Vinorelbine (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Vinorelbine OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "VNB",
+        "rd_meddose": 30.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "PM_DEXA",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Weekly Carbo (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Weekly Carbo.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 2.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Weekly CarboPaclitaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Weekly CarboPaclitaxel OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 50.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 175,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 2.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "Weekly Paclitaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "Weekly Paclitaxel OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 80.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 150.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "PACLI",
+        "rd_meddose": 175,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "HM_TRAMADOL",
+      "PM_BENA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "XELOX (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "XELOX OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CAPE",
+        "rd_meddose": 2000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NONE",
+        "rd_solvol": 0,
+        "rd_medroute": "06",
+        "rd_medtime": "13",
+        "rd_start": 1,
+        "rd_duration": 14
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 130.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "topotecan (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "topotecan.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "TOPO",
+        "rd_meddose": 1.5,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HM_TRAMADOL",
+      "PM_DEXA",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "weeklySingleDocetaxel (OPD)",
+    "rh_setting": "OPD",
+    "source_file": "weeklySingleDocetaxel OPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 25.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "AC (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "AC IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 60.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "AFLIBERCEPT+mFOLFIRI (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "AFLIBERCEPT+mFOLFIRI  IPD.docx",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 180.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "11",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 200.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "5FU",
+        "rd_meddose": 400.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 4,
+        "rd_medcode": "5FU",
+        "rd_meddose": 1200.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LOPE",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_ATRO",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "AI (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "AI.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 60,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "IFOS",
+        "rd_meddose": 1500,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_GCSF",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL",
+      "POST_MESNA"
+    ]
+  },
+  {
+    "rh_code": "Anal canal (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "Anal canal.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "5FU",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "03",
+        "rd_medtime": "08",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "MMC",
+        "rd_meddose": 10.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "BEP (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "BEP.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 75,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "ETOP",
+        "rd_meddose": 100,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 4,
+        "rd_medcode": "BLEO",
+        "rd_meddose": 30,
+        "rd_medunit": "06",
+        "rd_sol": "NSS",
+        "rd_solvol": 100,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "CE Chemoradiation (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "CE Chemoradiation.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 50.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "ETOP",
+        "rd_meddose": 50.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 5
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "CE (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "CE Regimen.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "ETOP",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 3
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "CarboGem (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "CarboGem IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_D5NSS",
+      "HYD_KCL",
+      "HYD_MGSO4",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_D5NSS",
+      "POST_HYD_KCL",
+      "POST_HYD_MGSO4",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Carboplatin-5FU (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "Carboplatin-5FU.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "5FU",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Cis + 5 FU (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "Cis + 5 FU.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "5FU",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "CisGem (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "CisGem IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "GEMCI",
+        "rd_meddose": 1000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_D5NSS",
+      "HYD_KCL",
+      "HYD_MGSO4",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_D5NSS",
+      "POST_HYD_KCL",
+      "POST_HYD_MGSO4",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "CisVinorelbine (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "CisVinorelbine IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 75.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "CARBO",
+        "rd_meddose": 5.0,
+        "rd_medunit": "04",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "VNB",
+        "rd_meddose": 25.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "02",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Cisplatin + Doxorubicin (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "Cisplatin + Doxorubicin.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 25.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Cisplatin (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "Cisplatin.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "CISPL",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_KCL",
+      "HYD_MGSO4",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_KCL",
+      "POST_HYD_MGSO4",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL"
+    ]
+  },
+  {
+    "rh_code": "Docetaxel (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "Docetaxel IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 100.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "03",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOCE",
+        "rd_meddose": 75,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FAC (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "FAC IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "5FU",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "DOXO",
+        "rd_meddose": 50.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "CYCLO",
+        "rd_meddose": 500.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 100.0,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_APRE",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FLO (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "FLO.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 85.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 200.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "5FU",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "03",
+        "rd_medtime": "08",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FOLFIRI (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "FOLFIRI IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 180.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 200.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "5FU",
+        "rd_meddose": 400.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 4,
+        "rd_medcode": "5FU",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "03",
+        "rd_medtime": "07",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LOPE",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_ATRO",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FOLFIRINOX (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "FOLFIRINOX.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 85.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "IRIN",
+        "rd_meddose": 180.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 400.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 4,
+        "rd_medcode": "5FU",
+        "rd_meddose": 400.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 5,
+        "rd_medcode": "5FU",
+        "rd_meddose": 1200.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "01",
+        "rd_medtime": "05",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LOPE",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_ATRO",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "FOLFOX4MDCUIPD (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "FOLFOX4MDCUIPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 85.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "OXAL",
+        "rd_meddose": 200.0,
+        "rd_medunit": "03",
+        "rd_sol": "D5W",
+        "rd_solvol": 200.0,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "5FU",
+        "rd_meddose": 400.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50.0,
+        "rd_medroute": "01",
+        "rd_medtime": "10",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 4,
+        "rd_medcode": "5FU",
+        "rd_meddose": 600.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "03",
+        "rd_medtime": "07",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "PM_DEXA",
+      "PM_OLAN",
+      "PM_ONDA"
+    ]
+  },
+  {
+    "rh_code": "HDMTX (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "HDMTX  IPD.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "MTX",
+        "rd_meddose": 8000.0,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 1000.0,
+        "rd_medroute": "01",
+        "rd_medtime": "14",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "LV",
+        "rd_meddose": 200,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 250,
+        "rd_medroute": "03",
+        "rd_medtime": "08",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 3,
+        "rd_medcode": "MTX",
+        "rd_meddose": 40,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NAHCO3",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_LV_RESCUE"
+    ]
+  },
+  {
+    "rh_code": "IE (IPD)",
+    "rh_setting": "IPD",
+    "source_file": "IE.doc",
+    "items": [
+      {
+        "rd_orderno": 1,
+        "rd_medcode": "EPI",
+        "rd_meddose": 90,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 50,
+        "rd_medroute": "01",
+        "rd_medtime": "01",
+        "rd_start": 1,
+        "rd_duration": 1
+      },
+      {
+        "rd_orderno": 2,
+        "rd_medcode": "IFOS",
+        "rd_meddose": 1500,
+        "rd_medunit": "03",
+        "rd_sol": "NSS",
+        "rd_solvol": 500,
+        "rd_medroute": "01",
+        "rd_medtime": "04",
+        "rd_start": 1,
+        "rd_duration": 1
+      }
+    ],
+    "supportive_codes": [
+      "HM_APRE",
+      "HM_DEXA",
+      "HM_FESO4",
+      "HM_FOLIC",
+      "HM_LORA",
+      "HM_METO",
+      "HM_OLAN",
+      "HM_ONDA",
+      "HM_SENOKOT",
+      "HYD_NSS1000",
+      "PM_APRE",
+      "PM_BENA",
+      "PM_DEXA",
+      "PM_FAMO",
+      "PM_OLAN",
+      "PM_ONDA",
+      "POST_HYD_NSS",
+      "POST_HYD_ORAL",
+      "POST_MESNA"
+    ]
+  }
+]

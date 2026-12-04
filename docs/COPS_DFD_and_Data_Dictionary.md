@@ -3,7 +3,7 @@
 > **ระบบ:** COPS™ Oncology (Chemotherapy Ordering & Preparation System)  
 > **ฐานข้อมูล:** MySQL — `oncospr` (`utf8mb4_unicode_ci`)  
 > **หน่วยงาน:** Sterile Products Pharmacy Service, SPR Hospital  
-> **เวอร์ชันเอกสาร:** Version 2.4 (22 พฤศจิกายน 2026)  
+> **เวอร์ชันเอกสาร:** Version 3.3 (4 ธันวาคม 2026)  
 > **หมายเหตุ:** เอกสารฉบับนี้แยกต่างหากจากเอกสารงานพัฒนาระบบหลัก (`COPS_System_Documentation.md`) เพื่อใช้สำหรับงานออกแบบ วิเคราะห์ฐานข้อมูล และส่งมอบโครงการ
 
 ---
@@ -46,7 +46,7 @@ flowchart LR
 
 ### 1.2 DFD Level 1 (System & Database Data Flow)
 
-แสดงรายละเอียดกระบวนการทำงานหลักทั้ง **6 กระบวนการ (Process 1.0 – 6.0)** และการอ่าน/เขียนข้อมูลกับคลังข้อมูล (**Data Stores D1 – D16**) ในฐานข้อมูล `oncospr`
+แสดงรายละเอียดกระบวนการทำงานหลักทั้ง **7 กระบวนการ (Process 1.0 – 7.0)** และการอ่าน/เขียนข้อมูลกับคลังข้อมูล (**Data Stores D1 – D17**) ในฐานข้อมูล `oncospr`
 
 ```mermaid
 flowchart TD
@@ -64,6 +64,7 @@ flowchart TD
     P4(("4.0<br/>จัดเตรียมยา พิมพ์เอกสาร<br/>&amp; ส่งยาไปหอผู้ป่วย"))
     P5(("5.0<br/>ตรวจสอบและบริหารยา<br/>รายวัน (5 Rights)"))
     P6(("6.0<br/>จัดการข้อมูลหลัก &amp;<br/>สูตรยา (Master Data)"))
+    P7(("7.0<br/>ศูนย์รายงานสถิติ KPI<br/>&amp; ประหยัดยา Vial Sharing"))
 
     %% Data Stores
     D_USERS[("D1: onc_users")]
@@ -74,6 +75,7 @@ flowchart TD
     D_OD[("D14: order_d")]
     D_OSUP[("D15: order_supportive_meds")]
     D_DAY[("D16: onc_dayrecord")]
+    D_DISP[("D17: dispatch_batches")]
 
     %% Flows P1
     E_USER -->|"Username / Password"| P1
@@ -118,6 +120,16 @@ flowchart TD
     P6 <--> D_MED
     P6 <--> D_REG
     P6 <--> D_USERS
+
+    %% Flows P7 (Executive Analytics, KPI & Vial Sharing)
+    E_ADMIN -->|"ช่วงวันที่, หอผู้ป่วย, หมวดรายงาน"| P7
+    D_OH -->|"คำสั่งจริง/ยกเลิก/TAT"| P7
+    D_OD -->|"ขนาดยารายวัน, สารน้ำ, สารผสม"| P7
+    D_MED -->|"dg_conc, dg_vol, dg_price"| P7
+    D_OSUP -->|"ยาสนับสนุน"| P7
+    D_DAY -->|"เวลาเตรียม/ส่ง/ให้ยา"| P7
+    D_DISP -->|"รอบใบนำส่งยา"| P7
+    P7 -->|"Dashboard 7 หมวด, ภาพก่อนพิมพ์ A4, CSV"| E_ADMIN
 ```
 
 #### คำอธิบายกระบวนการ (Process Specifications)
@@ -130,14 +142,15 @@ flowchart TD
 | **4.0** | เตรียมยา พิมพ์เอกสาร และจัดส่ง (Preparation & Dispatch) | คำสั่งพิมพ์ใบจัดยา A5, พิมพ์สติกเกอร์ 9×7 cm, กดปุ่ม `เตรียมยาเสร็จ (รอส่ง)` และ `กำลังส่งยาไปหอผู้ป่วย` | อ่าน: `order_h`, `order_d`, `medcyto`, `solutions`, `routes`, `timing`<br>อ่าน/เขียน: `onc_dayrecord`, `order_h` | ใบจัดยา Working Formula (A5 แนวนอนแบบผสานถุงรวม), สติกเกอร์ 9×7 cm (1 ดวง/ถุง + สติกเกอร์สรุป + Barcode), สถานะ `or_prep = 1`, `or_dispatch = 1` พร้อม Timestamp |
 | **5.0** | บริหารยาที่หอผู้ป่วย (Nurse Administration) | ตัวกรองวันที่/หอผู้ป่วย/HN, การกดยืนยันรับและบริหารยา (5 Rights) | อ่าน: `order_h`, `order_supportive_meds`, `medcyto`, `wardtbls`<br>อ่าน/เขียน: `onc_dayrecord` | รายการยาเฉพาะที่ตรงวัน (ตัดคำสั่งยกเลิกอัตโนมัติ) จัดกลุ่มตามผู้ป่วยพร้อมสถานะ 4 ขั้นตอน, บันทึก `or_send = 1` |
 | **6.0** | จัดการข้อมูลหลัก (Master Data Management) | ข้อมูลยาเคมีบำบัด, สูตรยา Regimen (5 แท็บยาสนับสนุน), บัญชีผู้ใช้งาน | อ่าน/เขียน: `medcyto`, `reg_h`, `reg_d`, `regimen_supportive_meds`, `onc_users` | บัญชียาและสูตรยามาตรฐานที่พร้อมใช้งานในระบบแพทย์และเภสัชกร |
+| **7.0** | ศูนย์รายงานสถิติ KPI & มูลค่าประหยัดยา (Executive Analytics) | ตัวกรองช่วงวันที่, หอผู้ป่วย, หมวดรายงาน (`drugs`, `regimens`, `diluents`, `tat`, `wards`, `safety`, `savings`, `all`) | อ่าน: `order_h`, `order_d`, `order_supportive_meds`, `onc_dayrecord`, `dispatch_batches`, `medcyto`, `wardtbls`, `solutions`, `units` | Dashboard 7 หมวด (รวม Same-Day Vial Sharing & Cost Savings), หน้าภาพก่อนพิมพ์ A4 แยกทุกรายงาน, และไฟล์ Excel CSV |
 
 ---
 
 ## ส่วนที่ 2: พจนานุกรมข้อมูล (Data Dictionary — ฐานข้อมูล `oncospr`)
 
-ฐานข้อมูล `oncospr` ประกอบด้วยตารางหลักของระบบ COPS ทั้งหมด **16 ตาราง** แบ่งเป็น 3 กลุ่ม ดังนี้
+ฐานข้อมูล `oncospr` ประกอบด้วยตารางหลักของระบบ COPS ทั้งหมด **17 ตาราง** แบ่งเป็น 3 กลุ่ม ดังนี้
 
-### กลุ่มที่ 1: ตารางคำสั่งใช้ยาและการบริหารยารายวัน (Transaction Tables — 4 ตาราง)
+### กลุ่มที่ 1: ตารางคำสั่งใช้ยา การจัดส่ง และการบริหารยารายวัน (Transaction Tables — 5 ตาราง)
 
 #### 1. ตาราง `order_h` (หัวใบคำสั่งใช้ยาเคมีบำบัด — Order Header)
 เก็บข้อมูลหัวใบคำสั่งใช้ยา ข้อมูลทางคลินิกของผู้ป่วย (BSA/GFR) สถานะการรับคำสั่ง การแก้ไข และการยกเลิก (Soft Cancel)
@@ -226,12 +239,15 @@ flowchart TD
 | `or_check` | `int` | YES | | `0` | สถานะเภสัชกรรับและตรวจสอบคำสั่งแล้ว (1=ตรวจแล้ว) |
 | `or_prep` | `int` | YES | | `0` | สถานะเตรียมยาเสร็จ (รอส่ง) (0=กำลังเตรียม, 1=เตรียมยาแล้วรอส่ง) |
 | `or_dispatch` | `tinyint` | NO | | `0` | สถานะกำลังส่งยาไปยังหอผู้ป่วย (0=ยังไม่ส่ง, 1=กำลังส่งยาไปหอฯ) |
+| `or_dispatch_batch` | `varchar(30)` | YES | MUL | NULL | รหัสเลขที่ใบนำส่งยา (FK อ้างอิง `dispatch_batches.batch_no`) ป้องกันเคสที่ส่งแล้วปนในใบนำส่งใหม่ |
 | `or_prepared_at` | `timestamp` | YES | | NULL | วันและเวลาที่เภสัชกรกดยืนยันเตรียมยาเสร็จ |
 | `or_dispatched_at` | `timestamp` | YES | | NULL | วันและเวลาที่กดส่งยาออกจากห้องเตรียมยาไปยังหอผู้ป่วย |
 | `or_dispatched_by` | `varchar(150)` | YES | | NULL | ชื่อเภสัชกร/เจ้าหน้าที่ผู้กดส่งยา |
 | `or_send` | `int` | YES | | `0` | สถานะพยาบาลรับยาและบริหารยาให้ผู้ป่วยแล้ว (0=ยังไม่บริหาร, 1=บริหารยาแล้ว) |
-| `or_administered_at` | `timestamp` | YES | | NULL | วันและเวลาจริงที่พยาบาลกดยืนยันรับและบริหารยาให้ผู้ป่วย (5 Rights) |
+| `or_administered_at` | `timestamp` | YES | | NULL | วันและเวลาจริงที่พยาบาลเริ่มให้ยาแก่ผู้ป่วย (5 Rights) |
+| `or_admin_end_at` | `timestamp` | YES | | NULL | วันและเวลาจริงที่สิ้นสุดการให้ยา (End of Infusion) |
 | `or_administered_by` | `varchar(150)` | YES | | NULL | ชื่อ-สกุลพยาบาลผู้ยืนยันรับและบริหารยา |
+| `or_admin_note` | `varchar(255)` | YES | | NULL | หมายเหตุการบริหารยาของพยาบาล |
 | `or_id` | `varchar(20)` | YES | | NULL | รหัสเลขที่ใบสั่งยา (FK อ้างอิง `order_h.or_id`) |
 | `or_medcode` | `varchar(8)` | YES | | NULL | รหัสยาเคมีบำบัด (FK อ้างอิง `medcyto.dg_code`) |
 | `or_meddose` | `decimal(8,2)` | YES | | `0.00` | ขนาดยาที่ให้ในวันนั้น (mg) |
@@ -273,6 +289,25 @@ flowchart TD
 | `instruction` | `varchar(255)` | YES | | NULL | วิธีบริหารยา / เวลาให้ / คำแนะนำผู้ป่วย |
 | `sort_order` | `int` | NO | | `1` | ลำดับการแสดงผลในหมวดหมู่ |
 | `created_at` | `timestamp` | YES | | NULL | วันเวลาที่บันทึก |
+| `updated_at` | `timestamp` | YES | | NULL | วันเวลาที่แก้ไขล่าสุด |
+
+---
+
+#### 4.5 ตาราง `dispatch_batches` (หัวใบนำส่งยาเคมีบำบัดแต่ละรอบ — Batch Delivery Slip)
+เก็บข้อมูลรอบการจัดส่งยาจากห้องเตรียมยาเคมีบำบัดไปยังหอผู้ป่วย เพื่อให้ใบนำส่งรอบใหม่ไม่มีเคสที่ส่งออกไปแล้วปนเข้ามา และสามารถพิมพ์ใบนำส่งย้อนหลังซ้ำได้
+
+| ชื่อฟิลด์ (Column) | ชนิดข้อมูล (Type) | Null | Key | ค่าเริ่มต้น (Default) | คำอธิบาย (Description) |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `id` | `bigint unsigned` | NO | PRI | auto_increment | รหัสลำดับ |
+| `batch_no` | `varchar(30)` | NO | UNI | - | เลขที่ใบนำส่งยาอัตโนมัติ รูปแบบ `DISP-yymmdd-xxx` (ใช้สร้าง Barcode) |
+| `dispatch_date` | `date` | NO | MUL | - | วันที่ให้ยา / วันที่นำส่ง |
+| `patients_count` | `int` | NO | | `0` | จำนวนผู้ป่วยในใบนำส่งรอบนี้ |
+| `bags_count` | `int` | NO | | `0` | จำนวนถุง/ขวดยาเคมีบำบัดรวมในรอบนี้ |
+| `dispatched_by` | `varchar(150)` | NO | | - | ชื่อเภสัชกรผู้จ่ายยา/สร้างใบนำส่ง |
+| `runner_name` | `varchar(150)` | YES | | NULL | ชื่อพนักงานนำส่งยา (ถ้ากรอก) |
+| `note` | `varchar(255)` | YES | | NULL | หมายเหตุรอบจัดส่ง เช่น รอบเช้า / กระเป๋าควบคุมอุณหภูมิ |
+| `dispatched_at` | `timestamp` | NO | | `CURRENT_TIMESTAMP` | วันและเวลาที่ปล่อยยาออกจากห้องยา |
+| `created_at` | `timestamp` | YES | | NULL | วันเวลาที่สร้างเรคคอร์ด |
 | `updated_at` | `timestamp` | YES | | NULL | วันเวลาที่แก้ไขล่าสุด |
 
 ---
@@ -322,7 +357,8 @@ flowchart TD
 | ชื่อฟิลด์ (Column) | ชนิดข้อมูล (Type) | Null | Key | ค่าเริ่มต้น (Default) | คำอธิบาย (Description) |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | `rh_id` | `int` | NO | PRI | auto_increment | รหัสลำดับสูตรยา (Primary Key) |
-| `rh_code` | `varchar(20)` | YES | | NULL | ชื่อรหัสสูตรยา เช่น `FOLFOX4`, `AC`, `CDDP+5FU`, `CARBO+PACLI` |
+| `rh_code` | `varchar(80)` | YES | | NULL | ชื่อรหัสสูตรยา เช่น `AC (OPD)`, `FOLFIRINOX (IPD)`, `AFLIBERCEPT+mFOLFIRI (IPD)` |
+| `rh_setting` | `varchar(10)` | NO | | `OPD` | ประเภทบริการของสูตรยา (`OPD` = ผู้ป่วยนอก, `IPD` = ผู้ป่วยใน) |
 | `rh_used` | `int` | YES | | `1` | สถานะเปิดใช้งานสูตรยา (1=ใช้งาน, 0=ปิด) |
 | `rh_created` | `timestamp` | YES | | NULL | วันเวลาที่สร้างสูตรยา |
 

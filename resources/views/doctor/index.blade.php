@@ -2,6 +2,19 @@
 
 @section('title', 'ระบบแพทย์ - รายการคำสั่งใช้ยาเคมีบำบัด')
 
+@section('css_before')
+<style>
+    .table tbody tr.row-confirmed {
+        --bs-table-bg: #dcfce7;
+        --bs-table-hover-bg: #bbf7d0;
+    }
+    .table tbody tr.row-pending {
+        --bs-table-bg: #fef9c3;
+        --bs-table-hover-bg: #fef08a;
+    }
+</style>
+@endsection
+
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
     <div>
@@ -106,7 +119,7 @@
             <tbody>
                 @forelse($orders as $order)
                     @php $isCancelled = (int) ($order->or_cancel ?? 0) === 1; @endphp
-                    <tr class="{{ $isCancelled ? 'table-danger opacity-75' : '' }}">
+                    <tr class="{{ $isCancelled ? 'table-secondary opacity-75' : ($order->or_confirm == 1 ? 'row-confirmed' : 'row-pending') }}">
                         <td>
                             <div class="fw-bold {{ $isCancelled ? 'text-decoration-line-through text-danger' : 'text-primary' }}">{{ $order->or_id }}</div>
                             <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i>{{ \Carbon\Carbon::parse($order->or_date)->format('d/m/Y') }}</small>
