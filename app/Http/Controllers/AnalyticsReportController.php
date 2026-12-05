@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DispatchBatch;
+use App\Models\InsuranceFund;
 use App\Models\Medcyto;
 use App\Models\OrderHeader;
 use App\Models\Ward;
@@ -107,6 +108,7 @@ class AnalyticsReportController extends Controller
         $startDate = $request->query('start_date', today()->startOfMonth()->format('Y-m-d'));
         $endDate   = $request->query('end_date', today()->format('Y-m-d'));
         $selectedWard = trim((string) $request->query('ward', ''));
+        $selectedFund = strtoupper(trim((string) $request->query('fund', '')));
 
         if ($endDate < $startDate) {
             $endDate = $startDate;
@@ -119,6 +121,7 @@ class AnalyticsReportController extends Controller
             'dayRecords',
             'supportiveMeds',
             'ward',
+            'fund',
         ])
             ->whereDate('or_date', '>=', $startDate)
             ->whereDate('or_date', '<=', $endDate)
@@ -128,12 +131,16 @@ class AnalyticsReportController extends Controller
         if ($selectedWard !== '') {
             $ordersQuery->where('or_ward', $selectedWard);
         }
+        if ($selectedFund !== '') {
+            $ordersQuery->where('or_fund_code', $selectedFund);
+        }
 
         $allOrders       = $ordersQuery->get();
         $activeOrders    = $allOrders->where('or_cancel', 0)->values();
         $cancelledOrders = $allOrders->where('or_cancel', 1)->values();
         $medsMap         = Medcyto::all()->keyBy('dg_code');
         $wards           = Ward::orderBy('wd_code')->get();
+        $funds           = InsuranceFund::orderBy('sort_order')->get();
 
         // ------------------------------------------------------------------
         // 1. รายงานการใช้ยาเคมีบำบัดแต่ละชนิด (Drug Utilization)
@@ -184,7 +191,8 @@ class AnalyticsReportController extends Controller
 
                 // บันทึกขนาดยารายวันสำหรับคำนวณ Centralized Vial Sharing (เฉพาะยาฉีด)
                 $singleDose = (float) $d->or_meddose;
-                if ($singleDose > 0 && !in_array(strtoupper((string) $code), $oralDrugCodes, true)) {
+                $baseMedCode = preg_replace('/^(UC-|SSO-|฿฿-)/u', '', strtoupper((string) $code));
+                if ($singleDose > 0 && !in_array($baseMedCode, $oralDrugCodes, true)) {
                     $baseDay = $d->or_start
                         ? Carbon::parse($d->or_start)
                         : ($ord->or_date ? Carbon::parse($ord->or_date) : today());
@@ -530,7 +538,9 @@ class AnalyticsReportController extends Controller
             'startDate',
             'endDate',
             'selectedWard',
+            'selectedFund',
             'wards',
+            'funds',
             'kpi',
             'drugUtilization',
             'regimenRanking',

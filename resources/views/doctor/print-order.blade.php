@@ -188,6 +188,9 @@
                     <strong>เพศ:</strong> {{ $order->or_sex === 'F' ? 'หญิง' : 'ชาย' }}
                 </div>
                 <div><strong>หอผู้ป่วย / หน่วยงาน:</strong> {{ optional($order->ward)->wd_name ?? $order->or_ward }}</div>
+                @if($order->or_right_name || $order->or_fund_code)
+                    <div><strong>สิทธิการรักษา:</strong> {{ $order->or_right_name ?: $order->or_fund_code }}</div>
+                @endif
             </div>
             <div class="col-4 border-start border-end px-2">
                 <div><strong>น้ำหนัก / ส่วนสูง:</strong> {{ number_format($order->or_wt, 1) }} kg / {{ number_format($order->or_ht, 0) }} cm</div>

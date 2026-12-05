@@ -61,16 +61,26 @@
                 <div class="row g-3">
                     <div class="col-md-2">
                         <label class="form-label fw-bold small">รหัสยา (<code>dg_code</code>) <span class="text-danger">*</span></label>
-                        <input type="text" name="dg_code" class="form-control fw-bold text-uppercase" maxlength="8"
-                               value="{{ old('dg_code') }}" placeholder="เช่น 5FU, GEMCI" required>
-                        <small class="text-muted" style="font-size: 0.72rem;">A-Z/0-9 ไม่เกิน 8 ตัว</small>
+                        <input type="text" name="dg_code" class="form-control fw-bold text-uppercase" maxlength="20"
+                               value="{{ old('dg_code') }}" placeholder="เช่น OXAL, UC-OXAL" required>
+                        <small class="text-muted" style="font-size: 0.72rem;">ไม่เกิน 20 ตัวอักษร</small>
                     </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-bold small">ชื่อสามัญทางยา (<code>dg_name</code>) <span class="text-danger">*</span></label>
-                        <input type="text" name="dg_name" class="form-control" maxlength="150"
-                               value="{{ old('dg_name') }}" placeholder="เช่น Gemcitabine HCl" required>
+                    <div class="col-md-2">
+                        <label class="form-label fw-bold small">กลุ่มกองทุน <span class="text-danger">*</span></label>
+                        <select name="dg_fund_code" class="form-select fw-semibold">
+                            @foreach($funds as $f)
+                                <option value="{{ $f->fund_code }}" {{ old('dg_fund_code', 'CSMBS') === $f->fund_code ? 'selected' : '' }}>
+                                    {{ $f->fund_short }} ({{ $f->drug_prefix ?: 'ED' }})
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="col-md-3">
+                        <label class="form-label fw-bold small">ชื่อสามัญทางยา (<code>dg_name</code>) <span class="text-danger">*</span></label>
+                        <input type="text" name="dg_name" class="form-control" maxlength="100"
+                               value="{{ old('dg_name') }}" placeholder="เช่น Gemcitabine HCl" required>
+                    </div>
+                    <div class="col-md-2">
                         <label class="form-label fw-bold small">ชื่อการค้า (<code>dg_brand</code>)</label>
                         <input type="text" name="dg_brand" class="form-control" maxlength="150"
                                value="{{ old('dg_brand') }}" placeholder="เช่น Gemzar">
@@ -125,10 +135,21 @@
                                value="{{ old('dg_time', 'ชั่วโมง') }}">
                     </div>
 
-                    <div class="col-md-12">
+                    <div class="col-md-8">
                         <label class="form-label fw-bold small">ชื่อเต็มรูปแบบและความแรง (<code>dg_fullname</code>)</label>
                         <input type="text" name="dg_fullname" class="form-control" maxlength="250"
                                value="{{ old('dg_fullname') }}" placeholder="เช่น Gemcitabine 1,000 mg Vial (38 mg/mL after reconstitution)">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold small">รหัส HOSxP (<code>dg_hosxp_icode</code>)</label>
+                        <input type="text" name="dg_hosxp_icode" class="form-control" maxlength="20"
+                               value="{{ old('dg_hosxp_icode') }}" placeholder="รหัส icode จาก HOSxP (ถ้ามี)">
+                        <div class="form-check mt-1">
+                            <input class="form-check-input" type="checkbox" name="auto_create_all_funds" value="1" id="autoCreateAllFunds" checked>
+                            <label class="form-check-label small text-primary fw-semibold" for="autoCreateAllFunds">
+                                สร้างครบ 4 กองทุนอัตโนมัติ (ED / UC- / SSO- / ฿฿-)
+                            </label>
+                        </div>
                     </div>
 
                     <div class="col-md-6">
@@ -158,22 +179,42 @@
     </div>
 </div>
 
-<!-- แถบค้นหา -->
+<!-- แถบกรองตาม 4 กองทุน & ค้นหา -->
 <div class="card card-medical bg-white mb-4">
     <div class="card-body py-3">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="{{ route('medcyto.index', array_filter(['search' => request('search'), 'fund' => 'ALL'])) }}"
+               class="btn btn-sm fw-semibold {{ $selectedFund === 'ALL' ? 'btn-dark' : 'btn-outline-dark' }}">
+                ทั้งหมด ({{ $stats['total_meds'] }})
+            </a>
+            @foreach($funds as $f)
+                <a href="{{ route('medcyto.index', array_filter(['search' => request('search'), 'fund' => $f->fund_code])) }}"
+                   class="btn btn-sm fw-semibold {{ $selectedFund === $f->fund_code ? 'text-white' : 'btn-outline-secondary' }}"
+                   style="{{ $selectedFund === $f->fund_code ? $f->badgeStyle() : '' }}">
+                    {{ $f->fund_short }}
+                    @if($f->drug_prefix)
+                        <code>[{{ $f->drug_prefix }}]</code>
+                    @else
+                        <span class="opacity-75">(ED ไม่มีนำหน้า)</span>
+                    @endif
+                    ({{ $fundCounts[$f->fund_code] ?? 0 }})
+                </a>
+            @endforeach
+        </div>
         <form method="GET" action="{{ route('medcyto.index') }}" class="row g-2 align-items-center">
+            <input type="hidden" name="fund" value="{{ $selectedFund }}">
             <div class="col-md-8">
                 <div class="input-group">
                     <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
                     <input type="text" name="search" class="form-control" value="{{ request('search') }}"
-                           placeholder="ค้นหารหัสยา (dg_code), ชื่อสามัญ, ชื่อการค้า, ชื่อเต็ม หรือข้อควรระวัง...">
+                           placeholder="ค้นหารหัสยา (dg_code / UC- / SSO- / ฿฿-), รหัส HOSxP, ชื่อสามัญ, ชื่อการค้า...">
                 </div>
             </div>
             <div class="col-md-4 d-flex gap-2">
                 <button type="submit" class="btn btn-dark fw-semibold w-100">
                     <i class="bi bi-search me-1"></i> ค้นหาข้อมูลยา
                 </button>
-                @if(request()->filled('search'))
+                @if(request()->filled('search') || $selectedFund !== 'ALL')
                     <a href="{{ route('medcyto.index') }}" class="btn btn-outline-secondary">ล้างค่า</a>
                 @endif
             </div>
@@ -213,7 +254,13 @@
                     @endphp
                     <tr>
                         <td class="ps-3">
-                            <span class="badge bg-danger fs-6 px-2 py-1">{{ $med->dg_code }}</span>
+                            <span class="badge fs-6 px-2 py-1" style="{{ optional($med->fund)->badgeStyle() ?: 'background-color:#dc2626; color:#fff;' }}">{{ $med->dg_code }}</span>
+                            @if($med->fund)
+                                <div class="small text-secondary mt-1" style="font-size:0.72rem;">{{ $med->fund->fund_short }}</div>
+                            @endif
+                            @if($med->dg_hosxp_icode)
+                                <div class="small text-muted" style="font-size:0.7rem;">HOSxP: <code>{{ $med->dg_hosxp_icode }}</code></div>
+                            @endif
                         </td>
                         <td>
                             <div class="fw-bold text-dark">{{ $med->dg_name }}</div>

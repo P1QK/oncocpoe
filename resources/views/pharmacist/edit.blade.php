@@ -6,10 +6,10 @@
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <div>
         <h4 class="fw-bold text-warning-emphasis mb-0">
-            <i class="bi bi-pencil-square text-warning me-2"></i>แก้ไขคำสั่งใช้ยาเคมีบำบัด (สำหรับเภสัชกรหลังปรึกษาแพทย์): {{ $order->or_id }}
+            <i class="bi bi-pencil-square text-warning me-2"></i>แก้ไขคำสั่งใช้ยาเคมีบำบัดฉบับเต็ม (สำหรับเภสัชกรหลัง Consult แพทย์): {{ $order->or_id }}
         </h4>
         <small class="text-secondary">
-            แก้ไขเฉพาะรายการยาเคมีบำบัดหลัก (<code>order_d</code>) &mdash; รายการ Pre-med / Pre-hydration / Post-med / Post-hydration / Home-med จะยังคงเดิมไม่ถูกเปลี่ยนแปลง
+            เภสัชกรสามารถแก้ไขได้ครบทุกส่วน: ข้อมูลผู้ป่วย/หอผู้ป่วย/สิทธิการรักษา/BSA-GFR, รายการยาเคมีบำบัด (<code>order_d</code>), และยาสนับสนุน/สารน้ำร่วมรักษาครบ 5 กลุ่ม (<code>order_supportive_meds</code>)
         </small>
     </div>
     <div class="d-flex gap-2">
@@ -19,59 +19,112 @@
     </div>
 </div>
 
-<!-- ข้อมูลผู้ป่วยและค่าทางคลินิก (อ้างอิงระหว่างแก้ไข) -->
-<div class="card card-medical bg-white mb-4 border-start border-4 border-warning">
-    <div class="card-body py-3">
-        <div class="row g-3 align-items-center">
-            <div class="col-md-4 border-end">
-                <span class="badge bg-dark mb-1">HN: {{ $order->or_hn }}</span>
-                <h5 class="fw-bold mb-1">{{ $order->or_patname }}</h5>
-                <div class="small text-secondary">
-                    อายุ: {{ $order->or_age ?? '-' }} ปี | เพศ: {{ $order->or_sex === 'F' ? 'หญิง' : 'ชาย' }} |
-                    หอผู้ป่วย: <strong>{{ optional($order->ward)->wd_name ?? $order->or_ward }}</strong>
-                </div>
+<form method="POST" action="{{ route('pharmacist.update', $order->or_id) }}" id="pharmEditOrderForm">
+    @csrf
+    @method('PUT')
+    <input type="hidden" name="supportive_submitted" value="1">
+
+    <!-- ส่วนที่ 1: ข้อมูลผู้ป่วย หอผู้ป่วย สิทธิการรักษา และค่าทางคลินิก (แก้ไขได้ครบทุกช่อง) -->
+    <div class="card card-medical bg-white mb-4 border-start border-4 border-warning">
+        <div class="card-header bg-white py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <span class="fw-bold text-dark">
+                <i class="bi bi-person-vcard-fill text-primary me-1"></i>
+                1. ข้อมูลผู้ป่วย หอผู้ป่วย สิทธิการรักษา และค่าทางคลินิก (<code>order_h</code>)
+                <span class="badge bg-dark ms-1">HN: {{ $order->or_hn }}</span>
+            </span>
+            <div class="small">
+                แพทย์ผู้สั่งเดิม: <strong>{{ $order->or_doctor_name ?? '-' }}</strong> |
+                @if($order->or_confirm == 1)
+                    <span class="badge bg-success">รับคำสั่งแล้ว</span>
+                @else
+                    <span class="badge bg-warning text-dark">รอ Confirm</span>
+                @endif
             </div>
-            <div class="col-md-4 border-end">
-                <div class="row text-center">
-                    <div class="col-4">
-                        <div class="small text-muted">น้ำหนัก / ส่วนสูง</div>
-                        <div class="fw-bold">{{ number_format($order->or_wt, 1) }} kg / {{ number_format($order->or_ht, 0) }} cm</div>
-                    </div>
-                    <div class="col-4">
-                        <div class="small text-muted">BSA</div>
-                        <div class="fw-bold text-primary fs-5">{{ number_format($order->or_bsa, 2) }} m&sup2;</div>
-                    </div>
-                    <div class="col-4">
-                        <div class="small text-muted">GFR (SCr {{ $order->or_scr ?? '-' }})</div>
-                        <div class="fw-bold text-success fs-5">{{ $order->or_gfr ? number_format($order->or_gfr, 1) : '-' }}</div>
-                    </div>
+        </div>
+        <div class="card-body py-3">
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold mb-1">ชื่อ-นามสกุลผู้ป่วย:</label>
+                    <input type="text" name="or_patname" class="form-control form-control-sm fw-semibold"
+                           value="{{ old('or_patname', $order->or_patname) }}" required>
                 </div>
-            </div>
-            <div class="col-md-4 text-md-end">
-                <div>
-                    <span class="badge bg-primary-subtle text-primary fs-6">
-                        สูตร: {{ $order->or_reg_code ?? 'CUSTOM' }} (Cycle #{{ $order->or_cycle ?? 1 }})
-                    </span>
+                <div class="col-md-1">
+                    <label class="form-label small fw-bold mb-1">อายุ (ปี):</label>
+                    <input type="number" name="or_age" id="edit_age" class="form-control form-control-sm text-center"
+                           value="{{ old('or_age', $order->or_age) }}" min="1" max="120" oninput="recalcPharmBsaGfr()">
                 </div>
-                <div class="small text-secondary mt-1">
-                    แพทย์ผู้สั่งเดิม: <strong>{{ $order->or_doctor_name ?? '-' }}</strong>
+                <div class="col-md-1">
+                    <label class="form-label small fw-bold mb-1">เพศ:</label>
+                    <select name="or_sex" id="edit_sex" class="form-select form-select-sm" onchange="recalcPharmBsaGfr()">
+                        <option value="M" {{ old('or_sex', $order->or_sex) === 'M' ? 'selected' : '' }}>ชาย</option>
+                        <option value="F" {{ old('or_sex', $order->or_sex) === 'F' ? 'selected' : '' }}>หญิง</option>
+                    </select>
                 </div>
-                <div class="small mt-1">
-                    สถานะปัจจุบัน:
-                    @if($order->or_confirm == 1)
-                        <span class="badge bg-success">รับคำสั่งแล้ว (มีตารางแตกวัน)</span>
-                    @else
-                        <span class="badge bg-warning text-dark">รอเภสัชกร Confirm</span>
-                    @endif
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold mb-1">หอผู้ป่วย / หน่วยงาน:</label>
+                    <select name="or_ward" class="form-select form-select-sm fw-semibold">
+                        @foreach($wards as $w)
+                            <option value="{{ $w->wd_code }}" {{ old('or_ward', $order->or_ward) == $w->wd_code ? 'selected' : '' }}>
+                                [{{ $w->wd_code }}] {{ $w->wd_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold mb-1 text-primary">สิทธิการรักษาผู้ป่วย:</label>
+                    <select name="or_right_code" class="form-select form-select-sm border-primary fw-semibold">
+                        <option value="">-- ไม่ระบุ --</option>
+                        @foreach($patientRights as $pr)
+                            <option value="{{ $pr->right_code }}" {{ old('or_right_code', $order->or_right_code) === $pr->right_code ? 'selected' : '' }}>
+                                [{{ optional($pr->fund)->fund_short ?? $pr->fund_code }}] {{ $pr->right_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold mb-1">สูตรยา (Regimen):</label>
+                    <input type="text" name="or_reg_code" class="form-control form-control-sm fw-bold text-primary"
+                           value="{{ old('or_reg_code', $order->or_reg_code) }}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold mb-1">วันที่เริ่มให้ยา (Day 1):</label>
+                    <input type="date" name="or_date" class="form-control form-control-sm"
+                           value="{{ old('or_date', \Carbon\Carbon::parse($order->or_date)->format('Y-m-d')) }}">
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label small fw-bold mb-1">Cycle:</label>
+                    <input type="number" name="or_cycle" class="form-control form-control-sm text-center fw-bold"
+                           value="{{ old('or_cycle', $order->or_cycle ?? 1) }}" min="1" max="99">
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label small fw-bold mb-1">น.น.(kg):</label>
+                    <input type="number" step="0.1" name="or_wt" id="edit_wt" class="form-control form-control-sm text-end"
+                           value="{{ old('or_wt', $order->or_wt) }}" oninput="recalcPharmBsaGfr()">
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label small fw-bold mb-1">สูง(cm):</label>
+                    <input type="number" step="0.1" name="or_ht" id="edit_ht" class="form-control form-control-sm text-end"
+                           value="{{ old('or_ht', $order->or_ht) }}" oninput="recalcPharmBsaGfr()">
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label small fw-bold mb-1">SCr:</label>
+                    <input type="number" step="0.01" name="or_scr" id="edit_scr" class="form-control form-control-sm text-end"
+                           value="{{ old('or_scr', $order->or_scr) }}" oninput="recalcPharmBsaGfr()">
+                </div>
+                <div class="col-md-1">
+                    <label class="form-label small fw-bold mb-1 text-primary">BSA (m&sup2;):</label>
+                    <input type="number" step="0.01" name="or_bsa" id="edit_bsa" class="form-control form-control-sm text-end fw-bold text-primary bg-light"
+                           value="{{ old('or_bsa', $order->or_bsa) }}">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small fw-bold mb-1 text-success">GFR (mL/min):</label>
+                    <input type="number" step="0.1" name="or_gfr" id="edit_gfr" class="form-control form-control-sm text-end fw-bold text-success bg-light"
+                           value="{{ old('or_gfr', $order->or_gfr) }}">
                 </div>
             </div>
         </div>
     </div>
-</div>
-
-<form method="POST" action="{{ route('pharmacist.update', $order->or_id) }}" id="pharmEditOrderForm">
-    @csrf
-    @method('PUT')
 
     <!-- หมายเหตุการปรึกษาแพทย์ (Clinical Intervention Note) -->
     <div class="card card-medical bg-white mb-4">
@@ -149,18 +202,74 @@
                 <tbody id="editMedItemsBody"></tbody>
             </table>
         </div>
+    </div>
 
+    <!-- ส่วนที่ 4: แก้ไขรายการยาสนับสนุนและสารน้ำร่วมรักษาครบ 5 กลุ่ม (order_supportive_meds) -->
+    <div class="card card-medical bg-white mt-4 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h6 class="fw-bold mb-0 text-dark">
+                    <i class="bi bi-shield-plus text-info me-1"></i> รายการยาสนับสนุนและสารน้ำร่วมรักษา (Pre-med / Hydration / Post-med / Home-med)
+                </h6>
+                <small class="text-secondary">
+                    เภสัชกรสามารถเพิ่ม แก้ไขขนาด/วิถีทาง/คำแนะนำ หรือลบรายการยาสนับสนุนและสารน้ำร่วมรักษาได้ครบทุกหมวด
+                </small>
+            </div>
+            <div class="d-flex gap-2 align-items-center flex-wrap">
+                <select id="supPresetSelect" class="form-select form-select-sm" style="max-width: 310px;">
+                    <option value="">-- เลือกเพิ่มจากบัญชีมาตรฐาน (supportive_meds) --</option>
+                    @php
+                        $supCatLabels = [
+                            'pre_med_antiemetic'       => 'Pre-med (Antiemetics)',
+                            'pre_med_hypersensitivity' => 'Pre-med (Anti-HSR)',
+                            'pre_hydration'            => 'Pre-hydration',
+                            'post_hydration'           => 'Post-hydration',
+                            'post_medication'          => 'Post-medication (MESNA)',
+                            'home_med'                 => 'Home-medication',
+                        ];
+                    @endphp
+                    @foreach($supportiveMaster->groupBy('category') as $catKey => $catList)
+                        <optgroup label="{{ $supCatLabels[$catKey] ?? $catKey }}">
+                            @foreach($catList as $sm)
+                                <option value="{{ $sm->sm_code }}">{{ $sm->sm_name }} ({{ $sm->default_dose }})</option>
+                            @endforeach
+                        </optgroup>
+                    @endforeach
+                </select>
+                <button type="button" class="btn btn-sm btn-outline-info fw-bold text-dark" onclick="addSupportiveFromPreset()">
+                    <i class="bi bi-plus-circle me-1"></i> เพิ่มจากบัญชี
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary fw-semibold" onclick="addSupportiveRow()">
+                    <i class="bi bi-pencil-square me-1"></i> เพิ่มรายการพิมพ์เอง
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle mb-0" style="font-size: 0.84rem;">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 195px;">หมวดหมู่</th>
+                        <th style="min-width: 210px;">ชื่อยา / สารน้ำสนับสนุน</th>
+                        <th style="width: 155px;">ขนาดยา / ปริมาตร</th>
+                        <th style="width: 115px;">วิถีทาง (Route)</th>
+                        <th style="min-width: 200px;">คำแนะนำ / เวลาให้</th>
+                        <th style="width: 50px;" class="text-center">ลบ</th>
+                    </tr>
+                </thead>
+                <tbody id="editSupportiveBody"></tbody>
+            </table>
+        </div>
         <div class="card-footer bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div class="small text-secondary">
                 <i class="bi bi-shield-check text-success me-1"></i>
-                ระบบจะคำนวณ <strong>ปริมาตรยาที่ดูด (Working mL)</strong> และ <strong>ปริมาตรรวมสุทธิ (Total Vol)</strong> ให้อัตโนมัติเมื่อบันทึก
+                ระบบจะคำนวณ <strong>ปริมาตรยาที่ดูด (Working mL)</strong> และ <strong>ปริมาตรรวมสุทธิ (Total Vol)</strong> ให้อัตโนมัติพร้อมอัปเดตทั้งใบสั่งยาเมื่อบันทึก
             </div>
             <div class="d-flex gap-2">
                 <a href="{{ route('pharmacist.show', $order->or_id) }}" class="btn btn-outline-secondary">
                     ยกเลิก
                 </a>
                 <button type="submit" id="saveEditBtn" class="btn btn-success btn-lg fw-bold shadow-sm">
-                    <i class="bi bi-check-circle-fill me-1"></i> บันทึกการแก้ไขคำสั่งยาเคมีบำบัด
+                    <i class="bi bi-check-circle-fill me-1"></i> บันทึกการแก้ไขคำสั่งยาทั้งหมด
                 </button>
             </div>
         </div>
@@ -616,6 +725,145 @@
         editItems.forEach((_, idx) => updateRowCalculations(idx));
     }
 
-    document.addEventListener('DOMContentLoaded', renderEditTable);
+    const SUPPORTIVE_MASTER = @json($supportiveMaster->values());
+    let editSupportive = @json($initialSupportive);
+
+    const SUP_CATEGORIES = [
+        { key: 'pre_med_antiemetic',       label: 'Pre-med (Antiemetics)' },
+        { key: 'pre_med_hypersensitivity', label: 'Pre-med (Anti-HSR)' },
+        { key: 'pre_hydration',            label: 'Pre-hydration' },
+        { key: 'post_hydration',           label: 'Post-hydration' },
+        { key: 'post_medication',          label: 'Post-medication (MESNA)' },
+        { key: 'home_med',                 label: 'Home-medication' }
+    ];
+
+    function recalcPharmBsaGfr() {
+        const wt  = parseFloat(document.getElementById('edit_wt')?.value || '0');
+        const ht  = parseFloat(document.getElementById('edit_ht')?.value || '0');
+        const scr = parseFloat(document.getElementById('edit_scr')?.value || '0');
+        const age = parseFloat(document.getElementById('edit_age')?.value || '0');
+        const sex = document.getElementById('edit_sex')?.value || 'M';
+
+        if (wt > 0 && ht > 0) {
+            const bsa = Math.sqrt((wt * ht) / 3600);
+            const bsaEl = document.getElementById('edit_bsa');
+            if (bsaEl) bsaEl.value = bsa.toFixed(2);
+        }
+        if (wt > 0 && age > 0 && scr > 0) {
+            let gfr = ((140 - age) * wt) / (72 * scr);
+            if (sex === 'F') gfr *= 0.85;
+            const gfrEl = document.getElementById('edit_gfr');
+            if (gfrEl) gfrEl.value = Math.max(1, gfr).toFixed(1);
+        }
+    }
+
+    function syncSupportiveFromDom() {
+        editSupportive.forEach((s, idx) => {
+            const cEl = document.getElementById(`sup_cat_${idx}`);
+            const nEl = document.getElementById(`sup_name_${idx}`);
+            const dEl = document.getElementById(`sup_dose_${idx}`);
+            const rEl = document.getElementById(`sup_route_${idx}`);
+            const iEl = document.getElementById(`sup_inst_${idx}`);
+            if (cEl) s.category = cEl.value;
+            if (nEl) s.sm_name = nEl.value;
+            if (dEl) s.dose = dEl.value;
+            if (rEl) s.route = rEl.value;
+            if (iEl) s.instruction = iEl.value;
+        });
+    }
+
+    function addSupportiveRow(item = null) {
+        syncSupportiveFromDom();
+        editSupportive.push(item || {
+            category: 'pre_med_antiemetic',
+            sm_code: 'CUSTOM',
+            sm_name: '',
+            dose: '',
+            route: 'IV',
+            instruction: ''
+        });
+        renderSupportiveEditor();
+    }
+
+    function addSupportiveFromPreset() {
+        const sel = document.getElementById('supPresetSelect');
+        if (!sel || !sel.value) return;
+        const found = SUPPORTIVE_MASTER.find(x => x.sm_code === sel.value);
+        if (!found) return;
+        addSupportiveRow({
+            category: found.category,
+            sm_code: found.sm_code,
+            sm_name: found.sm_name,
+            dose: found.default_dose || '',
+            route: found.default_route || '',
+            instruction: found.default_instruction || ''
+        });
+        sel.value = '';
+    }
+
+    function removeSupportiveRow(idx) {
+        syncSupportiveFromDom();
+        editSupportive.splice(idx, 1);
+        renderSupportiveEditor();
+    }
+
+    function renderSupportiveEditor() {
+        const tbody = document.getElementById('editSupportiveBody');
+        if (!tbody) return;
+
+        if (!editSupportive || editSupportive.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-3 text-muted">ยังไม่มีรายการยาสนับสนุน/สารน้ำร่วมรักษา — กดปุ่มด้านบนเพื่อเพิ่มได้ทันที</td></tr>';
+            return;
+        }
+
+        let html = '';
+        editSupportive.forEach((s, idx) => {
+            const catOpts = SUP_CATEGORIES.map(c =>
+                `<option value="${c.key}" ${s.category === c.key ? 'selected' : ''}>${c.label}</option>`
+            ).join('');
+
+            html += `
+                <tr>
+                    <td>
+                        <input type="hidden" name="supportive[${idx}][sm_code]" value="${escapeAttr(s.sm_code || 'CUSTOM')}">
+                        <select name="supportive[${idx}][category]" id="sup_cat_${idx}" class="form-select form-select-sm">
+                            ${catOpts}
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" name="supportive[${idx}][sm_name]" id="sup_name_${idx}"
+                               class="form-control form-control-sm fw-semibold" value="${escapeAttr(s.sm_name)}"
+                               placeholder="ชื่อยา / สารน้ำ" required>
+                    </td>
+                    <td>
+                        <input type="text" name="supportive[${idx}][dose]" id="sup_dose_${idx}"
+                               class="form-control form-control-sm" value="${escapeAttr(s.dose)}"
+                               placeholder="เช่น 8 mg, 500 mL">
+                    </td>
+                    <td>
+                        <input type="text" name="supportive[${idx}][route]" id="sup_route_${idx}"
+                               class="form-control form-control-sm" value="${escapeAttr(s.route)}"
+                               placeholder="IV / PO">
+                    </td>
+                    <td>
+                        <input type="text" name="supportive[${idx}][instruction]" id="sup_inst_${idx}"
+                               class="form-control form-control-sm" value="${escapeAttr(s.instruction)}"
+                               placeholder="คำแนะนำ / เวลาให้ยา">
+                    </td>
+                    <td class="text-center">
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="removeSupportiveRow(${idx})" title="ลบรายการนี้">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        renderEditTable();
+        renderSupportiveEditor();
+    });
 </script>
 @endsection

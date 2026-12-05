@@ -175,6 +175,14 @@
                             <a href="{{ route('reports.patients.profile', $order->or_hn) }}" class="badge bg-white text-primary border border-primary-subtle text-decoration-none" title="คลิกเพื่อเปิดดู Profile การรับยาของผู้ป่วยรายนี้">
                                 <i class="bi bi-person-vcard me-1"></i>HN: {{ $order->or_hn }}
                             </a>
+                            @if($order->or_fund_code)
+                                <span class="badge ms-1" style="{{ optional($order->fund)->badgeStyle() ?: 'background-color:#475569; color:#fff;' }}">
+                                    {{ optional($order->fund)->fund_short ?? $order->or_fund_code }}
+                                </span>
+                                @if($order->or_fund_code !== 'CSMBS' && !$order->or_fund_mapped && !$isCancelled)
+                                    <span class="badge bg-warning text-dark ms-1" title="รอเภสัชกรปรับรหัสยาตามสิทธิ">รอปรับรหัส</span>
+                                @endif
+                            @endif
                             @if($order->or_doctor_name)
                                 <small class="text-muted d-block mt-1">แพทย์: {{ $order->or_doctor_name }}</small>
                             @endif

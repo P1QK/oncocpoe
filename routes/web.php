@@ -85,6 +85,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/order/{orId}/edit', [PharmacistController::class, 'edit'])->name('edit');
         Route::put('/order/{orId}', [PharmacistController::class, 'update'])->name('update');
         Route::post('/order/{orId}/cancel', [PharmacistController::class, 'cancel'])->name('cancel');
+        Route::post('/order/{orId}/map-fund', [PharmacistController::class, 'mapFundCodes'])->name('map-fund');
         Route::post('/order/{orId}/sequence', [PharmacistController::class, 'updateSequence'])->name('sequence');
         Route::post('/order/{orId}/confirm', [PharmacistController::class, 'confirm'])->name('confirm');
         Route::post('/order/{orId}/day-status', [PharmacistController::class, 'updateDayStatus'])->name('day-status');

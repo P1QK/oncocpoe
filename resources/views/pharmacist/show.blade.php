@@ -226,6 +226,78 @@
     </div>
 @endif
 
+<!-- กล่องตรวจสอบสิทธิการรักษา & ปรับรหัสยาตามกองทุน (เฉพาะเภสัชกร) -->
+@if(!(int)($order->or_cancel ?? 0))
+@php
+    $curFundCode = $order->or_fund_code ?: 'CSMBS';
+    $curFundObj  = $funds->firstWhere('fund_code', $curFundCode);
+@endphp
+<div class="card card-medical mb-4 border-start border-4 {{ $unmappedCount > 0 ? 'border-warning bg-warning-subtle' : 'border-success bg-white' }}">
+    <div class="card-body py-3">
+        <form method="POST" action="{{ route('pharmacist.map-fund', $order->or_id) }}" class="row g-2 align-items-center">
+            @csrf
+            <input type="hidden" name="mode" value="auto">
+            <div class="col-lg-5">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="fw-bold text-dark"><i class="bi bi-shield-check text-primary me-1"></i>สิทธิการรักษาผู้ป่วย:</span>
+                    <span class="badge fs-6" style="{{ optional($curFundObj)->badgeStyle() ?: 'background-color:#475569; color:#fff;' }}">
+                        {{ optional($curFundObj)->fund_short ?? $curFundCode }}
+                        @if(optional($curFundObj)->drug_prefix)
+                            ({{ $curFundObj->drug_prefix }})
+                        @else
+                            (ED)
+                        @endif
+                    </span>
+                </div>
+                <div class="small text-dark mt-1">
+                    <strong>{{ $order->or_right_name ?: 'ยังไม่ได้ระบุสิทธิ (ค่าเริ่มต้น: กรมบัญชีกลาง)' }}</strong>
+                    @if($unmappedCount > 0)
+                        <div class="text-danger fw-bold mt-1">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>พบยา {{ $unmappedCount }} รายการ ที่รหัสยังไม่ตรงกับกองทุน {{ optional($curFundObj)->fund_short ?? $curFundCode }} — กรุณากดปุ่มปรับรหัสทางขวา
+                        </div>
+                    @elseif($order->or_fund_mapped)
+                        <div class="text-success small mt-1">
+                            <i class="bi bi-check-circle-fill me-1"></i>ปรับรหัสยาตามสิทธิแล้วโดย {{ $order->or_fund_mapped_by ?: '-' }}
+                            @if($order->or_fund_mapped_at)
+                                ({{ \Carbon\Carbon::parse($order->or_fund_mapped_at)->format('d/m/Y H:i น.') }})
+                            @endif
+                        </div>
+                    @endif
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <label class="form-label small fw-bold text-secondary mb-1">เปลี่ยนสิทธิ / เลือกสิทธิให้ตรง HOSxP:</label>
+                <select name="or_right_code" class="form-select form-select-sm fw-semibold">
+                    @foreach($patientRights as $pr)
+                        <option value="{{ $pr->right_code }}" {{ $order->or_right_code === $pr->right_code ? 'selected' : '' }}>
+                            [{{ optional($pr->fund)->fund_short ?? $pr->fund_code }}] {{ $pr->right_name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-lg-3 d-grid">
+                <label class="form-label small mb-1 d-none d-lg-block">&nbsp;</label>
+                <button type="submit" class="btn btn-sm {{ $unmappedCount > 0 ? 'btn-warning fw-bold text-dark shadow-sm' : 'btn-outline-primary fw-semibold' }}">
+                    <i class="bi bi-magic me-1"></i>ปรับรหัสยาทั้งใบตามสิทธิ (1 คลิก)
+                </button>
+            </div>
+        </form>
+        <div class="small text-secondary mt-2 pt-2 border-top">
+            <i class="bi bi-lightbulb me-1 text-warning"></i>หากมียาบางตัวในสูตรที่สิทธิไม่ครอบคลุม (ผู้ป่วยยินยอมชำระเงินเอง) สามารถกดสลับเฉพาะตัวนั้นเป็น <strong><code>฿฿-</code></strong> ได้ทันทีที่แถวยาด้านล่าง
+        </div>
+    </div>
+</div>
+@endif
+
+<!-- ฟอร์มซ่อนสำหรับสลับรหัสกองทุนเฉพาะรายตัวยา -->
+<form id="singleDrugFundForm" method="POST" action="{{ route('pharmacist.map-fund', $order->or_id) }}" class="d-none">
+    @csrf
+    <input type="hidden" name="mode" value="item">
+    <input type="hidden" name="order_no" id="sdf_order_no">
+    <input type="hidden" name="old_medcode" id="sdf_old_medcode">
+    <input type="hidden" name="target_medcode" id="sdf_target_medcode">
+</form>
+
 <!-- ตารางที่ 1: รายการคำสั่งใช้ยาหลัก (order_d) -->
 <div class="card card-medical bg-white mb-4">
     <form method="POST" action="{{ route('pharmacist.sequence', $order->or_id) }}">
@@ -289,12 +361,72 @@
                                         </span>
                                     @endif
                                 </div>
-                                <small class="text-secondary">
+                                <small class="text-secondary d-block">
                                     ความเข้มข้น: <strong>{{ number_format(optional($d->medication)->dg_conc ?? 1, 2) }} mg/mL</strong>
                                     @if(($d->or_reduce_pct ?? 0) > 0)
                                         | <span class="text-danger fw-semibold">ลด {{ number_format($d->or_reduce_pct, 0) }}% จาก {{ number_format($d->or_std_dose, 2) }} mg</span>
                                     @endif
                                 </small>
+                                @if(!(int)($order->or_cancel ?? 0))
+                                    @php $itemVariants = $variantsByItem[$d->or_orderno] ?? collect(); @endphp
+                                    <div class="mt-1 d-flex align-items-center gap-1 flex-wrap">
+                                        @if($itemVariants->isNotEmpty())
+                                            <span class="small text-muted" style="font-size:0.72rem;">สลับรหัสตามสิทธิ:</span>
+                                            @foreach($itemVariants as $vMed)
+                                                <button type="button"
+                                                        data-orderno="{{ (int) $d->or_orderno }}"
+                                                        data-oldcode="{{ $d->or_medcode }}"
+                                                        data-targetcode="{{ $vMed->dg_code }}"
+                                                        onclick="switchDrugCodeFromBtn(this)"
+                                                        class="btn py-0 px-2 {{ $d->or_medcode === $vMed->dg_code ? 'text-white fw-bold' : 'btn-outline-secondary' }}"
+                                                        style="font-size: 0.7rem; line-height: 1.4; {{ $d->or_medcode === $vMed->dg_code ? (optional($vMed->fund)->badgeStyle() ?: 'background-color:#0f172a; color:#fff;') : '' }}"
+                                                        title="{{ $vMed->dg_name }} ({{ optional($vMed->fund)->fund_short }})">
+                                                    {{ $vMed->dg_code }}
+                                                </button>
+                                            @endforeach
+                                        @else
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size:0.7rem;">
+                                                <i class="bi bi-check-circle me-1"></i>ED (ใช้ได้ทุกสิทธิ)
+                                            </span>
+                                        @endif
+                                        <button type="button"
+                                                onclick="toggleCustomMedPicker({{ $idx }})"
+                                                class="btn btn-outline-primary py-0 px-2"
+                                                style="font-size: 0.7rem; line-height: 1.4;"
+                                                title="เปลี่ยนรหัสยาเอง (เช่น เปลี่ยนเป็นรหัส NED หรือรหัสอื่นใน medcyto)">
+                                            <i class="bi bi-pencil-square me-1"></i>เปลี่ยนรหัสยา / NED
+                                        </button>
+                                    </div>
+                                    <div id="customMedPicker_{{ $idx }}" class="mt-2 p-2 bg-light border rounded d-none">
+                                        <div class="input-group input-group-sm">
+                                            <select id="customMedSelect_{{ $idx }}" class="form-select form-select-sm" style="max-width: 280px;">
+                                                @foreach($allMeds->groupBy('dg_fund_code') as $fCode => $medGroup)
+                                                    @php $fObj = $funds->firstWhere('fund_code', $fCode); @endphp
+                                                    <optgroup label="{{ $fObj ? $fObj->fund_name : $fCode }}">
+                                                        @foreach($medGroup as $am)
+                                                            <option value="{{ $am->dg_code }}" {{ $d->or_medcode === $am->dg_code ? 'selected' : '' }}>
+                                                                [{{ $am->dg_code }}] {{ $am->dg_name }} ({{ number_format((float)$am->dg_conc, 2) }} mg/mL)
+                                                            </option>
+                                                        @endforeach
+                                                    </optgroup>
+                                                @endforeach
+                                            </select>
+                                            <button type="button"
+                                                    data-idx="{{ $idx }}"
+                                                    data-orderno="{{ (int) $d->or_orderno }}"
+                                                    data-oldcode="{{ $d->or_medcode }}"
+                                                    onclick="applyCustomMedCodeFromBtn(this)"
+                                                    class="btn btn-primary fw-semibold">
+                                                บันทึก
+                                            </button>
+                                            <button type="button"
+                                                    onclick="toggleCustomMedPicker({{ $idx }})"
+                                                    class="btn btn-outline-secondary">
+                                                ปิด
+                                            </button>
+                                        </div>
+                                    </div>
+                                @endif
                             </td>
                             <td class="text-end fw-bold text-danger fs-5">
                                 {{ number_format($d->or_meddose, 2) }} {{ optional($d->unit)->un_unit ?? 'mg' }}
@@ -586,6 +718,29 @@
 @endsection
 
 @section('js_after')
+<script>
+    function switchDrugCode(orderNo, oldMedCode, targetMedCode) {
+        document.getElementById('sdf_order_no').value = orderNo;
+        document.getElementById('sdf_old_medcode').value = oldMedCode;
+        document.getElementById('sdf_target_medcode').value = targetMedCode;
+        document.getElementById('singleDrugFundForm').submit();
+    }
+
+    function switchDrugCodeFromBtn(btn) {
+        switchDrugCode(btn.dataset.orderno, btn.dataset.oldcode, btn.dataset.targetcode);
+    }
+
+    function toggleCustomMedPicker(idx) {
+        const el = document.getElementById('customMedPicker_' + idx);
+        if (el) el.classList.toggle('d-none');
+    }
+
+    function applyCustomMedCodeFromBtn(btn) {
+        const sel = document.getElementById('customMedSelect_' + btn.dataset.idx);
+        if (!sel || !sel.value) return;
+        switchDrugCode(btn.dataset.orderno, btn.dataset.oldcode, sel.value);
+    }
+</script>
 <script>
     function syncSequencesBeforeConfirm(form) {
         const container = form.querySelector('#confirmHiddenSequences');

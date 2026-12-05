@@ -29,7 +29,7 @@ class RegimenController extends Controller
             ->orderBy('rh_id')
             ->get();
 
-        $meds      = Medcyto::orderBy('dg_code')->get();
+        $meds      = Medcyto::where('dg_fund_code', 'CSMBS')->orderBy('dg_code')->get();
         $solutions = Solution::orderBy('so_code')->get();
         $routes    = Route::orderBy('rt_code')->get();
         $timings   = Timing::orderBy('tm_code')->get();

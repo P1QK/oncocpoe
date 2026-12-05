@@ -11,6 +11,16 @@
         transition: transform 0.15s ease;
     }
     .kpi-card:hover { transform: translateY(-2px); }
+    .tab-content.show-all-reports > .tab-pane {
+        display: block !important;
+        opacity: 1 !important;
+        margin-bottom: 1.5rem;
+    }
+    .nav-tabs .nav-link.btn-show-all.active {
+        background-color: #1e3a8a;
+        color: #ffffff !important;
+        border-color: #1e3a8a;
+    }
     @page {
         size: A4 portrait;
         margin: 10mm 12mm;
@@ -106,6 +116,7 @@
         'start_date' => $startDate,
         'end_date'   => $endDate,
         'ward'       => $selectedWard,
+        'fund'       => $selectedFund,
     ]);
     $selectedWardObj = $selectedWard ? $wards->firstWhere('wd_code', $selectedWard) : null;
     $selectedWardLabel = $selectedWardObj
@@ -141,6 +152,12 @@
         </small>
     </div>
     <div class="d-flex gap-2 flex-wrap">
+        <button type="button" id="topShowAllBtn" onclick="enableShowAllReports()" class="btn btn-primary fw-semibold shadow-sm">
+            <i class="bi bi-collection-fill me-1"></i> เปิดรายงานทั้งหมด (7 หมวด)
+        </button>
+        <a target="_blank" href="{{ route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'all'])) }}" class="btn btn-outline-dark fw-semibold shadow-sm">
+            <i class="bi bi-files me-1"></i> ภาพก่อนพิมพ์ทั้งหมด (A4)
+        </a>
         <div class="btn-group">
             <button type="button" class="btn btn-success fw-semibold dropdown-toggle shadow-sm" data-bs-toggle="dropdown">
                 <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> ส่งออก Excel (CSV)
@@ -180,12 +197,12 @@
 <div class="card card-medical bg-white mb-4 border-top border-4 border-primary no-print">
     <div class="card-body py-3">
         <form method="GET" action="{{ route('reports.analytics.index') }}" class="row g-2 align-items-end">
-            <div class="col-md-3">
-                <label class="form-label small fw-bold text-secondary mb-1">ตั้งแต่วันที่ (Start Date):</label>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold text-secondary mb-1">ตั้งแต่วันที่:</label>
                 <input type="date" name="start_date" class="form-control fw-bold" value="{{ $startDate }}">
             </div>
-            <div class="col-md-3">
-                <label class="form-label small fw-bold text-secondary mb-1">ถึงวันที่ (End Date):</label>
+            <div class="col-md-2">
+                <label class="form-label small fw-bold text-secondary mb-1">ถึงวันที่:</label>
                 <input type="date" name="end_date" class="form-control fw-bold" value="{{ $endDate }}">
             </div>
             <div class="col-md-3">
@@ -199,17 +216,28 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-3 d-flex gap-1">
+            <div class="col-md-3">
+                <label class="form-label small fw-bold text-secondary mb-1">กองทุน / สิทธิการรักษา:</label>
+                <select name="fund" class="form-select fw-semibold">
+                    <option value="">-- ทุกกองทุน (ทั้ง 4 กลุ่ม) --</option>
+                    @foreach($funds as $f)
+                        <option value="{{ $f->fund_code }}" {{ $selectedFund === $f->fund_code ? 'selected' : '' }}>
+                            {{ $f->fund_short }} ({{ $f->drug_prefix ?: 'ED' }})
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-1">
                 <button type="submit" class="btn btn-primary fw-semibold w-100">
                     <i class="bi bi-funnel-fill me-1"></i> แสดงรายงาน
                 </button>
             </div>
             <div class="col-12 mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-1 small">
                 <span class="fw-bold text-secondary me-1">ช่วงเวลาด่วน:</span>
-                <a href="{{ route('reports.analytics.index', ['start_date' => today()->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard]) }}" class="btn btn-sm btn-outline-primary py-0 px-2">วันนี้</a>
-                <a href="{{ route('reports.analytics.index', ['start_date' => today()->subDays(6)->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard]) }}" class="btn btn-sm btn-outline-primary py-0 px-2">7 วันล่าสุด</a>
-                <a href="{{ route('reports.analytics.index', ['start_date' => today()->startOfMonth()->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard]) }}" class="btn btn-sm btn-outline-primary py-0 px-2">เดือนนี้</a>
-                <a href="{{ route('reports.analytics.index', ['start_date' => today()->startOfYear()->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard]) }}" class="btn btn-sm btn-outline-primary py-0 px-2">ปีนี้ทั้งหมด</a>
+                <a href="{{ route('reports.analytics.index', array_filter(['start_date' => today()->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard, 'fund' => $selectedFund])) }}" class="btn btn-sm btn-outline-primary py-0 px-2">วันนี้</a>
+                <a href="{{ route('reports.analytics.index', array_filter(['start_date' => today()->subDays(6)->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard, 'fund' => $selectedFund])) }}" class="btn btn-sm btn-outline-primary py-0 px-2">7 วันล่าสุด</a>
+                <a href="{{ route('reports.analytics.index', array_filter(['start_date' => today()->startOfMonth()->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard, 'fund' => $selectedFund])) }}" class="btn btn-sm btn-outline-primary py-0 px-2">เดือนนี้</a>
+                <a href="{{ route('reports.analytics.index', array_filter(['start_date' => today()->startOfYear()->format('Y-m-d'), 'end_date' => today()->format('Y-m-d'), 'ward' => $selectedWard, 'fund' => $selectedFund])) }}" class="btn btn-sm btn-outline-primary py-0 px-2">ปีนี้ทั้งหมด</a>
             </div>
         </form>
     </div>
@@ -261,8 +289,13 @@
     </div>
 </div>
 
-<!-- แถบแท็บหมวดหมู่รายงานทั้ง 6 รายงาน -->
+<!-- แถบแท็บหมวดหมู่รายงานทั้ง 7 รายงาน + ปุ่มเปิดทั้งหมด -->
 <ul class="nav nav-tabs fw-semibold mb-3 no-print" id="analyticsTabs" role="tablist">
+    <li class="nav-item">
+        <button class="nav-link btn-show-all text-primary fw-bold" id="btnShowAllReports" type="button" onclick="enableShowAllReports()">
+            <i class="bi bi-collection-fill me-1"></i>เปิดทั้งหมด (7 หมวด)
+        </button>
+    </li>
     <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-drugs" type="button"><i class="bi bi-capsule me-1"></i>1. การใช้ยาแต่ละชนิด</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-regimens" type="button"><i class="bi bi-list-ol me-1"></i>2. อันดับสูตรยา (Regimen)</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-diluents" type="button"><i class="bi bi-droplet-fill me-1"></i>3. สารน้ำ / สารผสม / ยาสนับสนุน</button></li>
@@ -272,7 +305,7 @@
     <li class="nav-item"><button class="nav-link text-success" data-bs-toggle="tab" data-bs-target="#tab-savings" type="button"><i class="bi bi-piggy-bank-fill me-1"></i>7. มูลค่าการประหยัดยา (Vial Sharing)</button></li>
 </ul>
 
-<div class="tab-content">
+<div class="tab-content" id="analyticsTabContent">
     <!-- TAB 1: รายงานการใช้ยาเคมีบำบัดแต่ละชนิด -->
     <div class="tab-pane fade show active" id="tab-drugs">
         <div class="card card-medical bg-white">
@@ -786,6 +819,7 @@
 
 <script>
     const PRINT_PREVIEW_URLS = {
+        'all':          @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'all']))),
         'tab-drugs':    @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'drugs']))),
         'tab-regimens': @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'regimens']))),
         'tab-diluents': @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'diluents']))),
@@ -795,7 +829,37 @@
         'tab-savings':  @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'savings'])))
     };
 
+    function enableShowAllReports() {
+        const content = document.getElementById('analyticsTabContent');
+        const btnAll = document.getElementById('btnShowAllReports');
+        if (!content) return;
+
+        content.classList.add('show-all-reports');
+        document.querySelectorAll('#analyticsTabs [data-bs-toggle="tab"]').forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+        });
+        if (btnAll) {
+            btnAll.classList.add('active');
+        }
+        content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('#analyticsTabs [data-bs-toggle="tab"]').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const content = document.getElementById('analyticsTabContent');
+            const btnAll = document.getElementById('btnShowAllReports');
+            if (content) content.classList.remove('show-all-reports');
+            if (btnAll) btnAll.classList.remove('active');
+        });
+    });
+
     function openActivePrintPreview() {
+        const content = document.getElementById('analyticsTabContent');
+        if (content && content.classList.contains('show-all-reports')) {
+            window.open(PRINT_PREVIEW_URLS['all'], '_blank');
+            return;
+        }
         const activePane = document.querySelector('.tab-content > .tab-pane.active');
         const tabId = activePane ? activePane.id : 'tab-drugs';
         const url = PRINT_PREVIEW_URLS[tabId] || PRINT_PREVIEW_URLS['tab-drugs'];

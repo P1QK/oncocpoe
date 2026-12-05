@@ -62,6 +62,14 @@
                     อายุ: {{ $order->or_age ?? '-' }} ปี | เพศ: {{ $order->or_sex === 'F' ? 'หญิง' : 'ชาย' }} |
                     หอผู้ป่วย: <strong>{{ optional($order->ward)->wd_name ?? $order->or_ward }}</strong>
                 </div>
+                @if($order->or_right_name || $order->or_fund_code)
+                    <div class="mt-1">
+                        <span class="badge" style="{{ optional($order->fund)->badgeStyle() ?: 'background-color:#475569; color:#fff;' }}">
+                            <i class="bi bi-shield-check me-1"></i>{{ optional($order->fund)->fund_short ?? $order->or_fund_code }}
+                        </span>
+                        <small class="text-dark fw-semibold ms-1">{{ $order->or_right_name }}</small>
+                    </div>
+                @endif
             </div>
             <div class="col-md-4 border-end">
                 <div class="row text-center">

@@ -3,7 +3,7 @@
 > **ระบบ:** COPS™ Oncology (Chemotherapy Ordering & Preparation System)  
 > **ฐานข้อมูล:** MySQL — `oncospr` (`utf8mb4_unicode_ci`)  
 > **หน่วยงาน:** Sterile Products Pharmacy Service, SPR Hospital  
-> **เวอร์ชันเอกสาร:** Version 3.3 (4 ธันวาคม 2026)  
+> **เวอร์ชันเอกสาร:** Version 4.0 (5 ธันวาคม 2026)  
 > **หมายเหตุ:** เอกสารฉบับนี้แยกต่างหากจากเอกสารงานพัฒนาระบบหลัก (`COPS_System_Documentation.md`) เพื่อใช้สำหรับงานออกแบบ วิเคราะห์ฐานข้อมูล และส่งมอบโครงการ
 
 ---
@@ -142,13 +142,13 @@ flowchart TD
 | **4.0** | เตรียมยา พิมพ์เอกสาร และจัดส่ง (Preparation & Dispatch) | คำสั่งพิมพ์ใบจัดยา A5, พิมพ์สติกเกอร์ 9×7 cm, กดปุ่ม `เตรียมยาเสร็จ (รอส่ง)` และ `กำลังส่งยาไปหอผู้ป่วย` | อ่าน: `order_h`, `order_d`, `medcyto`, `solutions`, `routes`, `timing`<br>อ่าน/เขียน: `onc_dayrecord`, `order_h` | ใบจัดยา Working Formula (A5 แนวนอนแบบผสานถุงรวม), สติกเกอร์ 9×7 cm (1 ดวง/ถุง + สติกเกอร์สรุป + Barcode), สถานะ `or_prep = 1`, `or_dispatch = 1` พร้อม Timestamp |
 | **5.0** | บริหารยาที่หอผู้ป่วย (Nurse Administration) | ตัวกรองวันที่/หอผู้ป่วย/HN, การกดยืนยันรับและบริหารยา (5 Rights) | อ่าน: `order_h`, `order_supportive_meds`, `medcyto`, `wardtbls`<br>อ่าน/เขียน: `onc_dayrecord` | รายการยาเฉพาะที่ตรงวัน (ตัดคำสั่งยกเลิกอัตโนมัติ) จัดกลุ่มตามผู้ป่วยพร้อมสถานะ 4 ขั้นตอน, บันทึก `or_send = 1` |
 | **6.0** | จัดการข้อมูลหลัก (Master Data Management) | ข้อมูลยาเคมีบำบัด, สูตรยา Regimen (5 แท็บยาสนับสนุน), บัญชีผู้ใช้งาน | อ่าน/เขียน: `medcyto`, `reg_h`, `reg_d`, `regimen_supportive_meds`, `onc_users` | บัญชียาและสูตรยามาตรฐานที่พร้อมใช้งานในระบบแพทย์และเภสัชกร |
-| **7.0** | ศูนย์รายงานสถิติ KPI & มูลค่าประหยัดยา (Executive Analytics) | ตัวกรองช่วงวันที่, หอผู้ป่วย, หมวดรายงาน (`drugs`, `regimens`, `diluents`, `tat`, `wards`, `safety`, `savings`, `all`) | อ่าน: `order_h`, `order_d`, `order_supportive_meds`, `onc_dayrecord`, `dispatch_batches`, `medcyto`, `wardtbls`, `solutions`, `units` | Dashboard 7 หมวด (รวม Same-Day Vial Sharing & Cost Savings), หน้าภาพก่อนพิมพ์ A4 แยกทุกรายงาน, และไฟล์ Excel CSV |
+| **7.0** | ศูนย์รายงานสถิติ KPI & มูลค่าประหยัดยา (Executive Analytics) | ตัวกรองช่วงวันที่, หอผู้ป่วย, หมวดรายงาน (`drugs`, `regimens`, `diluents`, `tat`, `wards`, `safety`, `savings`, `all`) | อ่าน: `order_h`, `order_d`, `order_supportive_meds`, `onc_dayrecord`, `dispatch_batches`, `medcyto`, `wardtbls`, `solutions`, `units` | Dashboard 7 หมวด (โหมดดูทีละหมวด/เปิดทั้งหมด 7 หมวด), หน้าภาพก่อนพิมพ์ A4 แยกทุกรายงานและรวมทั้งหมด (`/reports/analytics/print/all`), และไฟล์ Excel CSV |
 
 ---
 
 ## ส่วนที่ 2: พจนานุกรมข้อมูล (Data Dictionary — ฐานข้อมูล `oncospr`)
 
-ฐานข้อมูล `oncospr` ประกอบด้วยตารางหลักของระบบ COPS ทั้งหมด **17 ตาราง** แบ่งเป็น 3 กลุ่ม ดังนี้
+ฐานข้อมูล `oncospr` ประกอบด้วยตารางหลักของระบบ COPS ทั้งหมด **19 ตาราง** (รวมตาราง `insurance_funds` และ `patient_rights` สำหรับสิทธิการรักษาและรหัสยา 4 กลุ่มกองทุนใน v4.0) แบ่งเป็น 3 กลุ่ม ดังนี้
 
 ### กลุ่มที่ 1: ตารางคำสั่งใช้ยา การจัดส่ง และการบริหารยารายวัน (Transaction Tables — 5 ตาราง)
 

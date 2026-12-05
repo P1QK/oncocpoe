@@ -460,7 +460,7 @@
                                     @php
                                         $firstItem = $bag->items->first();
                                         $isMulti = $bag->items->count() > 1;
-                                        $drugNamesStr = $bag->items->map(fn($it) => optional($it->medication)->dg_name ?? $it->or_medcode)->implode(' + ');
+                                        $drugNamesStr = $bag->items->map(fn($it) => $it->medication ? $it->medication->cleanDisplayName() : $it->or_medcode)->implode(' + ');
                                         $dosesStr = $bag->items->map(fn($it) => number_format($it->or_meddose, 1) . ' ' . (optional($it->unit)->un_unit ?? 'mg'))->implode(' / ');
                                         $bagAddVol = 0;
                                         $addNames = [];
@@ -532,7 +532,7 @@
                         }
                     }
                     $bagTotalVol = (float) $lbl->or_solvol + $sumWorking + $sumAddVol;
-                    $bagTitleLabel = $bag->items->map(fn($it) => optional($it->medication)->dg_name ?? $it->or_medcode)->implode(' + ');
+                    $bagTitleLabel = $bag->items->map(fn($it) => $it->medication ? $it->medication->cleanDisplayName() : $it->or_medcode)->implode(' + ');
                     $bagPrecautions = $bag->items->map(fn($it) => optional($it->medication)->dg_precaution)->filter()->unique()->implode(' | ');
                 @endphp
                 <div class="sticker-unit" data-or-id="{{ $lbl->or_id }}" id="{{ $medCardId }}">
@@ -583,7 +583,7 @@
                                 @foreach($bag->items as $mIdx => $mItem)
                                     <div class="d-flex justify-content-between align-items-baseline" style="font-size: 9.5px; line-height: 1.2;">
                                         <div class="fw-bold text-danger text-truncate pe-1">
-                                            {{ $mIdx === 0 ? '' : '+ ' }}{{ optional($mItem->medication)->dg_name ?? $mItem->or_medcode }}
+                                            {{ $mIdx === 0 ? '' : '+ ' }}{{ $mItem->medication ? $mItem->medication->cleanDisplayName() : $mItem->or_medcode }}
                                         </div>
                                         <div class="fw-bold text-dark text-nowrap">
                                             {{ number_format($mItem->or_meddose, 2) }} {{ optional($mItem->unit)->un_unit ?? 'mg' }}
@@ -594,7 +594,7 @@
                             @else
                                 <div class="d-flex justify-content-between align-items-baseline">
                                     <div class="drug-title text-danger text-truncate pe-1">
-                                        <span class="badge bg-danger me-1" style="font-size: 9px;">{{ $seqText }}</span>{{ optional($lbl->medication)->dg_name ?? $lbl->or_medcode }}
+                                        <span class="badge bg-danger me-1" style="font-size: 9px;">{{ $seqText }}</span>{{ $lbl->medication ? $lbl->medication->cleanDisplayName() : $lbl->or_medcode }}
                                     </div>
                                     <div class="drug-dose text-dark text-nowrap">
                                         {{ number_format($lbl->or_meddose, 2) }} {{ optional($lbl->unit)->un_unit ?? 'mg' }}

@@ -190,11 +190,14 @@
         'start_date' => $startDate,
         'end_date'   => $endDate,
         'ward'       => $selectedWard,
+        'fund'       => $selectedFund,
     ]);
     $selectedWardObj = $selectedWard ? $wards->firstWhere('wd_code', $selectedWard) : null;
     $selectedWardLabel = $selectedWardObj
         ? '[' . $selectedWardObj->wd_code . '] ' . $selectedWardObj->wd_name
         : 'ทุกหอผู้ป่วย (OPD + IPD)';
+    $selectedFundObj = $selectedFund ? $funds->firstWhere('fund_code', $selectedFund) : null;
+    $selectedFundLabel = $selectedFundObj ? $selectedFundObj->fund_name : 'ทุกกองทุน (ทั้ง 4 กลุ่ม)';
 
     $shortTabs = [
         'drugs'    => '1. ยาแต่ละชนิด',
@@ -245,7 +248,7 @@
             <div>
                 <div class="fw-bold" style="font-size: 14.5px; color: #0f172a;">{{ $reportTitle }}</div>
                 <div style="font-size: 11px; color: #475569;">หน่วยผลิตยาปราศจากเชื้อและยาเคมีบำบัด &bull; กลุ่มงานเภสัชกรรม โรงพยาบาลสวรรค์ประชารักษ์ (COPS™)</div>
-                <div style="font-size: 11px; color: #1e293b;">ขอบเขตหอผู้ป่วย: <strong>{{ $selectedWardLabel }}</strong></div>
+                <div style="font-size: 11px; color: #1e293b;">ขอบเขตหอผู้ป่วย: <strong>{{ $selectedWardLabel }}</strong> &bull; กองทุน: <strong>{{ $selectedFundLabel }}</strong></div>
             </div>
         </div>
         <div class="text-end" style="font-size: 11px;">

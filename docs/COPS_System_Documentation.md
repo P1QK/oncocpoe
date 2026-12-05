@@ -3,7 +3,7 @@
 > **ชื่อระบบ:** COPS™ Oncology — ระบบบริหารจัดการคำสั่งใช้ยา การเตรียมยา และการบริหารยาเคมีบำบัดชนิดฉีด  
 > **หน่วยงาน:** Sterile Products Pharmacy Service, SPR Hospital  
 > **เทคโนโลยีหลัก:** Laravel 12 (PHP 8.3.30 / MAMP), MySQL (`oncospr`), Bootstrap 5, JavaScript (ES6 / Fetch AJAX), JsBarcode  
-> **อัปเดตล่าสุด:** 4 ธันวาคม 2026 (Version 3.3)
+> **อัปเดตล่าสุด:** 5 ธันวาคม 2026 (Version 4.1)
 
 ---
 
@@ -56,7 +56,7 @@ erDiagram
     order_h ||--o{ order_supportive_meds : "has pre-med/hydration"
 ```
 
-### 3.2 รายละเอียดตารางฐานข้อมูลทั้งหมด (17 ตาราง)
+### 3.2 รายละเอียดตารางฐานข้อมูลทั้งหมด (19 ตาราง)
 
 #### กลุ่มที่ 1: ตารางคำสั่งใช้ยา การจัดส่ง และการบริหารยารายวัน (Transaction Tables — 5 ตาราง)
 1. **`order_h` (Order Header — หัวใบคำสั่งใช้ยา)**
@@ -75,10 +75,12 @@ erDiagram
    - **PK:** `id`, **Unique:** `batch_no` (`DISP-yymmdd-xxx`)
    - **คอลัมน์สำคัญ:** `dispatch_date`, `patients_count`, `bags_count`, `dispatched_by`, `runner_name`, `note`, `dispatched_at`
 
-#### กลุ่มที่ 2: ตารางสูตรยาและข้อมูลหลัก (Master Tables — 12 ตาราง)
-6. **`medcyto` (บัญชียาเคมีบำบัดและยามุ่งเป้า — 34 รายการ, PK: `dg_code`)**
-   - คอลัมน์: `dg_code`, `dg_name`, `dg_brand`, `dg_fullname`, `dg_conc` (mg/mL), `dg_vol` (mL/vial), `dg_price`, `dg_saleprc`, `dg_recon`, `dg_precaution` (High-Alert), `dg_exprecon`, `dg_expdilute`, `dg_time`
-7. **`chemo_additives` (บัญชีสารผสมเพิ่มเติมในขวดยาเคมีบำบัด — 8 สารมาตรฐาน + พิมพ์เองได้)**
+#### กลุ่มที่ 2: ตารางสูตรยาและข้อมูลหลัก (Master Tables — 14 ตาราง)
+6. **`medcyto` (บัญชียาเคมีบำบัดและยามุ่งเป้า — 78 รหัสตามบัญชีจริง รพ.สวรรค์ประชารักษ์, PK: `dg_code` `varchar(20)`)**
+   - แยกเฉพาะยาที่ต้องเบิกจ่ายตามสิทธิการรักษาจริง 8 กลุ่ม (**Trastuzumab, Rituximab, Bevacizumab, Docetaxel, Pemetrexed, Bortezomib, Daratumumab, Infliximab**): `CSMBS/ED` (`62`), `UCS` (`7`: `HZMUC`, `OGVUC`, `RTXMUC`, `ABMU`, `DCTX`, `BTZFREE`, `IFXMUC`), `SSS` (`3`: `HZMSSO`, `OGVSSO`, `RTXMSSO`), `SELF ฿฿` (`6`: `HZMBB`, `OGRB`, `RTXMB`, `DCTXNED`, `PMTB`, `DRTMI`) ส่วนยาเคมีบำบัดพื้นฐาน (ED) ใช้รหัสปกติได้ทุกสิทธิโดยไม่แจ้งเตือนซ้ำซ้อน
+7. **`insurance_funds` & `patient_rights` (ตารางกองทุนหลัก 4 กลุ่มและสิทธิการรักษาผู้ป่วย รองรับ `hosxp_pttype`)**
+   - เชื่อม `patient_rights.fund_code` → `insurance_funds.fund_code` พร้อมรหัส `hosxp_pttype` เพื่อรองรับการเชื่อมต่อ HOSxP ในอนาคต
+8. **`chemo_additives` (บัญชีสารผสมเพิ่มเติมในขวดยาเคมีบำบัด — 8 สารมาตรฐาน + พิมพ์เองได้)**
    - คอลัมน์: `ad_code`, `ad_name`, `default_dose`, `default_unit`, `default_vol_ml`, `sort_order`, `is_active`
 8. **`reg_h` (Regimen Header — 83 สูตร รวม 76 SPR Standing Orders OPD/IPD, PK: `rh_id`)** — `rh_code` (`varchar(80)`), `rh_setting` (`OPD`/`IPD`), `rh_used`, `rh_created`
 9. **`reg_d` (Regimen Detail)** — `rd_id` → `reg_h.rh_id`, `rd_orderno`, `rd_bag_group`, `rd_medcode`, `rd_meddose`, `rd_medunit`, `rd_sol`, `rd_solvol`, `rd_additives`, `rd_medroute`, `rd_medtime`, `rd_start`, `rd_duration`
@@ -138,18 +140,22 @@ erDiagram
 | **v3.1** | 4 ธ.ค. 2026 | Batch Dispatch & Delivery Slip System | 1) สร้างตาราง `dispatch_batches` และเพิ่มคอลัมน์ `onc_dayrecord.or_dispatch_batch` (Model `DispatchBatch`)<br>2) สร้างหน้า **ศูนย์จัดส่งยาและออกใบนำส่ง (`/pharmacist/dispatch`)** แสดง **เฉพาะเคสที่เตรียมยาแล้วรอส่ง (`or_prep = 1`)** โดยเมื่อเภสัชกรคลิก **พิมพ์ใบจัดยา (`workingFormula`)** ระบบจะเปลี่ยนสถานะจากรอผสมเป็น **`เตรียมยาแล้วรอส่ง`** อัตโนมัติ และเมื่อกดออกใบนำส่ง (`DISP-yymmdd-xxx`) จะเปลี่ยนสถานะเป็น **`ส่งยาให้หอผู้ป่วยแล้ว`** พร้อมตัดออกจากคิวไม่ปนในรอบใหม่<br>3) สร้างแบบฟอร์ม **พิมพ์ใบนำส่งยาเคมีบำบัด (A4)** (`/pharmacist/dispatch/{batchNo}/print`) พร้อม Barcode, ตารางผู้ป่วยเรียงตามหอผู้ป่วย, ช่องตรวจรับ และช่องลายเซ็นพยาบาลผู้รับยา + ประวัติใบนำส่งสำหรับพิมพ์ซ้ำได้<br>4) ปรับหน้าพยาบาล (`nurse/index.blade.php` & `NurseController`) ให้แสดงเฉพาะข้อมูลผู้ป่วยและหอผู้ป่วยเป็นค่าเริ่มต้น พร้อมปุ่ม **`แสดงรายการยา`** (Collapse) และ **ล็อกปุ่มยืนยันการให้ยา** หากเภสัชกรยังไม่ได้กดส่งยารายการนั้นมายังหอผู้ป่วย (`or_dispatch = 1` ทั้งฝั่ง UI และ Backend) |
 | **v3.2** | 4 ธ.ค. 2026 | Executive Analytics & KPI Reporting Center | สร้าง `AnalyticsReportController` และหน้า **`/reports/analytics`** (จำกัดสิทธิ์ `superadmin` และ `admin` ในเบื้องต้น) ครบ 6 หมวดรายงาน: 1) การใช้ยาเคมีบำบัดแต่ละชนิด + ประมาณการขวด/มูลค่า 2) อันดับสูตรยา Regimen 3) ปริมาณการใช้สารน้ำ สารผสม และยาสนับสนุน 4) ตัวชี้วัดระยะเวลารอคอย (TAT KPI แยก All/OPD/IPD) 5) ภาระงานรายหอผู้ป่วยและรอบใบนำส่ง 6) ความปลอดภัยด้านยา การลดขนาดยา การแทรกแซง และ Cost-Avoidance พร้อมหน้า **ภาพก่อนพิมพ์ขนาด A4 แยกทุกรายงาน (`/reports/analytics/print/{section}`)** (มีหัวกระดาษโรงพยาบาล, สลับดูครบทุกหมวด, ช่องลงนาม) และ **ส่งออก Excel (CSV ภาษาไทย)** |
 | **v3.3** | 4 ธ.ค. 2026 | Centralized Vial Sharing & Cost Savings Report | เพิ่มรายงานหมวดที่ 7 **มูลค่าการประหยัดยาจากการผสมรวมศูนย์ (Same-Day Vial Sharing)** ในหน้า `/reports/analytics` คำนวณเปรียบเทียบ **จำนวนขวด/ปริมาณยาเหลือทิ้ง (`mg`) หากจ่ายแยกแต่ละราย vs แชร์ขวดรวมในวันเดียวกัน** จาก `dg_conc × dg_vol` และราคาทุน `dg_price` พร้อมยอดประหยัดจริง (ขวด, `mg`, `%`, บาท), แจ้งเตือนยากรณียังไม่ระบุราคาทุน, หน้า **ภาพก่อนพิมพ์ A4 (`/reports/analytics/print/savings`)** และส่งออก Excel CSV (`section=savings`) |
+| **v3.4** | 5 ธ.ค. 2026 | Responsive Left Sidebar & UX Enhancements | 1) ปรับโครงสร้างเมนูหลัก (`layouts/app.blade.php`) จากแถบด้านบนมาเป็น **Left Sidebar แบ่งหมวดหมู่ชัดเจน** (ภาพรวมระบบ, งานคลินิก & ปฏิบัติการ, รายงาน & วิเคราะห์, จัดการข้อมูลหลัก) รองรับ **ปุ่มย่อ/ขยายเมนูบน Desktop** (จำค่าไว้ใน `localStorage`) และ **ย่อเป็นปุ่มแฮมเบอร์เกอร์ (`☰` Offcanvas Drawer) อัตโนมัติ** เมื่อใช้งานบนมือถือ/แท็บเล็ต (`< 992px`) พร้อมซ่อนอัตโนมัติในโหมดสั่งพิมพ์ A4<br>2) ปรับหน้า **Profile ผู้ป่วย (`/reports/patients`)** ไม่ดึงรายชื่อผู้ป่วยทั้งหมดขึ้นมาแสดงตอนเปิดหน้าแรก ให้รอผู้ใช้พิมพ์ค้นหาแล้วจึงคิวรีข้อมูลมาแสดง<br>3) เพิ่มปุ่ม **เปิดรายงานทั้งหมด (7 หมวด)** และปุ่ม **ภาพก่อนพิมพ์ทั้งหมด (A4)** แบบคลิกเดียวในหน้า `/reports/analytics` เพื่อแสดงและสั่งพิมพ์รายงานครบทั้ง 7 หมวดในคราวเดียว (พร้อมคงแท็บและปุ่มภาพก่อนพิมพ์แยกทีละหมวดไว้ครบ) |
+| **v4.0** | 5 ธ.ค. 2026 | Patient Insurance Rights & Real SPR 4-Fund Formulary (HOSxP-Ready) | 1) **Full Backup ก่อนอัปเกรด** (`backups/pre_v4_20261205/`) + เพิ่ม AI Agent ใหม่ `reimbursement-auditor`<br>2) สร้างตาราง **`insurance_funds`** (4 กองทุน: `CSMBS`/`UCS`/`SSS`/`SELF`) และ **`patient_rights`** (รองรับ `hosxp_pttype`) + ขยาย `dg_code`/`or_medcode`/`rd_medcode` เป็น `varchar(20)`<br>3) นำเข้าบัญชียาจริง รพ.สวรรค์ประชารักษ์ (`SprRealMedcytoFundSeeder` รวม **78 รายการ**) โดยแยกเฉพาะ **8 กลุ่มยาที่ต้องเบิกตามสิทธิจริง** (Trastuzumab, Rituximab, Bevacizumab, Docetaxel, Pemetrexed, Bortezomib, Daratumumab, Infliximab เช่น `HZMOCPA`/`HZMUC`/`OGVUC`/`HZMSSO`/`HZMBB`, `RTXMUC`/`RTXMSSO`/`RTXMB`, `ABMU`, `DCTX`, `PMTB`) ส่วนยา ED พื้นฐานใช้รหัสปกติได้ทุกสิทธิไม่แจ้งเตือนซ้ำซ้อน<br>4) **หน้าแพทย์ (`doctor/create`):** เพิ่มช่องเลือก **สิทธิการรักษาผู้ป่วย** โดยแพทย์ยังสั่งจาก 76 Regimens ได้สะดวกเหมือนเดิมไม่ต้องเปลี่ยนรหัสยาเอง<br>5) **หน้าเภสัชกร (`pharmacist/show` & `index`):** แสดงป้ายกองทุน, ปุ่ม **ปรับรหัสยาทั้งใบตามสิทธิ (1 คลิก)**, ปุ่มสลับรหัสจริงเฉพาะตัว (เฉพาะยาที่มีรหัสแยกกองทุน) และชื่อยาคลินิกแบบสะอาดบนสติกเกอร์ (9×7 cm)<br>6) **รายงานสถิติ (`/reports/analytics` & ภาพก่อนพิมพ์ A4):** เพิ่มตัวกรอง **กองทุน** ครบทุกหมวดรายงานและ Vial Sharing |
+| **v4.1** | 5 ธ.ค. 2026 | Full Pharmacist Order Editing & Inline NED Code Switch | 1) เพิ่มปุ่ม **`เปลี่ยนรหัสยา / NED`** แบบ Inline บนหน้า `pharmacist/show` ให้เภสัชกรเปลี่ยนรหัสยาใดก็ได้จากทั้ง 78 รหัสใน `medcyto` (เช่น NED) พร้อมคำนวณ `Working mL` และ `Total Vol` ใหม่ให้อัตโนมัติ<br>2) อัปเกรดหน้า **`แก้ไขคำสั่งยาสำหรับเภสัชกร (/pharmacist/order/{orId}/edit)`** ให้แก้ไขได้ครบ **ทุกส่วนของใบสั่งยา** หลัง Consult แพทย์ทางโทรศัพท์: ข้อมูลผู้ป่วย/หอผู้ป่วย/สิทธิการรักษา/วันเริ่ม/Cycle/น้ำหนัก-ส่วนสูง-SCr (คำนวณ BSA/GFR อัตโนมัติ), รายการยาเคมีบำบัด (`order_d`), และ **ยาสนับสนุน/สารน้ำร่วมรักษาครบ 5 กลุ่ม (`order_supportive_meds`)** พร้อมบันทึก Intervention Note และแตก `onc_dayrecord` ใหม่ได้ทันที |
 
 ---
 
 ## 6. แผนการพัฒนาระยะถัดไป (Roadmap & Future Phases)
 
-### ความสำเร็จที่ส่งมอบครบถ้วนแล้ว (Completed Milestones — v1.0 ถึง v3.3)
+### ความสำเร็จที่ส่งมอบครบถ้วนแล้ว (Completed Milestones — v1.0 ถึง v4.0)
 - [x] **Phase 1.6 – 1.8:** ระบบ Supportive Care ครบ 5 กลุ่ม (**Pre-med, Pre-hydration, Post-med MESNA, Post-hydration, Home-med**)
 - [x] **Phase 2.0 – 2.5:** Multi-Drug Admixture, Pharmacist Edit & Intervention, Soft Cancel, 4-Stage Handoff, Patient Profile & Cumulative Dose, Nurse Start–End Infusion Time & A4 Print
 - [x] **Phase 3.0 – 3.1:** นำเข้า **76 SPR Hospital Standing Orders (53 OPD + 23 IPD)** + 19 ยาใหม่ + ระบบ **Batch Dispatch & Delivery Slip (A4)** + Nurse Safety Lock
-- [x] **Phase 3.2 – 3.3:** **Executive Analytics & KPI Reporting Center ครบ 7 หมวด** (รวมรายงาน **มูลค่าการประหยัดยาจากการผสมรวมศูนย์ Same-Day Vial Sharing**), หน้า **ภาพก่อนพิมพ์ A4 แยกทุกรายงาน**, และส่งออก Excel CSV
+- [x] **Phase 3.2 – 3.4:** **Executive Analytics & KPI Reporting Center ครบ 7 หมวด** (รวม **Same-Day Vial Sharing & Cost Savings**), ปุ่ม **เปิดรายงานทั้งหมด (7 หมวด)** & **ภาพก่อนพิมพ์ทั้งหมด (A4)**, **Responsive Left Sidebar + Mobile Hamburger**, และ **On-Demand Patient Profile Search**
+- [x] **Phase 4.0:** **Patient Insurance Rights & Real SPR 4-Fund Formulary (78 รหัส)** — แพทย์ระบุสิทธิผู้ป่วย, เภสัชกรปรับรหัสยาจริงตามกองทุน (1 คลิก / สลับรายตัวเฉพาะ 8 กลุ่มยาแยกสิทธิ), สติกเกอร์แสดงชื่อยาสะอาด, และกรองกองทุนในรายงาน KPI & Vial Sharing
 
 ### แผนพัฒนาระยะถัดไป (Upcoming Roadmap)
-- [ ] **Master Data Pricing:** กรอกราคาทุนต่อขวด (`dg_price`) ให้ครบสำหรับยาเคมีบำบัด/ยามุ่งเป้าใหม่ 19 รายการในหน้า `/medcyto` เพื่อให้รายงานมูลค่าประหยัด (บาท) ครอบคลุม 100%
+- [ ] **Master Data Pricing & HOSxP `icode`:** กรอกราคาทุนต่อขวด (`dg_price`) และรหัส `dg_hosxp_icode` สำหรับยาเฉพาะทางในหน้า `/medcyto` เพื่อให้รายงานมูลค่าประหยัด (บาท) และยอดเบิกจ่ายครบ 100%
 - [ ] **Analytics RBAC Expansion:** ขยายสิทธิ์การเข้าถึงศูนย์รายงานสถิติ `/reports/analytics` ให้หัวหน้ากลุ่มงาน/เภสัชกร/แพทย์ผู้บริหารตามนโยบายโรงพยาบาล
-- [ ] **Phase 4.0 (เมื่อได้รับอนุมัติ):** เชื่อมต่อระบบโรงพยาบาล **HOSxP** (ดึงข้อมูลผู้ป่วย, น้ำหนัก/ส่วนสูง, ผล Lab `SCr`/`CBC`, และประวัติแพ้ยาแบบ Read-Only อัตโนมัติ)
+- [ ] **Phase 5.0 (เมื่อได้รับอนุมัติ):** เชื่อมต่อระบบโรงพยาบาล **HOSxP** (ดึงชื่อผู้ป่วย, สิทธิการรักษา `pttype`, น้ำหนัก/ส่วนสูง, ผล Lab `SCr`/`CBC`, และประวัติแพ้ยาแบบ Read-Only อัตโนมัติ)

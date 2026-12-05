@@ -35,6 +35,12 @@ class OrderHeader extends Model
         'or_prepflag',
         'or_sendflag',
         'or_ward',
+        'or_right_code',
+        'or_right_name',
+        'or_fund_code',
+        'or_fund_mapped',
+        'or_fund_mapped_by',
+        'or_fund_mapped_at',
         'or_daily',
         'or_hold',
         'or_holdnote',
@@ -72,5 +78,10 @@ class OrderHeader extends Model
     public function ward(): BelongsTo
     {
         return $this->belongsTo(Ward::class, 'or_ward', 'wd_code');
+    }
+
+    public function fund(): BelongsTo
+    {
+        return $this->belongsTo(InsuranceFund::class, 'or_fund_code', 'fund_code');
     }
 }

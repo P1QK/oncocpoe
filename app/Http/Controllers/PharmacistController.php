@@ -4,13 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\ChemoAdditive;
 use App\Models\DispatchBatch;
+use App\Models\InsuranceFund;
 use App\Models\Medcyto;
 use App\Models\OncDayRecord;
 use App\Models\OrderDetail;
 use App\Models\OrderHeader;
+use App\Models\OrderSupportiveMed;
+use App\Models\PatientRight;
 use App\Models\RegimenHeader;
 use App\Models\Route as MedRoute;
 use App\Models\Solution;
+use App\Models\SupportiveMed;
 use App\Models\Timing;
 use App\Models\Unit;
 use App\Models\Ward;
@@ -26,7 +30,7 @@ class PharmacistController extends Controller
         // แสดงเฉพาะคำสั่งใช้ยาตามวันที่ที่เลือก (ค่าเริ่มต้น = วันที่ปัจจุบัน)
         $selectedDate = $request->input('date') ?: today()->format('Y-m-d');
 
-        $query = OrderHeader::with(['details.medication', 'details.solution', 'dayRecords', 'ward'])
+        $query = OrderHeader::with(['details.medication', 'details.solution', 'dayRecords', 'ward', 'fund'])
             ->whereDate('or_date', $selectedDate)
             ->orderBy('or_confirm', 'asc') // แสดงคำสั่งที่ยังไม่รับคำสั่งขึ้นก่อน
             ->orderByDesc('or_date')
@@ -156,7 +160,7 @@ class PharmacistController extends Controller
     public function show(string $orId)
     {
         $order = OrderHeader::with([
-            'details.medication',
+            'details.medication.fund',
             'details.unit',
             'details.solution',
             'details.route',
@@ -168,6 +172,7 @@ class PharmacistController extends Controller
             'dayRecords.timing',
             'supportiveMeds',
             'ward',
+            'fund',
         ])->findOrFail($orId);
 
         $groupedDayRecords = $order->dayRecords->groupBy('or_daterec');
@@ -176,11 +181,186 @@ class PharmacistController extends Controller
             && strtoupper($order->or_reg_code) !== 'CUSTOM'
             && RegimenHeader::where('rh_code', $order->or_reg_code)->exists();
 
-        return view('pharmacist.show', compact('order', 'groupedDayRecords', 'hasRegimen'));
+        $funds = InsuranceFund::where('is_active', true)->orderBy('sort_order')->get();
+        $patientRights = PatientRight::with('fund')->where('is_active', true)->orderBy('sort_order')->get();
+        $allMeds = Medcyto::with('fund')
+            ->where('dg_is_active', true)
+            ->orderByRaw("FIELD(dg_fund_code, 'CSMBS', 'UCS', 'SSS', 'SELF')")
+            ->orderBy('dg_code')
+            ->get();
+
+        // ตรวจสอบเฉพาะยาที่มีรหัสแยกตามกองทุนจริงใน medcyto (ยา ED พื้นฐานใช้ได้ทุกสิทธิ ไม่ต้องแจ้งเตือน)
+        $orderFundCode = $order->or_fund_code ?: 'CSMBS';
+        $variantsByItem = [];
+        $unmappedCount = 0;
+
+        foreach ($order->details as $d) {
+            if ((int) ($d->or_discont ?? 0) === 1) continue;
+            $hasVariants = Medcyto::hasFundVariants((string) $d->or_medcode);
+            if ($hasVariants) {
+                $variantsByItem[$d->or_orderno] = Medcyto::variantsForBase((string) $d->or_medcode);
+                $medFund = optional($d->medication)->dg_fund_code ?: 'CSMBS';
+                if ($medFund !== $orderFundCode && !($medFund === 'SELF' && $orderFundCode !== 'CSMBS')) {
+                    $unmappedCount++;
+                }
+            }
+        }
+
+        return view('pharmacist.show', compact(
+            'order',
+            'groupedDayRecords',
+            'hasRegimen',
+            'funds',
+            'patientRights',
+            'unmappedCount',
+            'variantsByItem',
+            'allMeds'
+        ));
     }
 
     /**
-     * หน้าแก้ไขคำสั่งใช้ยาเคมีบำบัดสำหรับเภสัชกร (เฉพาะรายการยาเคมีบำบัดใน order_d หลังปรึกษาแพทย์)
+     * เภสัชกรปรับเปลี่ยนรหัสยาตามสิทธิการรักษา / กองทุน (ทั้งใบอัตโนมัติ หรือสลับเฉพาะรายตัวยาเป็นรหัสจริงของกองทุน)
+     */
+    public function mapFundCodes(Request $request, string $orId)
+    {
+        $order = OrderHeader::with(['details.medication'])->findOrFail($orId);
+
+        if ((int) $order->or_cancel === 1) {
+            return redirect()->route('pharmacist.show', $order->or_id)
+                ->with('error', 'ไม่สามารถปรับรหัสยาได้ เนื่องจากคำสั่งใช้ยานี้ถูกยกเลิกแล้ว');
+        }
+
+        $validated = $request->validate([
+            'mode'           => ['required', 'in:auto,item'],
+            'or_right_code'  => ['nullable', 'string', 'max:20', 'exists:patient_rights,right_code'],
+            'target_fund'    => ['nullable', 'string', 'in:CSMBS,UCS,SSS,SELF'],
+            'target_medcode' => ['nullable', 'string', 'max:20', 'exists:medcyto,dg_code'],
+            'order_no'       => ['nullable', 'integer', 'min:1'],
+            'old_medcode'    => ['nullable', 'string', 'max:20'],
+        ]);
+
+        $changedCount = 0;
+        $skippedMeds = [];
+
+        DB::transaction(function () use ($order, $validated, &$changedCount, &$skippedMeds) {
+            if (!empty($validated['or_right_code'])) {
+                $pr = PatientRight::where('right_code', $validated['or_right_code'])->first();
+                if ($pr) {
+                    $order->or_right_code = $pr->right_code;
+                    $order->or_right_name = $pr->right_name;
+                    $order->or_fund_code  = $pr->fund_code;
+                }
+            }
+
+            if ($validated['mode'] === 'auto') {
+                $targetFund = ($validated['target_fund'] ?? null) ?: ($order->or_fund_code ?: 'CSMBS');
+
+                foreach ($order->details as $d) {
+                    if ((int) ($d->or_discont ?? 0) === 1) continue;
+                    // ข้ามยา ED พื้นฐานที่ไม่มีรหัสแยกตามกองทุน
+                    if (!Medcyto::hasFundVariants((string) $d->or_medcode)) {
+                        continue;
+                    }
+                    $resolved = Medcyto::resolveCodeForFund((string) $d->or_medcode, $targetFund);
+                    if (!$resolved) {
+                        $skippedMeds[] = $d->or_medcode;
+                        continue;
+                    }
+                    if ($resolved->dg_code !== $d->or_medcode) {
+                        $oldCode = $d->or_medcode;
+                        DB::table('order_d')
+                            ->where('or_id', $order->or_id)
+                            ->where('or_orderno', $d->or_orderno)
+                            ->where('or_medcode', $oldCode)
+                            ->update(['or_medcode' => $resolved->dg_code]);
+
+                        DB::table('onc_dayrecord')
+                            ->where('or_id', $order->or_id)
+                            ->where('or_orderno', $d->or_orderno)
+                            ->where('or_medcode', $oldCode)
+                            ->update(['or_medcode' => $resolved->dg_code]);
+
+                        $changedCount++;
+                    }
+                }
+            } else {
+                // mode = 'item' (สลับเฉพาะรายการยาตัวเดียวตามรหัสยาจริงหรือกลุ่มกองทุน)
+                $oldCode       = (string) ($validated['old_medcode'] ?? '');
+                $orderNo       = (int) ($validated['order_no'] ?? 0);
+                $targetMedCode = (string) ($validated['target_medcode'] ?? '');
+                $targetFund    = ($validated['target_fund'] ?? null) ?: 'SELF';
+
+                if ($oldCode !== '' && $orderNo > 0) {
+                    $resolved = $targetMedCode !== ''
+                        ? Medcyto::find($targetMedCode)
+                        : Medcyto::resolveCodeForFund($oldCode, $targetFund);
+
+                    if (!$resolved) {
+                        $skippedMeds[] = $oldCode;
+                    } elseif ($resolved->dg_code !== $oldCode) {
+                        $detailRow = DB::table('order_d')
+                            ->where('or_id', $order->or_id)
+                            ->where('or_orderno', $orderNo)
+                            ->where('or_medcode', $oldCode)
+                            ->first();
+
+                        $updatePayload = ['or_medcode' => $resolved->dg_code];
+                        if ($detailRow && (float) ($resolved->dg_conc ?? 0) > 0) {
+                            $newConc = (float) $resolved->dg_conc;
+                            $newWorking = round((float) $detailRow->or_meddose / $newConc, 2);
+                            $addVol = 0.0;
+                            if (!empty($detailRow->or_additives)) {
+                                $decoded = is_string($detailRow->or_additives)
+                                    ? json_decode($detailRow->or_additives, true)
+                                    : $detailRow->or_additives;
+                                if (is_array($decoded)) {
+                                    foreach ($decoded as $ad) {
+                                        $addVol += max(0.0, (float) ($ad['vol_ml'] ?? 0));
+                                    }
+                                }
+                            }
+                            $newTotalVol = round((float) ($detailRow->or_solvol ?? 0) + $newWorking + $addVol, 2);
+                            $updatePayload['or_working']  = $newWorking;
+                            $updatePayload['or_totalvol'] = $newTotalVol;
+                        }
+
+                        DB::table('order_d')
+                            ->where('or_id', $order->or_id)
+                            ->where('or_orderno', $orderNo)
+                            ->where('or_medcode', $oldCode)
+                            ->update($updatePayload);
+
+                        DB::table('onc_dayrecord')
+                            ->where('or_id', $order->or_id)
+                            ->where('or_orderno', $orderNo)
+                            ->where('or_medcode', $oldCode)
+                            ->update($updatePayload);
+
+                        $changedCount++;
+                    }
+                }
+            }
+
+            $order->or_fund_mapped    = 1;
+            $order->or_fund_mapped_by = Auth::user()->name;
+            $order->or_fund_mapped_at = now();
+            $order->save();
+        });
+
+        $msg = $changedCount > 0
+            ? "ปรับรหัสยาตามสิทธิการรักษาเรียบร้อยแล้ว (เปลี่ยนรหัส {$changedCount} รายการ)"
+            : 'บันทึกสิทธิการรักษาเรียบร้อยแล้ว (รายการยาทั้งหมดเป็นยา ED พื้นฐานหรือตรงสิทธิแล้ว)';
+        if (!empty($skippedMeds)) {
+            $msg .= ' — หมายเหตุ: ไม่พบรหัสยาในกลุ่มเป้าหมายสำหรับ ' . implode(', ', $skippedMeds) . ' (อาจต้องสลับเป็นรหัส ฿฿ ชำระเงินเอง)';
+        }
+
+        return redirect()
+            ->route('pharmacist.show', $order->or_id)
+            ->with('success', $msg);
+    }
+
+    /**
+     * หน้าแก้ไขคำสั่งใช้ยาเคมีบำบัดฉบับเต็มสำหรับเภสัชกร (หลังปรึกษาแพทย์ทางโทรศัพท์ — แก้ไขได้ทุกส่วน)
      */
     public function edit(string $orId)
     {
@@ -190,15 +370,20 @@ class PharmacistController extends Controller
             'details.solution',
             'details.route',
             'details.timing',
+            'supportiveMeds',
             'ward',
+            'fund',
         ])->findOrFail($orId);
 
-        $meds      = Medcyto::orderBy('dg_name')->get();
-        $units     = Unit::orderBy('un_code')->get();
-        $solutions = Solution::orderBy('so_code')->get();
-        $routes    = MedRoute::orderBy('rt_code')->get();
-        $timings   = Timing::orderBy('tm_code')->get();
-        $additives = ChemoAdditive::where('is_active', true)->orderBy('sort_order')->get();
+        $meds             = Medcyto::where('dg_is_active', true)->orderBy('dg_code')->get();
+        $units            = Unit::orderBy('un_code')->get();
+        $solutions        = Solution::orderBy('so_code')->get();
+        $routes           = MedRoute::orderBy('rt_code')->get();
+        $timings          = Timing::orderBy('tm_code')->get();
+        $additives        = ChemoAdditive::where('is_active', true)->orderBy('sort_order')->get();
+        $wards            = Ward::orderBy('wd_code')->get();
+        $patientRights    = PatientRight::with('fund')->where('is_active', true)->orderBy('sort_order')->get();
+        $supportiveMaster = SupportiveMed::where('is_active', true)->orderBy('category')->orderBy('sort_order')->get();
 
         $initialItems = $order->details->sortBy('or_orderno')->values()->map(function ($d, $idx) use ($order) {
             return [
@@ -221,6 +406,17 @@ class PharmacistController extends Controller
             ];
         })->values();
 
+        $initialSupportive = $order->supportiveMeds->values()->map(function ($sm) {
+            return [
+                'category'    => $sm->category,
+                'sm_code'     => $sm->sm_code ?: 'CUSTOM',
+                'sm_name'     => $sm->sm_name,
+                'dose'        => $sm->dose ?? '',
+                'route'       => $sm->route ?? '',
+                'instruction' => $sm->instruction ?? '',
+            ];
+        })->values();
+
         return view('pharmacist.edit', compact(
             'order',
             'meds',
@@ -229,18 +425,35 @@ class PharmacistController extends Controller
             'routes',
             'timings',
             'additives',
-            'initialItems'
+            'wards',
+            'patientRights',
+            'supportiveMaster',
+            'initialItems',
+            'initialSupportive'
         ));
     }
 
     /**
-     * บันทึกการแก้ไขคำสั่งใช้ยาเคมีบำบัดโดยเภสัชกร (ไม่กระทบ Pre-med / Hydration / Post-med / Home-med)
+     * บันทึกการแก้ไขคำสั่งใช้ยาเคมีบำบัดฉบับเต็มโดยเภสัชกร (ข้อมูลผู้ป่วย/หอผู้ป่วย/สิทธิ + order_d + order_supportive_meds + onc_dayrecord)
      */
     public function update(Request $request, string $orId)
     {
         $order = OrderHeader::with(['details'])->findOrFail($orId);
 
         $validated = $request->validate([
+            'or_patname'             => ['nullable', 'string', 'max:250'],
+            'or_age'                 => ['nullable', 'integer', 'min:1', 'max:120'],
+            'or_sex'                 => ['nullable', 'in:M,F'],
+            'or_ward'                => ['nullable', 'string', 'max:4'],
+            'or_right_code'          => ['nullable', 'string', 'max:20', 'exists:patient_rights,right_code'],
+            'or_date'                => ['nullable', 'date'],
+            'or_cycle'               => ['nullable', 'integer', 'min:1', 'max:99'],
+            'or_reg_code'            => ['nullable', 'string', 'max:80'],
+            'or_wt'                  => ['nullable', 'numeric', 'min:1', 'max:300'],
+            'or_ht'                  => ['nullable', 'numeric', 'min:30', 'max:250'],
+            'or_scr'                 => ['nullable', 'numeric', 'min:0.1', 'max:30'],
+            'or_bsa'                 => ['nullable', 'numeric', 'min:0.1', 'max:5'],
+            'or_gfr'                 => ['nullable', 'numeric', 'min:1', 'max:400'],
             'edit_reason'            => ['nullable', 'string', 'max:255'],
             'resync_day_records'     => ['nullable', 'boolean'],
             'items'                  => ['required', 'array', 'min:1'],
@@ -258,6 +471,14 @@ class PharmacistController extends Controller
             'items.*.medtime'        => ['required', 'string', 'max:10'],
             'items.*.or_start'       => ['required', 'date'],
             'items.*.or_stop'        => ['required', 'date'],
+            'supportive_submitted'   => ['nullable', 'boolean'],
+            'supportive'             => ['nullable', 'array'],
+            'supportive.*.category'  => ['required_with:supportive', 'string', 'max:40'],
+            'supportive.*.sm_code'   => ['nullable', 'string', 'max:30'],
+            'supportive.*.sm_name'   => ['required_with:supportive', 'string', 'max:150'],
+            'supportive.*.dose'      => ['nullable', 'string', 'max:100'],
+            'supportive.*.route'     => ['nullable', 'string', 'max:50'],
+            'supportive.*.instruction' => ['nullable', 'string', 'max:255'],
         ]);
 
         $medsMap = Medcyto::all()->keyBy('dg_code');
@@ -345,12 +566,25 @@ class PharmacistController extends Controller
                 $createdDetails[] = $detail;
             }
 
-            // 2. บันทึกหมายเหตุการแก้ไขโดยเภสัชกรลงใน order_h (Audit Note)
+            // 2. อัปเดตข้อมูลหัวใบสั่งยา (order_h: ผู้ป่วย/หอผู้ป่วย/สิทธิ/วันเริ่ม/BSA/GFR + หมายเหตุปรึกษาแพทย์)
             $editReason = trim((string) ($validated['edit_reason'] ?? ''));
             $headerUpdate = [
                 'or_pharmacist_id'   => Auth::id(),
                 'or_pharmacist_name' => Auth::user()->name,
             ];
+            foreach (['or_patname', 'or_age', 'or_sex', 'or_ward', 'or_date', 'or_cycle', 'or_reg_code', 'or_wt', 'or_ht', 'or_scr', 'or_bsa', 'or_gfr'] as $hf) {
+                if (isset($validated[$hf]) && $validated[$hf] !== null && $validated[$hf] !== '') {
+                    $headerUpdate[$hf] = $validated[$hf];
+                }
+            }
+            if (!empty($validated['or_right_code'])) {
+                $pr = PatientRight::where('right_code', $validated['or_right_code'])->first();
+                if ($pr) {
+                    $headerUpdate['or_right_code'] = $pr->right_code;
+                    $headerUpdate['or_right_name'] = $pr->right_name;
+                    $headerUpdate['or_fund_code']  = $pr->fund_code;
+                }
+            }
             if ($maxReducePct > 0 && (float) ($order->or_adjust_percent ?? 0) === 0.0) {
                 $headerUpdate['or_adjust_percent'] = $maxReducePct;
             }
@@ -361,6 +595,26 @@ class PharmacistController extends Controller
                 $headerUpdate['or_adjust_reason'] = mb_substr($combined, 0, 250);
             }
             $order->update($headerUpdate);
+
+            // 2.5 อัปเดตรายการยาสนับสนุนและสารน้ำร่วมรักษา (Pre-med / Hydration / Post-med / Home-med)
+            if (!empty($validated['supportive_submitted'])) {
+                DB::table('order_supportive_meds')->where('or_id', $order->or_id)->delete();
+                $supRows = $validated['supportive'] ?? [];
+                foreach (array_values($supRows) as $sIdx => $sr) {
+                    $smName = trim((string) ($sr['sm_name'] ?? ''));
+                    if ($smName === '') continue;
+                    OrderSupportiveMed::create([
+                        'or_id'       => $order->or_id,
+                        'sm_code'     => trim((string) ($sr['sm_code'] ?? 'CUSTOM')) ?: 'CUSTOM',
+                        'sm_name'     => $smName,
+                        'category'    => $sr['category'],
+                        'dose'        => trim((string) ($sr['dose'] ?? '')),
+                        'route'       => trim((string) ($sr['route'] ?? '')),
+                        'instruction' => trim((string) ($sr['instruction'] ?? '')),
+                        'sort_order'  => $sIdx + 1,
+                    ]);
+                }
+            }
 
             // 3. หากเคยกด Confirm แตกวันแล้ว ให้แตก onc_dayrecord ใหม่ให้ตรงกับคำสั่งที่แก้ทันที
             if ($resyncDays) {

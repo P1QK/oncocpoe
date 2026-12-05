@@ -91,6 +91,32 @@
                     </select>
                 </div>
 
+                <!-- สิทธิการรักษาผู้ป่วย (รองรับ HOSxP pttype ในอนาคต — แพทย์ไม่ต้องเปลี่ยนรหัสยาเอง เภสัชกรเป็นผู้ปรับตามสิทธิ) -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold small text-primary">
+                        <i class="bi bi-shield-check me-1"></i>สิทธิการรักษาผู้ป่วย (Patient Entitlement / HOSxP) <span class="text-danger">*</span>
+                    </label>
+                    <select name="or_right_code" id="or_right_code" class="form-select border-primary fw-semibold" required>
+                        <option value="">-- กรุณาเลือกสิทธิการรักษาของผู้ป่วย --</option>
+                        @foreach($patientRights->groupBy('fund_code') as $fCode => $groupRights)
+                            @php $fundObj = $groupRights->first()->fund; @endphp
+                            <optgroup label="{{ $fundObj ? $fundObj->fund_name : $fCode }}">
+                                @foreach($groupRights as $pr)
+                                    <option value="{{ $pr->right_code }}" {{ old('or_right_code', 'CSMBS_DIRECT') === $pr->right_code ? 'selected' : '' }}>
+                                        {{ $pr->right_name }} @if($pr->hosxp_pttype) [pttype: {{ $pr->hosxp_pttype }}] @endif
+                                    </option>
+                                @endforeach
+                            </optgroup>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="alert alert-info py-2 px-3 mb-0 small w-100 border-0">
+                        <i class="bi bi-info-circle-fill me-1"></i>
+                        <strong>สะดวกต่อแพทย์:</strong> แพทย์เลือกสูตรยาจาก 76 Regimens ตามปกติได้เลย <strong>ไม่ต้องเปลี่ยนรหัสยาตามสิทธิเอง</strong> เภสัชกรจะเป็นผู้ตรวจสอบและปรับรหัสยา (<code>ED</code> / <code>UC-</code> / <code>SSO-</code> / <code>฿฿-</code>) ให้ตรงสิทธิก่อนจัดเตรียมยา
+                    </div>
+                </div>
+
                 <!-- แถวที่ 2: น้ำหนัก ส่วนสูง Serum Creatinine วันเริ่มยา และผลลัพธ์ BSA / GFR -->
                 <div class="col-md-2">
                     <label class="form-label fw-semibold small">น้ำหนัก (Weight, kg) <span class="text-danger">*</span></label>

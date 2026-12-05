@@ -7,6 +7,7 @@ use App\Models\Medcyto;
 use App\Models\OrderDetail;
 use App\Models\OrderHeader;
 use App\Models\OrderSupportiveMed;
+use App\Models\PatientRight;
 use App\Models\RegimenHeader;
 use App\Models\Route;
 use App\Models\Solution;
@@ -27,7 +28,7 @@ class DoctorController extends Controller
         // แสดงเฉพาะคำสั่งใช้ยาตามวันที่ที่เลือก (ค่าเริ่มต้น = วันที่ปัจจุบัน)
         $selectedDate = $request->input('date') ?: today()->format('Y-m-d');
 
-        $query = OrderHeader::with(['details.medication', 'details.unit', 'details.solution', 'ward'])
+        $query = OrderHeader::with(['details.medication', 'details.unit', 'details.solution', 'ward', 'fund'])
             ->whereDate('or_date', $selectedDate)
             ->orderByDesc('or_date')
             ->orderByDesc('or_id');
@@ -108,8 +109,10 @@ class DoctorController extends Controller
             ->orderBy('rh_code')
             ->get();
 
-        $wards     = Ward::orderBy('wd_code')->get();
-        $meds      = Medcyto::orderBy('dg_code')->get()->keyBy('dg_code');
+        $wards         = Ward::orderBy('wd_code')->get();
+        $patientRights = PatientRight::with('fund')->where('is_active', true)->orderBy('sort_order')->get();
+        // แพทย์เลือกจากยาต้นแบบ (CSMBS/ED 34 ชนิด) เท่านั้น ไม่ต้องเปลี่ยนรหัสตามสิทธิเอง
+        $meds          = Medcyto::where('dg_fund_code', 'CSMBS')->orderBy('dg_code')->get()->keyBy('dg_code');
         $solutions = Solution::orderBy('so_code')->get();
         $routes    = Route::orderBy('rt_code')->get();
         $timings   = Timing::orderBy('tm_code')->get();
@@ -186,6 +189,7 @@ class DoctorController extends Controller
             'regimens',
             'regimensJson',
             'wards',
+            'patientRights',
             'meds',
             'solutions',
             'routes',
@@ -221,7 +225,7 @@ class DoctorController extends Controller
             ->get([
                 'or_id', 'or_hn', 'or_patname', 'or_age', 'or_sex',
                 'or_wt', 'or_ht', 'or_scr', 'or_bsa', 'or_gfr',
-                'or_ward', 'or_reg_code', 'or_cycle', 'or_date',
+                'or_ward', 'or_right_code', 'or_right_name', 'or_fund_code', 'or_reg_code', 'or_cycle', 'or_date',
                 'or_adjust_percent', 'or_adjust_reason',
             ]);
 
@@ -282,8 +286,9 @@ class DoctorController extends Controller
                 'or_wt'      => (float) $latest->or_wt,
                 'or_ht'      => (float) $latest->or_ht,
                 'or_scr'     => (float) $latest->or_scr,
-                'or_ward'    => $latest->or_ward,
-                'last_reg'   => $latest->or_reg_code,
+                'or_ward'       => $latest->or_ward,
+                'or_right_code' => $latest->or_right_code,
+                'last_reg'      => $latest->or_reg_code,
                 'last_cycle' => (int) $latest->or_cycle,
                 'last_date'  => Carbon::parse($latest->or_date)->format('d/m/Y'),
             ],
@@ -309,6 +314,7 @@ class DoctorController extends Controller
             'or_age'            => ['required', 'integer', 'min:1', 'max:120'],
             'or_sex'            => ['required', 'in:M,F'],
             'or_ward'           => ['required', 'string', 'max:4'],
+            'or_right_code'     => ['required', 'string', 'max:20', 'exists:patient_rights,right_code'],
             'or_date'           => ['required', 'date'],
             'or_cycle'          => ['required', 'integer', 'min:1', 'max:99'],
             'or_wt'             => ['required', 'numeric', 'min:1', 'max:300'],
@@ -316,14 +322,14 @@ class DoctorController extends Controller
             'or_scr'            => ['required', 'numeric', 'min:0.1', 'max:30'],
             'or_bsa'            => ['required', 'numeric', 'min:0.1', 'max:5'],
             'or_gfr'            => ['required', 'numeric', 'min:1', 'max:400'],
-            'or_reg_code'       => ['required', 'string', 'max:30'],
+            'or_reg_code'       => ['required', 'string', 'max:80'],
             'or_adjust_percent' => ['nullable', 'numeric', 'min:0', 'max:90'],
             'or_adjust_reason'  => ['nullable', 'string', 'max:1000'],
             'items'                  => ['required', 'array', 'min:1'],
             'items.*.orderno'        => ['nullable', 'integer', 'min:1', 'max:99'],
             'items.*.bag_group'      => ['nullable', 'string', 'max:20'],
             'items.*.additives_json' => ['nullable', 'string'],
-            'items.*.medcode'        => ['required', 'string', 'max:8'],
+            'items.*.medcode'        => ['required', 'string', 'max:20'],
             'items.*.std_dose'  => ['required', 'numeric', 'min:0'],
             'items.*.reduce_pct'=> ['nullable', 'numeric', 'min:0', 'max:90'],
             'items.*.meddose'   => ['required', 'numeric', 'min:0.01'],
@@ -370,7 +376,9 @@ class DoctorController extends Controller
             ->get()
             ->keyBy('dg_code');
 
-        DB::transaction(function () use ($validated, $orId, $effectiveReducePct, $medsMap) {
+        $selectedRight = PatientRight::where('right_code', $validated['or_right_code'])->first();
+
+        DB::transaction(function () use ($validated, $orId, $effectiveReducePct, $medsMap, $selectedRight) {
             OrderHeader::create([
                 'or_id'             => $orId,
                 'or_guid'           => (string) Str::uuid(),
@@ -392,6 +400,10 @@ class DoctorController extends Controller
                 'or_prepflag'       => 0,
                 'or_sendflag'       => 0,
                 'or_ward'           => $validated['or_ward'],
+                'or_right_code'     => $selectedRight ? $selectedRight->right_code : null,
+                'or_right_name'     => $selectedRight ? $selectedRight->right_name : null,
+                'or_fund_code'      => $selectedRight ? $selectedRight->fund_code : 'CSMBS',
+                'or_fund_mapped'    => ($selectedRight && $selectedRight->fund_code === 'CSMBS') ? 1 : 0,
                 'or_daily'          => 0,
                 'or_hold'           => 0,
                 'or_confirm'        => 0,
