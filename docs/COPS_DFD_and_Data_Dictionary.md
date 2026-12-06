@@ -3,7 +3,7 @@
 > **ระบบ:** COPS™ Oncology (Chemotherapy Ordering & Preparation System)  
 > **ฐานข้อมูล:** MySQL — `oncospr` (`utf8mb4_unicode_ci`)  
 > **หน่วยงาน:** Sterile Products Pharmacy Service, SPR Hospital  
-> **เวอร์ชันเอกสาร:** Version 4.0 (5 ธันวาคม 2026)  
+> **เวอร์ชันเอกสาร:** Version 4.2 (6 ธันวาคม 2026)  
 > **หมายเหตุ:** เอกสารฉบับนี้แยกต่างหากจากเอกสารงานพัฒนาระบบหลัก (`COPS_System_Documentation.md`) เพื่อใช้สำหรับงานออกแบบ วิเคราะห์ฐานข้อมูล และส่งมอบโครงการ
 
 ---
