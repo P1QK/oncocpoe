@@ -14,21 +14,23 @@ class PatientReportController extends Controller
     public function index(Request $request)
     {
         $search = trim((string) $request->input('search', ''));
+        $hasSearched = ($search !== '');
 
-        $query = OrderHeader::with(['ward'])
-            ->orderByDesc('or_date')
-            ->orderByDesc('or_id');
+        if (!$hasSearched) {
+            $patients = collect();
+            return view('reports.patients-index', compact('patients', 'search', 'hasSearched'));
+        }
 
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
+        $allOrders = OrderHeader::with(['ward'])
+            ->where(function ($q) use ($search) {
                 $q->where('or_hn', 'like', "%{$search}%")
                   ->orWhere('or_patname', 'like', "%{$search}%")
                   ->orWhere('or_reg_code', 'like', "%{$search}%")
                   ->orWhere('or_id', 'like', "%{$search}%");
-            });
-        }
-
-        $allOrders = $query->get();
+            })
+            ->orderByDesc('or_date')
+            ->orderByDesc('or_id')
+            ->get();
 
         // จัดกลุ่มตาม HN เพื่อแสดง 1 แถวต่อผู้ป่วย 1 ราย
         $patients = $allOrders->groupBy('or_hn')->map(function ($orders, $hn) {
@@ -56,7 +58,7 @@ class PatientReportController extends Controller
             ];
         })->values();
 
-        return view('reports.patients-index', compact('patients', 'search'));
+        return view('reports.patients-index', compact('patients', 'search', 'hasSearched'));
     }
 
     /**

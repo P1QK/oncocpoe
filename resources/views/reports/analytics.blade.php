@@ -11,6 +11,16 @@
         transition: transform 0.15s ease;
     }
     .kpi-card:hover { transform: translateY(-2px); }
+    .tab-content.show-all-reports > .tab-pane {
+        display: block !important;
+        opacity: 1 !important;
+        margin-bottom: 1.5rem;
+    }
+    .nav-tabs .nav-link.btn-show-all.active {
+        background-color: #1e3a8a;
+        color: #ffffff !important;
+        border-color: #1e3a8a;
+    }
     @page {
         size: A4 portrait;
         margin: 10mm 12mm;
@@ -141,6 +151,12 @@
         </small>
     </div>
     <div class="d-flex gap-2 flex-wrap">
+        <button type="button" id="topShowAllBtn" onclick="enableShowAllReports()" class="btn btn-primary fw-semibold shadow-sm">
+            <i class="bi bi-collection-fill me-1"></i> เปิดรายงานทั้งหมด (7 หมวด)
+        </button>
+        <a target="_blank" href="{{ route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'all'])) }}" class="btn btn-outline-dark fw-semibold shadow-sm">
+            <i class="bi bi-files me-1"></i> ภาพก่อนพิมพ์ทั้งหมด (A4)
+        </a>
         <div class="btn-group">
             <button type="button" class="btn btn-success fw-semibold dropdown-toggle shadow-sm" data-bs-toggle="dropdown">
                 <i class="bi bi-file-earmark-spreadsheet-fill me-1"></i> ส่งออก Excel (CSV)
@@ -261,8 +277,13 @@
     </div>
 </div>
 
-<!-- แถบแท็บหมวดหมู่รายงานทั้ง 6 รายงาน -->
+<!-- แถบแท็บหมวดหมู่รายงานทั้ง 7 รายงาน + ปุ่มเปิดทั้งหมด -->
 <ul class="nav nav-tabs fw-semibold mb-3 no-print" id="analyticsTabs" role="tablist">
+    <li class="nav-item">
+        <button class="nav-link btn-show-all text-primary fw-bold" id="btnShowAllReports" type="button" onclick="enableShowAllReports()">
+            <i class="bi bi-collection-fill me-1"></i>เปิดทั้งหมด (7 หมวด)
+        </button>
+    </li>
     <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-drugs" type="button"><i class="bi bi-capsule me-1"></i>1. การใช้ยาแต่ละชนิด</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-regimens" type="button"><i class="bi bi-list-ol me-1"></i>2. อันดับสูตรยา (Regimen)</button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-diluents" type="button"><i class="bi bi-droplet-fill me-1"></i>3. สารน้ำ / สารผสม / ยาสนับสนุน</button></li>
@@ -272,7 +293,7 @@
     <li class="nav-item"><button class="nav-link text-success" data-bs-toggle="tab" data-bs-target="#tab-savings" type="button"><i class="bi bi-piggy-bank-fill me-1"></i>7. มูลค่าการประหยัดยา (Vial Sharing)</button></li>
 </ul>
 
-<div class="tab-content">
+<div class="tab-content" id="analyticsTabContent">
     <!-- TAB 1: รายงานการใช้ยาเคมีบำบัดแต่ละชนิด -->
     <div class="tab-pane fade show active" id="tab-drugs">
         <div class="card card-medical bg-white">
@@ -786,6 +807,7 @@
 
 <script>
     const PRINT_PREVIEW_URLS = {
+        'all':          @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'all']))),
         'tab-drugs':    @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'drugs']))),
         'tab-regimens': @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'regimens']))),
         'tab-diluents': @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'diluents']))),
@@ -795,7 +817,37 @@
         'tab-savings':  @json(route('reports.analytics.print', array_merge($exportBaseParams, ['section' => 'savings'])))
     };
 
+    function enableShowAllReports() {
+        const content = document.getElementById('analyticsTabContent');
+        const btnAll = document.getElementById('btnShowAllReports');
+        if (!content) return;
+
+        content.classList.add('show-all-reports');
+        document.querySelectorAll('#analyticsTabs [data-bs-toggle="tab"]').forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+        });
+        if (btnAll) {
+            btnAll.classList.add('active');
+        }
+        content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('#analyticsTabs [data-bs-toggle="tab"]').forEach(btn => {
+        btn.addEventListener('click', function () {
+            const content = document.getElementById('analyticsTabContent');
+            const btnAll = document.getElementById('btnShowAllReports');
+            if (content) content.classList.remove('show-all-reports');
+            if (btnAll) btnAll.classList.remove('active');
+        });
+    });
+
     function openActivePrintPreview() {
+        const content = document.getElementById('analyticsTabContent');
+        if (content && content.classList.contains('show-all-reports')) {
+            window.open(PRINT_PREVIEW_URLS['all'], '_blank');
+            return;
+        }
         const activePane = document.querySelector('.tab-content > .tab-pane.active');
         const tabId = activePane ? activePane.id : 'tab-drugs';
         const url = PRINT_PREVIEW_URLS[tabId] || PRINT_PREVIEW_URLS['tab-drugs'];

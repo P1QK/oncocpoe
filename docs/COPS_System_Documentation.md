@@ -3,7 +3,7 @@
 > **ชื่อระบบ:** COPS™ Oncology — ระบบบริหารจัดการคำสั่งใช้ยา การเตรียมยา และการบริหารยาเคมีบำบัดชนิดฉีด  
 > **หน่วยงาน:** Sterile Products Pharmacy Service, SPR Hospital  
 > **เทคโนโลยีหลัก:** Laravel 12 (PHP 8.3.30 / MAMP), MySQL (`oncospr`), Bootstrap 5, JavaScript (ES6 / Fetch AJAX), JsBarcode  
-> **อัปเดตล่าสุด:** 4 ธันวาคม 2026 (Version 3.3)
+> **อัปเดตล่าสุด:** 5 ธันวาคม 2026 (Version 3.4)
 
 ---
 
@@ -138,16 +138,17 @@ erDiagram
 | **v3.1** | 4 ธ.ค. 2026 | Batch Dispatch & Delivery Slip System | 1) สร้างตาราง `dispatch_batches` และเพิ่มคอลัมน์ `onc_dayrecord.or_dispatch_batch` (Model `DispatchBatch`)<br>2) สร้างหน้า **ศูนย์จัดส่งยาและออกใบนำส่ง (`/pharmacist/dispatch`)** แสดง **เฉพาะเคสที่เตรียมยาแล้วรอส่ง (`or_prep = 1`)** โดยเมื่อเภสัชกรคลิก **พิมพ์ใบจัดยา (`workingFormula`)** ระบบจะเปลี่ยนสถานะจากรอผสมเป็น **`เตรียมยาแล้วรอส่ง`** อัตโนมัติ และเมื่อกดออกใบนำส่ง (`DISP-yymmdd-xxx`) จะเปลี่ยนสถานะเป็น **`ส่งยาให้หอผู้ป่วยแล้ว`** พร้อมตัดออกจากคิวไม่ปนในรอบใหม่<br>3) สร้างแบบฟอร์ม **พิมพ์ใบนำส่งยาเคมีบำบัด (A4)** (`/pharmacist/dispatch/{batchNo}/print`) พร้อม Barcode, ตารางผู้ป่วยเรียงตามหอผู้ป่วย, ช่องตรวจรับ และช่องลายเซ็นพยาบาลผู้รับยา + ประวัติใบนำส่งสำหรับพิมพ์ซ้ำได้<br>4) ปรับหน้าพยาบาล (`nurse/index.blade.php` & `NurseController`) ให้แสดงเฉพาะข้อมูลผู้ป่วยและหอผู้ป่วยเป็นค่าเริ่มต้น พร้อมปุ่ม **`แสดงรายการยา`** (Collapse) และ **ล็อกปุ่มยืนยันการให้ยา** หากเภสัชกรยังไม่ได้กดส่งยารายการนั้นมายังหอผู้ป่วย (`or_dispatch = 1` ทั้งฝั่ง UI และ Backend) |
 | **v3.2** | 4 ธ.ค. 2026 | Executive Analytics & KPI Reporting Center | สร้าง `AnalyticsReportController` และหน้า **`/reports/analytics`** (จำกัดสิทธิ์ `superadmin` และ `admin` ในเบื้องต้น) ครบ 6 หมวดรายงาน: 1) การใช้ยาเคมีบำบัดแต่ละชนิด + ประมาณการขวด/มูลค่า 2) อันดับสูตรยา Regimen 3) ปริมาณการใช้สารน้ำ สารผสม และยาสนับสนุน 4) ตัวชี้วัดระยะเวลารอคอย (TAT KPI แยก All/OPD/IPD) 5) ภาระงานรายหอผู้ป่วยและรอบใบนำส่ง 6) ความปลอดภัยด้านยา การลดขนาดยา การแทรกแซง และ Cost-Avoidance พร้อมหน้า **ภาพก่อนพิมพ์ขนาด A4 แยกทุกรายงาน (`/reports/analytics/print/{section}`)** (มีหัวกระดาษโรงพยาบาล, สลับดูครบทุกหมวด, ช่องลงนาม) และ **ส่งออก Excel (CSV ภาษาไทย)** |
 | **v3.3** | 4 ธ.ค. 2026 | Centralized Vial Sharing & Cost Savings Report | เพิ่มรายงานหมวดที่ 7 **มูลค่าการประหยัดยาจากการผสมรวมศูนย์ (Same-Day Vial Sharing)** ในหน้า `/reports/analytics` คำนวณเปรียบเทียบ **จำนวนขวด/ปริมาณยาเหลือทิ้ง (`mg`) หากจ่ายแยกแต่ละราย vs แชร์ขวดรวมในวันเดียวกัน** จาก `dg_conc × dg_vol` และราคาทุน `dg_price` พร้อมยอดประหยัดจริง (ขวด, `mg`, `%`, บาท), แจ้งเตือนยากรณียังไม่ระบุราคาทุน, หน้า **ภาพก่อนพิมพ์ A4 (`/reports/analytics/print/savings`)** และส่งออก Excel CSV (`section=savings`) |
+| **v3.4** | 5 ธ.ค. 2026 | Responsive Left Sidebar & UX Enhancements | 1) ปรับโครงสร้างเมนูหลัก (`layouts/app.blade.php`) จากแถบด้านบนมาเป็น **Left Sidebar แบ่งหมวดหมู่ชัดเจน** (ภาพรวมระบบ, งานคลินิก & ปฏิบัติการ, รายงาน & วิเคราะห์, จัดการข้อมูลหลัก) รองรับ **ปุ่มย่อ/ขยายเมนูบน Desktop** (จำค่าไว้ใน `localStorage`) และ **ย่อเป็นปุ่มแฮมเบอร์เกอร์ (`☰` Offcanvas Drawer) อัตโนมัติ** เมื่อใช้งานบนมือถือ/แท็บเล็ต (`< 992px`) พร้อมซ่อนอัตโนมัติในโหมดสั่งพิมพ์ A4<br>2) ปรับหน้า **Profile ผู้ป่วย (`/reports/patients`)** ไม่ดึงรายชื่อผู้ป่วยทั้งหมดขึ้นมาแสดงตอนเปิดหน้าแรก ให้รอผู้ใช้พิมพ์ค้นหาแล้วจึงคิวรีข้อมูลมาแสดง<br>3) เพิ่มปุ่ม **เปิดรายงานทั้งหมด (7 หมวด)** และปุ่ม **ภาพก่อนพิมพ์ทั้งหมด (A4)** แบบคลิกเดียวในหน้า `/reports/analytics` เพื่อแสดงและสั่งพิมพ์รายงานครบทั้ง 7 หมวดในคราวเดียว (พร้อมคงแท็บและปุ่มภาพก่อนพิมพ์แยกทีละหมวดไว้ครบ) |
 
 ---
 
 ## 6. แผนการพัฒนาระยะถัดไป (Roadmap & Future Phases)
 
-### ความสำเร็จที่ส่งมอบครบถ้วนแล้ว (Completed Milestones — v1.0 ถึง v3.3)
+### ความสำเร็จที่ส่งมอบครบถ้วนแล้ว (Completed Milestones — v1.0 ถึง v3.4)
 - [x] **Phase 1.6 – 1.8:** ระบบ Supportive Care ครบ 5 กลุ่ม (**Pre-med, Pre-hydration, Post-med MESNA, Post-hydration, Home-med**)
 - [x] **Phase 2.0 – 2.5:** Multi-Drug Admixture, Pharmacist Edit & Intervention, Soft Cancel, 4-Stage Handoff, Patient Profile & Cumulative Dose, Nurse Start–End Infusion Time & A4 Print
 - [x] **Phase 3.0 – 3.1:** นำเข้า **76 SPR Hospital Standing Orders (53 OPD + 23 IPD)** + 19 ยาใหม่ + ระบบ **Batch Dispatch & Delivery Slip (A4)** + Nurse Safety Lock
-- [x] **Phase 3.2 – 3.3:** **Executive Analytics & KPI Reporting Center ครบ 7 หมวด** (รวมรายงาน **มูลค่าการประหยัดยาจากการผสมรวมศูนย์ Same-Day Vial Sharing**), หน้า **ภาพก่อนพิมพ์ A4 แยกทุกรายงาน**, และส่งออก Excel CSV
+- [x] **Phase 3.2 – 3.4:** **Executive Analytics & KPI Reporting Center ครบ 7 หมวด** (รวม **Same-Day Vial Sharing & Cost Savings**), ปุ่ม **เปิดรายงานทั้งหมด (7 หมวด)** & **ภาพก่อนพิมพ์ทั้งหมด (A4)**, **Responsive Left Sidebar + Mobile Hamburger**, และ **On-Demand Patient Profile Search**
 
 ### แผนพัฒนาระยะถัดไป (Upcoming Roadmap)
 - [ ] **Master Data Pricing:** กรอกราคาทุนต่อขวด (`dg_price`) ให้ครบสำหรับยาเคมีบำบัด/ยามุ่งเป้าใหม่ 19 รายการในหน้า `/medcyto` เพื่อให้รายงานมูลค่าประหยัด (บาท) ครอบคลุม 100%

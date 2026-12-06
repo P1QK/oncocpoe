@@ -12,11 +12,13 @@
             ค้นหาผู้ป่วยจาก HN หรือชื่อ-สกุล เพื่อดูประวัติการรับยาทุก Cycle, ขนาดยาสะสม (Cumulative Dose) และรายงานสรุปเวลาให้ยาต่อครั้ง (แพทย์ → เภสัชกร → พยาบาล)
         </small>
     </div>
-    <div>
-        <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6 px-3 py-2">
-            <i class="bi bi-people-fill me-1"></i> ผู้ป่วยทั้งหมด {{ $patients->count() }} ราย
-        </span>
-    </div>
+    @if($hasSearched)
+        <div>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6 px-3 py-2">
+                <i class="bi bi-people-fill me-1"></i> พบผู้ป่วย {{ $patients->count() }} ราย
+            </span>
+        </div>
+    @endif
 </div>
 
 <!-- ช่องค้นหาผู้ป่วย -->
@@ -26,7 +28,7 @@
             <div class="col-md-9">
                 <div class="input-group input-group-lg">
                     <span class="input-group-text bg-light"><i class="bi bi-search text-primary"></i></span>
-                    <input type="text" name="search" class="form-control" value="{{ $search }}"
+                    <input type="text" name="search" class="form-control" value="{{ $search }}" autofocus
                            placeholder="พิมพ์ค้นหา HN, ชื่อ-นามสกุลผู้ป่วย, สูตร Regimen หรือเลขที่ใบสั่งยา...">
                 </div>
             </div>
@@ -42,7 +44,18 @@
     </div>
 </div>
 
-<!-- ตารางรายชื่อผู้ป่วย -->
+<!-- ตารางรายชื่อผู้ป่วย (แสดงเฉพาะหลังค้นหา) -->
+@if(!$hasSearched)
+    <div class="card card-medical bg-white">
+        <div class="card-body text-center py-5 text-secondary">
+            <i class="bi bi-search fs-1 text-primary d-block mb-3 opacity-75"></i>
+            <h5 class="fw-bold text-dark mb-1">กรุณาค้นหาข้อมูลผู้ป่วยก่อนแสดงรายการ</h5>
+            <p class="mb-0 small">
+                พิมพ์ <strong>HN</strong>, <strong>ชื่อ-นามสกุลผู้ป่วย</strong>, <strong>สูตร Regimen</strong> หรือ <strong>เลขที่ใบสั่งยา</strong> ในช่องด้านบน แล้วกด <strong>ค้นหาผู้ป่วย</strong>
+            </p>
+        </div>
+    </div>
+@else
 <div class="card card-medical bg-white">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
@@ -114,4 +127,5 @@
         </table>
     </div>
 </div>
+@endif
 @endsection
