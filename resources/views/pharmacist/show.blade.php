@@ -448,6 +448,26 @@
                                         @endforeach
                                     </div>
                                 @endif
+                                @php $itemCds = $cdsByItem[$d->or_orderno] ?? null; @endphp
+                                @if($itemCds && !empty($itemCds['issues']))
+                                    <div class="mt-1">
+                                        @foreach($itemCds['issues'] as $iss)
+                                            <div class="alert {{ $iss['severity'] === 'hard_stop' ? 'alert-danger border-danger' : 'alert-warning border-warning' }} py-1 px-2 mb-1 small" style="font-size: 0.74rem;">
+                                                <i class="bi {{ $iss['severity'] === 'hard_stop' ? 'bi-sign-stop-fill' : 'bi-exclamation-triangle-fill' }} me-1"></i>
+                                                <strong>{{ $iss['severity'] === 'hard_stop' ? 'HARD STOP:' : 'Stability:' }}</strong>
+                                                {{ $iss['message'] }}
+                                                <div class="mt-1 fw-bold">
+                                                    <i class="bi bi-arrow-right-circle me-1"></i>คำแนะนำ: {{ $iss['fix_label'] }}
+                                                    <a href="{{ route('pharmacist.edit', $order->or_id) }}" class="badge bg-dark text-white text-decoration-none ms-1">ไปหน้าแก้ไข</a>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @elseif($itemCds && $itemCds['final_conc'] !== null)
+                                    <div class="small text-success mt-1" style="font-size: 0.72rem;">
+                                        <i class="bi bi-check-circle-fill me-1"></i>Conc: {{ number_format($itemCds['final_conc'], 2) }} mg/mL (ผ่านเกณฑ์คงตัว)
+                                    </div>
+                                @endif
                             </td>
                             <td class="text-end fw-semibold">
                                 {{ number_format($d->or_totalvol, 2) }} mL

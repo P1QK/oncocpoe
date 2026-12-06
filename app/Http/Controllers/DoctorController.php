@@ -15,6 +15,7 @@ use App\Models\SupportiveMed;
 use App\Models\Timing;
 use App\Models\Unit;
 use App\Models\Ward;
+use App\Services\ClinicalStabilityService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -375,6 +376,33 @@ class DoctorController extends Controller
         $medsMap = Medcyto::whereIn('dg_code', collect($validated['items'])->pluck('medcode'))
             ->get()
             ->keyBy('dg_code');
+
+        // Backend Hard Stop: ตรวจความเข้ากันได้ของยากับสารน้ำก่อนบันทึกลงฐานข้อมูล
+        $hardStopErrors = [];
+        foreach ($validated['items'] as $item) {
+            $med = $medsMap->get($item['medcode']);
+            $conc = ($med && $med->dg_conc > 0) ? (float) $med->dg_conc : 1.0;
+            $workVol = round(((float) $item['meddose']) / $conc, 2);
+            $eval = ClinicalStabilityService::evaluate(
+                $med,
+                (float) $item['meddose'],
+                (string) $item['soln'],
+                (float) $item['solvol'],
+                $workVol
+            );
+            if ($eval['hard_stop']) {
+                foreach ($eval['issues'] as $iss) {
+                    if ($iss['severity'] === 'hard_stop') {
+                        $hardStopErrors[] = $iss['message'] . ' (' . $iss['fix_label'] . ')';
+                    }
+                }
+            }
+        }
+        if (!empty($hardStopErrors)) {
+            return back()
+                ->withErrors(['cds_hard_stop' => $hardStopErrors])
+                ->withInput();
+        }
 
         $selectedRight = PatientRight::where('right_code', $validated['or_right_code'])->first();
 

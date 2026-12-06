@@ -18,6 +18,7 @@ use App\Models\SupportiveMed;
 use App\Models\Timing;
 use App\Models\Unit;
 use App\Models\Ward;
+use App\Services\ClinicalStabilityService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -189,9 +190,10 @@ class PharmacistController extends Controller
             ->orderBy('dg_code')
             ->get();
 
-        // ตรวจสอบเฉพาะยาที่มีรหัสแยกตามกองทุนจริงใน medcyto (ยา ED พื้นฐานใช้ได้ทุกสิทธิ ไม่ต้องแจ้งเตือน)
+        // ตรวจสอบเฉพาะยาที่มีรหัสแยกตามกองทุนจริงใน medcyto + ตรวจความเข้ากันได้ของสารน้ำ/ความเข้มข้นคงตัว (CDS)
         $orderFundCode = $order->or_fund_code ?: 'CSMBS';
         $variantsByItem = [];
+        $cdsByItem = [];
         $unmappedCount = 0;
 
         foreach ($order->details as $d) {
@@ -204,6 +206,20 @@ class PharmacistController extends Controller
                     $unmappedCount++;
                 }
             }
+            $addVol = 0.0;
+            if (!empty($d->or_additives) && is_array($d->or_additives)) {
+                foreach ($d->or_additives as $ad) {
+                    $addVol += max(0.0, (float) ($ad['vol_ml'] ?? 0));
+                }
+            }
+            $cdsByItem[$d->or_orderno] = ClinicalStabilityService::evaluate(
+                $d->medication,
+                (float) $d->or_meddose,
+                (string) ($d->or_soln ?? ''),
+                (float) ($d->or_solvol ?? 0),
+                (float) ($d->or_working ?? 0),
+                $addVol
+            );
         }
 
         return view('pharmacist.show', compact(
@@ -214,6 +230,7 @@ class PharmacistController extends Controller
             'patientRights',
             'unmappedCount',
             'variantsByItem',
+            'cdsByItem',
             'allMeds'
         ));
     }
@@ -482,6 +499,34 @@ class PharmacistController extends Controller
         ]);
 
         $medsMap = Medcyto::all()->keyBy('dg_code');
+
+        // Backend Hard Stop: ห้ามบันทึกสารน้ำที่เข้ากันไม่ได้เด็ดขาด (Incompatible Diluent)
+        $hardStopErrors = [];
+        foreach ($validated['items'] as $item) {
+            $med = $medsMap->get($item['medcode']);
+            $conc = ($med && $med->dg_conc > 0) ? (float) $med->dg_conc : 1.0;
+            $workVol = round(((float) $item['meddose']) / $conc, 2);
+            $eval = ClinicalStabilityService::evaluate(
+                $med,
+                (float) $item['meddose'],
+                (string) $item['soln'],
+                (float) $item['solvol'],
+                $workVol
+            );
+            if ($eval['hard_stop']) {
+                foreach ($eval['issues'] as $iss) {
+                    if ($iss['severity'] === 'hard_stop') {
+                        $hardStopErrors[] = $iss['message'] . ' (' . $iss['fix_label'] . ')';
+                    }
+                }
+            }
+        }
+        if (!empty($hardStopErrors)) {
+            return back()
+                ->withErrors(['cds_hard_stop' => $hardStopErrors])
+                ->withInput();
+        }
+
         $resyncDays = $order->or_confirm == 1 && $request->boolean('resync_day_records', true);
 
         DB::transaction(function () use ($order, $validated, $medsMap, $resyncDays) {

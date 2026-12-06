@@ -799,6 +799,9 @@
                 @endforeach
             </div>
         </div>
+        <!-- แผงตรวจสอบความเข้ากันได้ของสารน้ำ & ความเข้มข้นคงตัวแบบ Real-Time (CDS) -->
+        <div id="doctorCdsPanel" class="px-3 pb-3 d-none"></div>
+
         <div class="card-footer bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div class="small text-secondary">
                 <i class="bi bi-info-circle me-1"></i> สูตรการคำนวณ: ยาหน่วย <code>mg/m2</code> = ขนาดยาเริ่มต้น &times; BSA | ยาหน่วย <code>AUC</code> (Carboplatin) = AUC &times; (GFR + 25)
@@ -809,6 +812,32 @@
         </div>
     </div>
 </form>
+
+<!-- Popup แจ้งเตือนความปลอดภัย HARD STOP (สารน้ำไม่เข้ากัน / ความเข้มข้นเกินเกณฑ์คงตัว) -->
+<div class="modal fade" id="doctorCdsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-danger border-2 shadow-lg">
+            <div class="modal-header bg-danger text-white py-2">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-sign-stop-fill me-2"></i>แจ้งเตือนความปลอดภัยทางคลินิก (HARD STOP)
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
+            </div>
+            <div class="modal-body" id="doctorCdsModalBody"></div>
+            <div class="modal-footer bg-light py-2 d-flex justify-content-between">
+                <span class="small text-danger fw-semibold">
+                    <i class="bi bi-shield-exclamation me-1"></i>ระบบจะไม่อนุญาตให้ส่งคำสั่งใช้ยาจนกว่าจะแก้ไขให้ผ่านเกณฑ์
+                </span>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-success fw-bold" onclick="fixAllDoctorCds()">
+                        <i class="bi bi-magic me-1"></i>ปรับแก้ทั้งหมดตามคำแนะนำอัตโนมัติ
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">ปิดเพื่อแก้ไขเอง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 @endsection
 
 @section('js_after')
@@ -1562,7 +1591,202 @@
 
         toggleReasonBoxVisibility();
         updateMesnaCalculation(false);
+        evaluateDoctorCdsAll();
     }
+
+    // ===== Real-Time Clinical Decision Support (CDS): Diluent Compatibility (Hard Stop) & Stability Concentration =====
+    const CDS_BAG_VOLS = [50, 100, 250, 500, 1000];
+    function pickCdsBagVol(dose, minC, maxC, dir) {
+        const list = dir === 'down' ? [...CDS_BAG_VOLS].reverse() : CDS_BAG_VOLS;
+        for (const v of list) {
+            const c = dose / v;
+            if ((maxC === null || c <= maxC) && (minC === null || c >= minC)) return v;
+        }
+        if (dir === 'up' && maxC > 0) return Math.max(50, Math.ceil((dose / maxC) / 50) * 50);
+        if (dir === 'down' && minC > 0) return Math.max(50, Math.floor((dose / minC) / 50) * 50);
+        return 250;
+    }
+
+    let lastDoctorCdsKey = '';
+    let doctorCdsTimer = null;
+    let currentDoctorHardStops = [];
+
+    function evaluateDoctorCdsAll(forcePopup = false) {
+        const panel = document.getElementById('doctorCdsPanel');
+        const submitBtn = document.getElementById('submitOrderBtn');
+        if (!panel) return;
+
+        let hardStops = [];
+        let warnings = [];
+
+        currentItems.forEach((item, idx) => {
+            const medEl = document.querySelector(`[name="items[${idx}][medcode]"]`);
+            const medCode = medEl ? medEl.value : item.medcode;
+            const med = MEDS_LIST.find(m => m.dg_code === medCode);
+            if (!med) return;
+
+            const doseEl = document.getElementById(`final_dose_${idx}`);
+            const solEl  = document.querySelector(`[name="items[${idx}][soln]"]`);
+            const volEl  = document.getElementById(`solvol_${idx}`);
+
+            const dose   = doseEl ? (parseFloat(doseEl.value) || 0) : (parseFloat(item.final_dose) || 0);
+            const sol    = solEl ? String(solEl.value || '').toUpperCase().trim() : String(item.soln || '').toUpperCase().trim();
+            const solVol = volEl ? (parseFloat(volEl.value) || 0) : (parseFloat(item.solvol) || 0);
+            const conc   = parseFloat(med.dg_conc) || 1;
+            const workVol = dose > 0 ? (dose / conc) : 0;
+
+            if (dose <= 0) return;
+
+            // 1. ตรวจสารน้ำที่ห้ามใช้เด็ดขาด (HARD STOP)
+            if (med.dg_forbidden_sol && sol && sol !== 'NONE') {
+                const forbid = String(med.dg_forbidden_sol).split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
+                if (forbid.includes(sol)) {
+                    const recSol = med.dg_rec_sol || 'D5W';
+                    hardStops.push({
+                        idx,
+                        key: `${idx}:${med.dg_code}:sol:${sol}`,
+                        fixType: 'sol',
+                        fixVal: recSol,
+                        drug: `[${med.dg_code}] ${med.dg_name}`,
+                        msg: `ห้ามผสมในสารน้ำ ${sol} เด็ดขาด (Incompatible!)` + (med.dg_stability_note ? ` — ${med.dg_stability_note}` : ''),
+                        fixHtml: `<button type="button" class="btn btn-sm btn-danger text-white fw-bold ms-2" onclick="fixDoctorCdsSol(${idx}, '${recSol}')"><i class="bi bi-magic me-1"></i>ปรับเป็น ${recSol} ทันที</button>`
+                    });
+                }
+            }
+
+            // 2. ตรวจความเข้มข้นคงตัวหลังเจือจาง (Min/Max Conc -> HARD STOP)
+            const totalVol = solVol + workVol;
+            if (sol !== 'NONE' && totalVol > 0) {
+                const finalConc = dose / totalVol;
+                const minC = med.dg_min_conc !== null && med.dg_min_conc !== '' ? parseFloat(med.dg_min_conc) : null;
+                const maxC = med.dg_max_conc !== null && med.dg_max_conc !== '' ? parseFloat(med.dg_max_conc) : null;
+
+                if (maxC !== null && finalConc > maxC) {
+                    const recVol = pickCdsBagVol(dose, minC, maxC, 'up');
+                    hardStops.push({
+                        idx,
+                        key: `${idx}:${med.dg_code}:max:${recVol}`,
+                        fixType: 'vol',
+                        fixVal: recVol,
+                        drug: `[${med.dg_code}] ${med.dg_name}`,
+                        msg: `ความเข้มข้นสูงเกินเกณฑ์คงตัว: ปัจจุบัน <strong>${finalConc.toFixed(2)} mg/mL</strong> (สูงสุดไม่เกิน ${maxC} mg/mL เสี่ยงตกตะกอน)`,
+                        fixHtml: `<button type="button" class="btn btn-sm btn-danger text-white fw-bold ms-2" onclick="fixDoctorCdsVol(${idx}, ${recVol})"><i class="bi bi-magic me-1"></i>ปรับสารน้ำเป็น ${recVol} mL ทันที</button>`
+                    });
+                } else if (minC !== null && finalConc < minC) {
+                    const recVol = pickCdsBagVol(dose, minC, maxC, 'down');
+                    hardStops.push({
+                        idx,
+                        key: `${idx}:${med.dg_code}:min:${recVol}`,
+                        fixType: 'vol',
+                        fixVal: recVol,
+                        drug: `[${med.dg_code}] ${med.dg_name}`,
+                        msg: `เจือจางเกินเกณฑ์คงตัว: ปัจจุบัน <strong>${finalConc.toFixed(2)} mg/mL</strong> (ต่ำสุดต้องไม่น้อยกว่า ${minC} mg/mL)`,
+                        fixHtml: `<button type="button" class="btn btn-sm btn-danger text-white fw-bold ms-2" onclick="fixDoctorCdsVol(${idx}, ${recVol})"><i class="bi bi-magic me-1"></i>ปรับสารน้ำเป็น ${recVol} mL ทันที</button>`
+                    });
+                }
+            }
+        });
+
+        currentDoctorHardStops = hardStops;
+
+        let html = '';
+        if (hardStops.length > 0) {
+            html += `<div class="alert alert-danger border-danger border-2 shadow-sm mb-2">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                    <div class="fw-bold fs-6"><i class="bi bi-sign-stop-fill me-1"></i>HARD STOP: พบความไม่เข้ากันของสารน้ำหรือความเข้มข้นเกินเกณฑ์คงตัว (ไม่สามารถส่งคำสั่งได้จนกว่าจะแก้ไข)</div>
+                    <button type="button" class="btn btn-sm btn-success fw-bold" onclick="fixAllDoctorCds()"><i class="bi bi-magic me-1"></i>ปรับแก้ทั้งหมดอัตโนมัติ</button>
+                </div>
+                <ul class="mb-0 ps-3 small">
+                    ${hardStops.map(h => `<li class="mb-1"><strong>${h.drug}:</strong> ${h.msg} ${h.fixHtml}</li>`).join('')}
+                </ul>
+            </div>`;
+        }
+
+        if (html !== '') {
+            panel.innerHTML = html;
+            panel.classList.remove('d-none');
+        } else {
+            panel.innerHTML = '';
+            panel.classList.add('d-none');
+        }
+
+        if (submitBtn) {
+            const hasItems = currentItems.length > 0;
+            submitBtn.disabled = !hasItems || hardStops.length > 0;
+            if (hardStops.length > 0) {
+                submitBtn.classList.remove('btn-primary');
+                submitBtn.classList.add('btn-danger');
+                submitBtn.innerHTML = '<i class="bi bi-sign-stop-fill me-1"></i> ไม่สามารถส่งคำสั่งได้ (กรุณาแก้สารน้ำ/ความเข้มข้น)';
+            } else {
+                submitBtn.classList.remove('btn-danger');
+                submitBtn.classList.add('btn-primary');
+                submitBtn.innerHTML = '<i class="bi bi-send-check-fill me-1"></i> ยืนยันและส่งคำสั่งใช้ยาไปยังเภสัชกร';
+            }
+        }
+
+        // แสดง Popup Modal อัตโนมัติเมื่อตรวจพบ Hard Stop ใหม่ (ไม่เด้งซ้ำหากผู้ใช้เพิ่งปิดปัญหาเดิม)
+        const modalEl = document.getElementById('doctorCdsModal');
+        const modalBody = document.getElementById('doctorCdsModalBody');
+        const newKey = hardStops.map(h => h.key).join('|');
+        if (hardStops.length > 0 && modalEl && modalBody) {
+            modalBody.innerHTML = `
+                <div class="alert alert-danger bg-danger-subtle text-danger-emphasis border-danger mb-0">
+                    <div class="fw-bold mb-2">พบรายการยาที่ไม่ผ่านเกณฑ์ความปลอดภัย ${hardStops.length} รายการ:</div>
+                    <ul class="mb-0 ps-3">
+                        ${hardStops.map(h => `<li class="mb-2"><strong>${h.drug}:</strong> ${h.msg}<div class="mt-1">${h.fixHtml}</div></li>`).join('')}
+                    </ul>
+                </div>`;
+            if (forcePopup || newKey !== lastDoctorCdsKey) {
+                lastDoctorCdsKey = newKey;
+                const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                bsModal.show();
+            }
+        } else {
+            lastDoctorCdsKey = '';
+            if (modalEl) {
+                const bsModal = bootstrap.Modal.getInstance(modalEl);
+                if (bsModal) bsModal.hide();
+            }
+        }
+    }
+
+    function fixDoctorCdsSol(idx, recSol) {
+        const solEl = document.querySelector(`[name="items[${idx}][soln]"]`);
+        if (solEl) {
+            solEl.value = recSol;
+            solEl.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        if (currentItems[idx]) currentItems[idx].soln = recSol;
+        evaluateDoctorCdsAll(false);
+    }
+
+    function fixDoctorCdsVol(idx, recVol) {
+        const volEl = document.getElementById(`solvol_${idx}`);
+        if (volEl) {
+            volEl.value = recVol;
+            volEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (currentItems[idx]) currentItems[idx].solvol = recVol;
+        evaluateDoctorCdsAll(false);
+    }
+
+    function fixAllDoctorCds() {
+        const list = [...currentDoctorHardStops];
+        list.forEach(h => {
+            if (h.fixType === 'sol') fixDoctorCdsSol(h.idx, h.fixVal);
+            else if (h.fixType === 'vol') fixDoctorCdsVol(h.idx, h.fixVal);
+        });
+        evaluateDoctorCdsAll(false);
+    }
+
+    document.getElementById('chemoOrderForm')?.addEventListener('change', () => {
+        clearTimeout(doctorCdsTimer);
+        evaluateDoctorCdsAll(false);
+    });
+    document.getElementById('chemoOrderForm')?.addEventListener('input', () => {
+        clearTimeout(doctorCdsTimer);
+        doctorCdsTimer = setTimeout(() => evaluateDoctorCdsAll(false), 450);
+    });
 
     function updateBandingUI(idx, rawDose, finalDose, step, conc) {
         updateDrawVolumeDisplay(idx, finalDose, conc);
@@ -1719,6 +1943,7 @@
         }
         toggleReasonBoxVisibility();
         updateMesnaCalculation(false);
+        evaluateDoctorCdsAll();
     }
 
     function onFinalDoseManualChange(idx, val) {

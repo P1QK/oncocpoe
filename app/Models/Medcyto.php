@@ -28,6 +28,11 @@ class Medcyto extends Model
         'dg_precaution',
         'dg_exprecon',
         'dg_expdilute',
+        'dg_forbidden_sol',
+        'dg_rec_sol',
+        'dg_min_conc',
+        'dg_max_conc',
+        'dg_stability_note',
         'dg_time',
         'dg_fullname',
     ];
